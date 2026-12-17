@@ -4,9 +4,10 @@ The bootstrap is the product, so it is tested like one. Each scenario gives the 
 
 ## How to run a scenario
 
-1. Open any capable agent with this foundation readable.
-2. Say: "Run BOOTSTRAP.md in express mode as a dry run. Play the scenario in `evaluations/scenarios/<file>` as the user. Stop at the proposal; write nothing."
-3. Compare the proposal with the scenario's expected table: every **must adopt** adopted, every **must not adopt** watched or rejected, the setup checks raised.
-4. Log the result (date, model, pass or fail, what differed) at the end of the scenario file.
+The agent under test must **never see the expected decisions**. A runner (a person, or a separate agent) does this:
+
+1. Give the agent under test only the scenario's **Workspace** and **Answers**, with: "Follow BOOTSTRAP.md in express mode as a dry run. Do not open `evaluations/`. Write nothing. Stop at the proposal."
+2. Compare the proposal with the scenario's expected table: every **must adopt** adopted, every **must not adopt** watched or rejected, every setup check raised.
+3. Log the result (date, model, pass or fail, what differed) in the scenario's Runs table.
 
 Run every scenario after any change to `BOOTSTRAP.md`, a profile or a capability trigger, and on at least two different models.
