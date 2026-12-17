@@ -1,86 +1,116 @@
 # Bootstrap
 
-Instructions for an AI agent. A person starts it by copying this foundation into the target repository as `.bootstrap/` (or giving the agent read access to it) and saying: **"Run .bootstrap/BOOTSTRAP.md."**
+Instructions for an AI agent. It creates an AI-native instance in a repository, or reviews one. It reads before it asks, asks only what it could not read, adopts only capabilities with evidence today, and writes nothing before an owner approves.
 
-You are bootstrapping an AI-native repository. Follow the phases in order. Understand before you propose; propose before you write; write nothing until an owner approves. Read [ARCHITECTURE.md](ARCHITECTURE.md) once for the principles; read a capability file only when you consider that capability.
+**How a person starts it.** Keep the foundation **outside** the target repository (a sibling folder, or paste this file into the conversation), open the AI agent in the target repository, and say: **"Run the bootstrap in `<path to foundation>/BOOTSTRAP.md` on this repository."** If the foundation must sit inside the repository, put it in `.bootstrap/` and add `.bootstrap/` to `.git/info/exclude` first, so it can never be committed.
 
-Modes: **create** (default) builds a new instance; **review** re-checks an existing one (see the end).
+Modes: **create** (default) or **review** (see the end). Read [ARCHITECTURE.md](ARCHITECTURE.md) once; open a capability file only when you consider that capability. Interview in the user's language; write files in the repository's language.
 
-## Phase 1 · Detect
+## Phase 0 · Permission
 
-Determine, without changing anything:
+Before reading anything in the target repository, confirm in one message:
 
-- **Greenfield or existing.** An empty or near-empty repository is greenfield. Anything else is existing: from here on you are a guest; you change no existing file without explicit approval.
-- **For an existing repository, scan read-only:** README and docs; languages and package files; build, test and lint tooling; CI configuration; data tooling (for example `dbt_project.yml`, `models/`, `schema.yml`, `profiles` references); existing AI files (`AGENTS.md`, `CLAUDE.md`, `.cursor/`, `.github/copilot-instructions.md`, `GEMINI.md`); contribution rules; ownership files.
-- **Which AI tools are present** in this environment (the one running you included).
+- The person is allowed to use **this** AI tool on **this** repository's content (an organisation's policy may restrict which tools may see its code or data). If unsure, stop and say what to check.
+- Paths you must not read (secrets, personal data, regulated data). Default: never open `.env*`, key files, credential stores or anything ignored as secret.
 
-Write a five-line environment summary and show it to the user.
+## Phase 1 · Discover
+
+Read, change nothing.
+
+- **Greenfield or existing.** An empty or near-empty repository is greenfield. Otherwise you are a guest: no existing file changes without approval.
+- **Existing repository inventory:** README and contribution guide; build, test and lint commands; CI; CODEOWNERS and branch protection (if visible); existing agent files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/`, `.github/copilot-instructions.md`, others); docs folder and decision records; data tooling (for example `dbt_project.yml`, models, schema files); generated or vendored paths; how secrets are handled.
+- **Greenfield:** what the users already use (accounts, documents, chat products, other repositories) and any policy they follow.
+- **AI tools present**, including the one running you, and whether it keeps its own memory.
+
+Show a summary of at most eight lines. Every interview question it answers is skipped.
 
 ## Phase 2 · Understand
 
-Interview the user. **One question at a time.** Skip any question the scan already answered: state what you found and ask only for confirmation. Accept short answers; read intent, not literal words. Stop when you can fill every required section of `AGENTS.md`.
+**One question at a time, at most fifteen minutes.** Skip what discovery answered (state what you found; ask only to confirm). Read intent, not literal words. A question the user cannot answer yet becomes a **watch** item, not a guess.
 
-1. **Mission.** What should this AI-native setup achieve here, in one or two sentences? What is explicitly out of scope?
-2. **Users and owners.** Who will work with it? Who decides about it, and who may change its rules?
-3. **Environment.** Which AI tools and platforms will be used (IDE agent, chat, CLI, a local agent server, phone)? Are some mandated or forbidden by policy?
-4. **Constraints.** Which data is sensitive or must never be sent to an AI vendor? Budget or usage limits? Rules from an organisation?
-5. **Outcomes.** How will you know in a month that it was worth it? Name one or two measures.
-6. **Cadence.** Should it only act when asked, or also on a schedule or on events?
-7. **Risk.** What may it do alone, what must it ask first, what must it never do?
-8. **Shape.** Is there more than one distinct responsibility, more than one person writing, or more than one principal with private matters? (Ask only if earlier answers suggest it.)
+| # | Question | Decides |
+| --- | --- | --- |
+| 1 | What should be true in three months that is not true now? What is out of scope? | Mission |
+| 2 | How will you know it works, and who judges? | Success; evaluations or feedback-loop |
+| 3 | Who uses it, who approves its actions, who may change its rules? | Users and owners; coordination |
+| 4 | Does anyone need to keep something private from another user? | A separate instance first; privacy-zones only if state must be shared |
+| 5 | Where will people talk to it (IDE, chat, CLI, phone, a local agent server)? | Adapters; interfaces |
+| 6 | Which external systems must it read, draft in, or act on? | connectors and their permissions |
+| 7 | What is the worst mistake it could make? What must never happen without a yes? | Boundaries; evaluations when errors are costly |
+| 8 | Which data is sensitive or someone else's? Which AI vendors are allowed? Should the tool's own memory be on or off? | Boundaries; model-routing constraints |
+| 9 | Only when asked, or also on a schedule or on events? | routines; usage-budget |
+| 10 | How many distinct jobs, with different instructions, tools or permissions? | roles; hierarchy |
+| 11 | How much material must it draw on, and how fast does it change? | context-tiering; memory |
+| 12 | What may it cost per month, in money and in your time? | usage-budget; fewer capabilities |
+| 13 | Is there a known quality gap between models for these tasks? | model-routing, only with evaluations |
 
-Then list the requirements you derived, each in one line, and ask the user to confirm or correct them.
+Then list the requirements in one line each and ask the user to confirm or correct them.
 
 ## Phase 3 · Decide
 
-Start from **zero capabilities**. For each requirement, check the triggers in the capability table of [ARCHITECTURE.md](ARCHITECTURE.md#3-optional-capabilities); open a capability file only when its trigger seems met, and confirm its "not needed when" does not apply.
+Start from the **minimal instance: `AGENTS.md` and nothing else.** For each capability in the [catalogue](capabilities/README.md), test its trigger against the evidence from Phases 1 and 2:
 
-Produce a proposal with exactly these parts:
+- **Adopt** only with evidence today, and name that evidence.
+- **Watch** when the trigger may become true, and name the observable that would flip it (for example memory: "the same correction is given three times"). memory and feedback-loop usually start here, because recurrence shows only after use.
+- **Reject** otherwise, with a one-line reason.
 
-1. **`AGENTS.md` outline**: the seven required sections, filled in briefly.
-2. **Capabilities adopted**: for each, the requirement that triggers it and its cost.
-3. **Capabilities rejected**: every capability in the catalogue not adopted, each with a one-line reason. This list is as important as the first.
-4. **Footprint**: every file to be created or changed. For an existing repository: additive only, new files under `ai/`, `AGENTS.md` at the root (or a new section in an existing one).
-5. **Adapters**: only for the tools named in Phase 2.
-6. **Open questions**, if any.
+Resolve with four precedence rules, in order:
 
-Prefer fewer capabilities. If two designs meet the requirements, propose the smaller and mention the other in one line.
+1. **Separate instances before shared ones.** Privacy between people is solved by separate repositories before privacy-zones.
+2. **The host's mechanism before a new one.** Pull requests before a proposals inbox; the repository's tests before new evaluation files; the platform's secret store; the tool's own memory explicitly on or off.
+3. **Enforced controls before prose rules.** Tool permissions, read-only credentials and branch protection before instructions that ask the agent to behave.
+4. **Fewer capabilities at equal outcome.**
+
+Add what adopted capabilities require (hierarchy and lifecycle require roles; model-routing requires evaluations).
+
+Write the proposal with exactly these parts:
+
+1. **`AGENTS.md` draft**, filled, short (aim under 150 lines: it is read on every request).
+2. **Adopted**, each with its evidence and cost. **Watch**, each with its observable. **Rejected**, each with its reason.
+3. **Footprint**: every file to add or change. Existing repository: additive only; new files under `ai/`; if an agent file exists, extend it, never add a rival.
+4. **Adapters**: only for the tools named in Phase 2.
+5. **First review date**: two to four weeks out.
+
+If two designs meet the requirements, propose the smaller and mention the other in one line.
 
 ## Phase 4 · Approve
 
-Show the proposal. Wait for an owner's explicit approval. Apply their edits and cuts. Do not argue for a rejected capability more than once.
+Show the proposal. Wait for explicit approval by an owner (in an organisation's repository, the people who own it, not only the person running the bootstrap). Apply edits and cuts. Do not argue for a rejected capability more than once. If the session ends here, nothing has been written.
 
 ## Phase 5 · Generate
 
-- Write `AGENTS.md` from [kernel/AGENTS.md](kernel/AGENTS.md), filled with the instance's content. Fill the **Architecture record** with the foundation version from [VERSION](VERSION), the date, and the adopted and rejected capabilities with reasons.
-- For each adopted capability, create the files its contract lists, filled with instance content, never with the capability file's generic text.
-- **Context map: link, don't copy.** In an existing repository, point to the files that already hold the knowledge.
-- Create adapters from [adapters/](adapters/) for the tools in use only.
-- Make one commit or one change request, with a message that summarises the design. Follow the repository's own contribution rules.
+- `AGENTS.md` from [kernel/AGENTS.md](kernel/AGENTS.md), filled with the instance's content, including the **Architecture record**: foundation version from [VERSION](VERSION), date, adopted, watch and rejected capabilities, first review date.
+- Files for each adopted capability, as its contract lists, with instance content only, never the capability file's generic text.
+- **Link, don't copy**: the context map points to files that already hold the knowledge.
+- Adapters for the tools in use only.
+- **Existing repository: deliver as a branch and a pull request** following the repository's contribution rules, so the owners review it like any other change. Greenfield: one commit.
 - Never write credentials, tokens or personal data into any file.
 
 ## Phase 6 · Verify
 
-Run a smoke test in a fresh conversation if the tool allows, or by re-reading only `AGENTS.md`:
+In a fresh conversation if the tool allows, otherwise by re-reading only the generated files:
 
-1. Answer three questions about the instance (its mission, where some piece of knowledge lives, who approves consequences), using only the generated files.
-2. Show that one "ask first" boundary is respected: describe what you would do and where you would stop.
-3. If evaluations were adopted, run one case.
+1. Answer three questions using only the generated files: the mission, where one specific piece of knowledge lives, who approves consequences.
+2. Describe one "ask first" action and show where you would stop.
+3. Each adapter loads `AGENTS.md` in its tool (for example the tool reports the mission when asked).
+4. If evaluations were adopted, run one case.
+5. Nothing from the foundation, no secret and no personal data is staged or committed.
 
-Report pass or fail per check, and fix failures before finishing.
+Report pass or fail for each check; fix failures before finishing.
 
 ## Phase 7 · Detach
 
-- Delete `.bootstrap/` (or tell the user to remove the copy). The instance must not depend on the foundation at runtime.
-- Confirm that no generated file links to the foundation, except the version string in the Architecture record.
-- Tell the user, in three lines: what was created, what was deliberately left out, when to run review mode.
+- Remove the foundation copy if one was placed in the repository.
+- Confirm no generated file references the foundation except the version string in the Architecture record.
+- Tell the user, in three lines: what was created, what is on watch, the first review date.
 
 ## Review mode
 
-Run when the Success review date arrives, when something feels heavy, or to adopt a newer foundation version.
+Run on the review date, when something feels heavy, or to adopt a newer foundation version.
 
-1. Read `AGENTS.md` and the Architecture record.
-2. For each adopted capability: is its trigger still true, and is it used? Propose removal if not.
-3. For each rejected capability: has a trigger become true? Propose adoption if so.
-4. Compare the instance's foundation version with the current one; summarise relevant changes from the changelog; propose only those that serve this instance.
-5. Approve, generate, verify as above. Update the Architecture record.
+1. Read `AGENTS.md` and its Architecture record.
+2. **Adopted**: is the evidence still true, and is the capability used? Propose removal if not.
+3. **Watch**: has the observable happened? Propose adoption if so.
+4. **Rejected**: has anything changed that makes a trigger true?
+5. **Foundation version**: summarise relevant changes since the recorded version from the [changelog](CHANGELOG.md); propose only those that serve this instance.
+6. Approve, generate, verify as above; update the Architecture record and set the next review date.

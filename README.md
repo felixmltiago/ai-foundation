@@ -15,12 +15,12 @@ A minimal, domain-agnostic foundation for turning any repository (an existing db
 
 ## Use it
 
-1. Copy this repository's contents into the target repository as `.bootstrap/` (or give your agent read access to it).
-2. Open your AI agent in the target repository and say: **"Run .bootstrap/BOOTSTRAP.md."**
-3. Answer its questions. Approve or cut its proposal. It writes the files, verifies them and removes `.bootstrap/`.
+1. Put this foundation **next to** the target repository (a sibling folder), not inside it. If it must go inside, use `.bootstrap/` and add it to `.git/info/exclude` first.
+2. Open your AI agent in the target repository and say: **"Run the bootstrap in `<path>/BOOTSTRAP.md` on this repository."**
+3. It checks it may read the repository, discovers what is there, asks up to thirteen short questions, and proposes what to adopt, watch and reject. Approve or cut. In an existing repository it delivers a pull request for the owners to review.
 
 Works for empty (greenfield) and existing repositories; in an existing one it changes nothing without approval and adds its files under `ai/` plus `AGENTS.md`.
 
 ## Status
 
-0.1.0, a draft for review. One reference implementation (built before the foundation) as evidence; the first bootstrap on an existing repository is next.
+0.2.0, a draft for review. One reference implementation (built before the foundation) as evidence; the first bootstrap on an existing repository is next.

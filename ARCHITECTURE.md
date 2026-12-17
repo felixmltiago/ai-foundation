@@ -1,6 +1,6 @@
 # Architecture
 
-Version 0.1.0 · draft for review
+Version 0.2.0 · draft for review
 
 **Define the foundation once. Instantiate intelligence anywhere. Own each instance independently.**
 
@@ -79,7 +79,7 @@ Each capability has its own contract in [capabilities/](capabilities/): trigger,
 | [skills](capabilities/skills.md) | The same procedure is done three or more times | Maintenance as tools change | — |
 | [workflows](capabilities/workflows.md) | Multi-step work with handoffs or approval gates | Rigidity | — |
 | [evaluations](capabilities/evaluations.md) | Errors are costly, outputs are reused, or models change | Writing and keeping cases | — |
-| [model-routing](capabilities/model-routing.md) | Different tasks are served measurably better or cheaper by different models, or limits and policy force it | A script, accounts, more failure modes | evaluations (recommended) |
+| [model-routing](capabilities/model-routing.md) | Different tasks are served measurably better or cheaper by different models, or limits and policy force it | A script, accounts, more failure modes | evaluations |
 | [routines](capabilities/routines.md) | Work must happen without being asked | Usage, noise, a host that runs them | — |
 | [connectors](capabilities/connectors.md) | The mission needs data from, or actions in, external systems | Credentials, attack surface | — |
 | [capture](capabilities/capture.md) | Users give information conversationally that must land in files | Triage | — |
@@ -94,8 +94,8 @@ Each capability has its own contract in [capabilities/](capabilities/): trigger,
 
 Rules of composition:
 
-- **Default is none.** The bootstrap starts from zero capabilities and adds only what a requirement triggers.
-- **Requirements are hard only where logic demands it** (a hierarchy without roles is meaningless). Everything else is a recommendation.
+- **Default is none.** The bootstrap starts from zero capabilities and adds only what a requirement triggers. A capability whose trigger may become true later is put on **watch** with the observable that flips it.
+- **Requirements are hard only where logic demands it**: hierarchy and lifecycle need roles; model-routing needs evaluations, because routing without evidence is guesswork (the reference build assigned models by judgement and could not tell which was better). Everything else is a recommendation.
 - **Every capability is removable.** Its file says what to delete and what to keep.
 - **Instance-specific content never enters a capability file.** Capability files are contracts; the instance fills them.
 
@@ -104,17 +104,18 @@ Rules of composition:
 The bootstrap is the product. Any capable agent runs it inside the target repository by following [BOOTSTRAP.md](BOOTSTRAP.md). It understands before it proposes, and proposes before it writes.
 
 ```
-Detect  →  Understand  →  Decide  →  Approve  →  Generate  →  Verify  →  Detach
+Permission → Discover → Understand → Decide → Approve → Generate → Verify → Detach
 ```
 
 | Phase | Does | Output |
 | --- | --- | --- |
-| Detect | Greenfield or existing; scans an existing repo read-only (README, docs, languages, build and test tools, CI, data tooling such as `dbt_project.yml`) | Environment summary |
-| Understand | Short interview, one question at a time, skipping what the scan already answered: mission, users and owners, environment and allowed AI tools, constraints (data, policy, budget), outcomes and measures, cadence, risk tolerance | Requirements list |
-| Decide | Maps each requirement to capabilities through their triggers; everything not triggered is rejected with a reason | Proposal: `AGENTS.md` outline, capabilities adopted and rejected, footprint, cost |
+| Permission | Confirms this AI tool may see this repository's content, and which paths are off-limits | Go or stop |
+| Discover | Greenfield or existing; scans an existing repo read-only (README, contribution rules, build and test commands, CI, CODEOWNERS, existing agent files, data tooling such as `dbt_project.yml`, secrets handling) | Summary of at most eight lines |
+| Understand | At most fifteen minutes, one question at a time, thirteen questions each tied to what it decides; skips what discovery answered; unknowns become watch items | Requirements list |
+| Decide | From `AGENTS.md` alone, each capability is adopted (evidence today), watched (observable named) or rejected (reason); four precedence rules: separate instances first, host mechanisms first, enforced controls first, fewer at equal outcome | Proposal: `AGENTS.md` draft, adopted / watch / rejected, footprint, first review date |
 | Approve | An owner approves, edits or cuts the proposal | Approved design |
-| Generate | Writes `AGENTS.md`, the files of each adopted capability, adapters for tools in use; additive only in existing repos | Files, one commit or one change request |
-| Verify | Smoke test: answers three questions from the context, respects one boundary, runs one evaluation case if adopted | Pass or fix |
+| Generate | Writes `AGENTS.md`, the files of each adopted capability, adapters for tools in use; additive only in existing repos, delivered as a pull request | Files |
+| Verify | Answers three questions from the files alone, stops at one boundary, adapters load, one evaluation case if adopted, nothing secret or foundation-related committed | Pass or fix |
 | Detach | Removes the bootstrap copy; records the foundation version in the architecture record | A sovereign instance |
 
 The same procedure in **review mode** re-checks an existing instance: are the triggers still true, which capabilities to add or remove, and which foundation changes to adopt.

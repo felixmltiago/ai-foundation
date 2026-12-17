@@ -6,7 +6,7 @@
 | **Not needed when** | One tool and one model meet every need, or policy allows a single vendor. |
 | **Adds** | `ai/runtime.md` (a table: task or role, provider, model, fallback) and a small runner script if calls are automated. |
 | **Cost** | Accounts, a script, more failure modes, inconsistent behaviour between models. |
-| **Composes with** | evaluations recommended before any row changes; usage-budget for cost. |
+| **Composes with** | Requires evaluations: no row changes without passing cases. usage-budget for cost. |
 | **Remove** | Keep the default model; delete the table and script. |
 
 ## Contract
