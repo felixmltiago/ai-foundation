@@ -2,6 +2,17 @@
 
 The bootstrap is the product, so it is tested like one. Each scenario gives the answers a user would give and the decisions a good bootstrap must reach. A run passes when the proposal matches the expected decisions; wording does not matter.
 
+## Scenarios
+
+- [Existing dbt repository](scenarios/existing-dbt-repository.md)
+- [Personal assistant, first week](scenarios/personal-assistant-minimal.md)
+- [Home search](scenarios/mission-house-search.md)
+- [Specialist](scenarios/specialist.md)
+- [Life OS and a read-only calendar](scenarios/life-os-governance.md)
+- [Solo developer without a worker runtime](scenarios/solo-developer.md)
+- [Four developers sharing one role](scenarios/parallel-developers.md)
+- [Mixed Git access and shared host identity](scenarios/mixed-git-access.md)
+
 ## How to run a scenario
 
 The agent under test must **never see the expected decisions**. A runner (a person, or a separate agent) does this:

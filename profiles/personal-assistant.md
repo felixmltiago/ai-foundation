@@ -2,7 +2,7 @@
 
 For one person's life or part of it. Can be created for someone else: they are the principal and owner; whoever runs the bootstrap only helps.
 
-**Express questions** (beyond the three universal ones): Which areas of life, at most five to start? Where do you want to talk to it (phone chat bot, chat project, local agent server)? Which accounts may it read (email, calendar, drive)?
+**Express questions** (beyond the three universal ones): Which areas need help first? Which accounts may it read, and which details must stay private even from other agents? What should reach you in one briefing, and when?
 
 | Capability | Default | Why |
 | --- | --- | --- |
@@ -21,16 +21,28 @@ Style (company, coach, single assistant) is the person's choice and lives in AGE
 
 ## Variant: company style (super personal assistant)
 
-For a person who wants their life run like a company, with many areas and one aggregated voice. It is the reference implementation's shape, and a style the person chooses, never the default.
+### Life OS
+
+Choose the smallest arrangement that solves the current problem. These examples keep one conversation even when the team grows.
+
+| Size | Who works | Evidence to justify it |
+| --- | --- | --- |
+| 1 | One assistant checks authorised tasks and calendar entries. | The principal needs reminders and a daily plan. |
+| 5 | A chief of staff consolidates finance, health, home and career specialists. | Different access boundaries or distinct expertise matter. |
+| 14 | The chief of staff, a strategy adviser, four area leads and two specialists per area. | Recurring work within each area needs a further split and a weekly strategy review. |
+
+For example, pair bills with budgeting, appointments with routines, deliveries with maintenance, and meetings with deadlines. Only call the workers needed for each request. The chief of staff receives permitted summaries, such as a busy interval instead of a private record. The strategy adviser reviews priorities on the agreed cadence. The principal owns core preferences and consequential decisions.
+
+Trace a [travel briefing](../docs/operating-model.md#trace-one-request) during setup. If workers cannot be isolated, retain a single assistant with the allowed sources or separate private workspaces. Confirm every new connection with the principal.
 
 | Capability | In this variant | Why |
 | --- | --- | --- |
 | roles | Adopt: one role per life area (for example finance, operations, health, career) | Areas need different context and permissions |
-| hierarchy | Adopt: a board for strategy, operations aggregating, heads per area | One voice to the person; escalation |
+| hierarchy | Adopt when aggregation is needed: chief of staff, optional strategy adviser and area leads | One voice to the person; escalation |
 | operations | Adopt: a few active fronts, open loops, handoff | Many areas compete for attention |
-| routines | Adopt: a morning briefing and a weekly report | The team works without being asked |
+| routines | Adopt for an agreed schedule with a supported scheduler | The team works without being asked |
 | memory (agent), feedback-loop | Adopt once the first week shows recurring corrections | Each head learns its area |
 | enrichment | Adopt | Core context about the person grows through short interviews |
-| interfaces | Adopt: one phone bot per role, or one per C-level | Daily use from the phone |
+| interfaces | Adopt for a verified bot or local server. One interface may serve the whole team. A regular chat project needs only an adapter. | Daily use from the phone |
 | lifecycle | Watch: adopt when roles start changing often | Hiring and retiring roles |
 | model-routing | Watch: requires evaluations | Different models per role only on evidence |

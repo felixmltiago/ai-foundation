@@ -1,12 +1,11 @@
 # Adapter: chat project (Claude, ChatGPT or similar)
 
-Connect the instance repository to the project, then paste:
+A standard AI app may handle both conversation and execution. If it cannot launch workers, run the steps in sequence. Check which current sources it can reach before connecting the workspace. Use this pointer:
 
 ```
-This project is an AI-native repository. The repository is the source of truth;
-your own memory is a cache. Start every conversation by reading AGENTS.md at the
-repository root and follow it: mission, context map (read only what the request
-needs), boundaries (alone / ask first / never), ways of working.
+Read the current AGENTS.md at the workspace root. Follow its mission, context
+map, boundaries and ways of working. Read only the authorised sources needed
+for this request. Recheck current facts there. Your own memory is a cache.
 If the platform cannot write to the repository, end with the exact file changes
 for an owner to apply.
 ```

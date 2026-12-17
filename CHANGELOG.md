@@ -2,6 +2,17 @@
 
 Semantic versions. Instances adopt changes only through the bootstrap's review mode.
 
+## Unreleased
+
+- Add an offline English [interactive guide](docs/ai-foundation.html) and [operating examples](docs/operating-model.md) for one mission across different AI products and teams.
+- Trace the front end, execution environment, providers, sources and handoffs. Cover Life OS with 1, 5 or 14 agents and solo development with temporary workers or sequential execution.
+- Record one authority per fact, distinguish temporary context from agent memory, and verify limits on delegation, approval and retention.
+
+- Software teams can share one developer role across multiple agents and teams. Assign ownership, isolate work, limit concurrent changes and review the integrated result.
+- Verify Git access per tool. Use existing connectors, local checkouts or scoped authentication where appropriate. Separate agent ids from host approval identities.
+- Verify the outgoing change before delivery. A read-only tool can hand off a patch.
+- Add proposal scenarios for parallel development, mixed Git access, Life OS governance and sequential fallback.
+
 ## 0.5.3 · 2026-12-17
 
 - Positioning: each instance is a team of AI agents (or one agent) dedicated to one problem.

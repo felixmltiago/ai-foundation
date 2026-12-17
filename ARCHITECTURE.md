@@ -52,8 +52,8 @@ Required sections ([template](kernel/AGENTS.md)):
 | --- | --- | --- |
 | Mission | Why this instance exists; what is out of scope | P1 |
 | Users and owners | Who it serves; who decides; who may change this file | P1, P4 |
-| Context map | Where the knowledge is: links to files in the repo, never copies | P2 |
-| Boundaries | Alone / ask first / never, including data that must not leave | P4 |
+| Context map | Authoritative source per fact, owner, readers, writers and freshness check | P2 |
+| Boundaries | Alone / ask first / never, data limits, controls, approvers and evidence | P4 |
 | Ways of working | Tone, language, conventions, definition of done | P1 |
 | Success | How outcomes are measured and when they are reviewed | P7 |
 | Architecture record | Foundation version, setup, capabilities adopted, watched and rejected, each with its reason | P3, P6 |
@@ -126,14 +126,15 @@ Permission → Discover → Understand → Setup → Decide → Approve → Gene
 | Permission | Confirms this AI tool may see this repository's content, and which paths are off-limits | Go or stop |
 | Discover | Greenfield or existing; scans an existing repo read-only (README, contribution rules, build and test commands, CI, CODEOWNERS, existing agent files, data tooling such as `dbt_project.yml`, secrets handling) | Summary of at most eight lines |
 | Understand | At most fifteen minutes, one question at a time, fourteen questions each tied to what it decides; skips what discovery answered; unknowns become watch items | Requirements list |
-| Setup | Fixes the stack with the user: workspace and location (Git, local folder or vault, cloud drive), front ends, AI providers (backend), memory store and sync, where secrets live | Setup record; adapters to generate |
+| Setup | Fixes the stack with the user: workspace and location (Git, local folder or vault, cloud drive), front ends, execution environment, providers, source ownership, memory store and sync, where secrets live | Setup record; adapters to generate |
 | Decide | From `AGENTS.md` alone, each capability is adopted (evidence today), watched (observable named) or rejected (reason); four precedence rules: separate instances first, host mechanisms first, enforced controls first, fewer at equal outcome | Proposal: `AGENTS.md` draft, adopted / watch / rejected, footprint, first review date |
 | Approve | An owner approves, edits or cuts the proposal | Approved design |
-| Generate | Writes `AGENTS.md`, the files of each adopted capability, adapters for tools in use; additive only in existing repos, delivered as a pull request | Files |
+| Generate | Writes `AGENTS.md`, the files of each adopted capability, adapters for tools in use; prepares an additive patch for an existing repository | Files |
 | Verify | Answers three questions from the files alone, stops at one boundary, adapters load, one evaluation case if adopted, nothing secret or foundation-related committed | Pass or fix |
+| Deliver | Deliver the verified changes by pull request where authorised or hand off the patch to an authorised writer | Pull request, commit, files or handoff |
 | Detach | Removes the bootstrap copy; records the foundation version in the architecture record | A sovereign instance |
 
-**Express mode** is the default for speed: three universal questions (what for, who and where, what must never happen), then a [profile](profiles/) (personal assistant, team repository, mission project, specialist) supplies a starting proposal and three more questions. Repository and agents are initialised in minutes; the gaps are filled later by the enrichment capability, which proposes short interviews when answers show missing context. The full interview remains available.
+**Express mode** is the default for speed: three universal questions (what for, who and where, what must never happen), then a [profile](profiles/) (personal assistant, software team, team repository, mission project, specialist) supplies a starting proposal and targeted questions. Repository and agents are initialised in minutes; the gaps are filled later by the enrichment capability, which proposes short interviews when answers show missing context. The full interview remains available.
 
 The same procedure in **review mode** re-checks an existing instance: are the triggers still true, which capabilities to add or remove, and which foundation changes to adopt.
 
@@ -149,8 +150,8 @@ Illustrations of what the bootstrap would choose. Every row is a separate reposi
 | Couple | Two principals | privacy-zones, capture, connectors (shared calendar), routines, feedback-loop | hierarchy, model-routing |
 | Research project | One or two agents | memory (findings, dead ends), skills (literature search, synthesis), evaluations (citation checks) | routines, interfaces |
 | Niche specialist | One agent | evaluations (heavy, expert cases), model-routing (best model per question type), context-tiering | roles, memory, routines |
-| New software project | One agent, later more | skills, workflows (change, release), evaluations (tests as cases) | memory, hierarchy |
-| Very specific house search | One agent, mission project | core memory (hard criteria), routines (new listings), connectors (listing sources), evaluations (score against criteria), feedback-loop (each rejection sharpens criteria), capture (visit notes), focus (shortlist), interfaces (phone) | roles, hierarchy, lifecycle; archived when the house is found |
+| Software product | Several developers sharing a role, independent review and a human lead | roles, coordination, version-control, skills, workflows (change, release), evaluations (tests as cases) | memory, hierarchy |
+| Very specific house search | One agent, mission project | core memory (hard criteria), routines (new listings), connectors (listing sources), evaluations (score against criteria), feedback-loop (each rejection sharpens criteria), capture (visit notes), operations (shortlist), interfaces (phone) | roles, hierarchy, lifecycle; archived when the house is found |
 | Personal assistant for someone else | That person is principal and owner | As the personal-assistant profile, chosen by them | Anything they do not need; nothing from the creator's own instance. The creator hands over and keeps no access; the owner maintains it, using review mode |
 
 Two of these instances make the point of modularity: the niche specialist is one agent with heavy evaluation and several models; the couple's instance has several concerns and none of those.
@@ -171,7 +172,7 @@ Two of these instances make the point of modularity: the niche specialist is one
   | --- | --- | --- |
   | IDE or CLI agent on the owner's machine | Reads more of the disk than the workspace | Run it in the workspace; deny-list secret paths |
   | Chat project with a connected repository | Over-broad repository access | Connect only the instance's workspace |
-  | Phone chat bot with a token | Token leak; actions from a weak model | Token scoped to one workspace, in the product's vault; act-type actions ask first |
+  | Phone chat bot | Over-broad access or stale context | Verify the connector and revision. If needed, use a scoped credential in a vault. Ask before acting. |
   | Local agent server or self-hosted agent | Broad system access without per-action approval | Its own user or container; only the instance's credentials |
   | Cloud-drive sync | The drive provider holds the files | Classify first; work data only in approved storage |
 
@@ -230,16 +231,25 @@ What the reference build proved, and what it did not, is logged in [EVIDENCE.md]
 
 ## 9. Agnostic stack: front ends, providers, stores
 
-Four choices, made in the bootstrap's Setup phase and recorded in `AGENTS.md`, each swappable through [adapters](adapters/), none named in the principles. Everything after setup is the instance's own customisation.
+During Setup, trace one request from the user to a verified result. An AI application can provide both conversation and execution. Alternatively, a bot can pass work to a separate runtime. Check the actual route before relying on delegation. See [operating model](docs/operating-model.md) and [adapters](adapters/).
 
 | Layer | Examples | Rule |
 | --- | --- | --- |
 | Front end (where people talk) | IDE and CLI agents, chat projects, phone chat bots (Grok Bot), local agent servers (OpenBot), self-hosted agents (Hermes Agent), voice apps | A thin pointer to the instance; behaviour never defined inside the product |
-| AI provider (who thinks) | Any model whose tool can read the instance: Anthropic, OpenAI, Google, xAI, open models through an API | Named only in `ai/runtime.md` when model-routing is adopted; the process is identical on every provider |
+| Execution environment | Built-in assistant, local host or separate runtime | Verify available tools, identity and isolation. Use sequential steps when delegation is unavailable. |
+| Model provider | An approved hosted service or local model | Record allowed providers in Setup. Use a routing table only when model-routing is adopted. |
 | Memory (where context lives) | The repository, a local Markdown vault (Obsidian), another store through an adapter | [memory-stores.md](adapters/memory-stores.md); plain text, one source per fact |
 | Workspace location | Local only, a Git host, or a cloud drive (Google Drive, OneDrive, iCloud, Dropbox) | Cloud sync means that vendor holds the files: classify data first; work data only in the organisation's approved storage; phone and server front ends need the workspace reachable (cloud folder, Git host or a sync) |
 
+**Parallel development.** A role defines responsibilities. A roster maps multiple agents to a role. An assignment defines one owner's work. Several teams can serve one product with shared integration checks. The [software team profile](profiles/software-team.md) covers planning, review capacity and conflict resolution. A team requires people or an execution environment to start its agents.
+
+**Access.** Pick the [Git access route](adapters/git-access.md) separately from the role and model. Verify the actual host identity, especially when several tools share an account. A reviewer using the author's identity can advise but cannot independently approve.
+
+**One interface, several workers.** The lead selects only relevant workers, limits context and permissions, checks returned evidence and reports unresolved risks. The [Life OS example](profiles/personal-assistant.md#life-os) scales from a single assistant to fourteen agents through one conversation. Team size alone requires neither a new provider nor a hierarchy.
+
 ## 10. Context as data
+
+The context map names one owner and authoritative source for each important fact. A source may be external. A cached briefing never overrides the current record. The owner approves any change to shared rules. See the [memory contract](capabilities/memory.md).
 
 An instance's context is a dataset that agents read and write. The disciplines of data engineering apply, scaled to the instance (the [context-ops](capabilities/context-ops.md) capability makes them explicit):
 

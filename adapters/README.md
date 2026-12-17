@@ -15,6 +15,6 @@ Thin pointers that make a platform read the instance's files. Behaviour is never
 
 Memory stores (repository, local vault such as Obsidian, others): [memory-stores.md](memory-stores.md).
 
-AI providers are never named in instance files except in `ai/runtime.md` (model-routing) or a Ways of working line; any provider whose tool can read the instance works.
+Record approved providers in Setup. Only model-routing needs a per-task model table. A chat product may supply the front end, runtime and model together. For a separate back end, verify the [execution route](../docs/operating-model.md#choose-a-route) and the minimum data each step needs.
 
-With roles adopted, a per-role adapter points to `AGENTS.md` plus that role's file (for example a Claude Code subagent in `.claude/agents/<role>.md`).
+With roles adopted, each configured agent points to `AGENTS.md` plus its shared role file. Use the agent id for separate configurations. For Git workspaces, select a [Git access route](git-access.md) per tool.
