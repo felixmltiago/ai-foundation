@@ -12,6 +12,9 @@
 
 ## Contract
 
+A reported quality gap with no evaluation cases yet is a **watch**, with the observable "cases show one model wins for a task type"; adopt when the cases measure it.
+
+
 One table is the only place that names models. Changing a model is one row. A fallback is defined. Each call is logged if usage-budget is adopted.
 
 ## Evidence

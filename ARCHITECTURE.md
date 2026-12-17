@@ -125,7 +125,7 @@ Permission → Discover → Understand → Setup → Decide → Approve → Gene
 | --- | --- | --- |
 | Permission | Confirms this AI tool may see this repository's content, and which paths are off-limits | Go or stop |
 | Discover | Greenfield or existing; scans an existing repo read-only (README, contribution rules, build and test commands, CI, CODEOWNERS, existing agent files, data tooling such as `dbt_project.yml`, secrets handling) | Summary of at most eight lines |
-| Understand | At most fifteen minutes, one question at a time, thirteen questions each tied to what it decides; skips what discovery answered; unknowns become watch items | Requirements list |
+| Understand | At most fifteen minutes, one question at a time, fourteen questions each tied to what it decides; skips what discovery answered; unknowns become watch items | Requirements list |
 | Setup | Fixes the stack with the user: workspace and location (Git, local folder or vault, cloud drive), front ends, AI providers (backend), memory store and sync, where secrets live | Setup record; adapters to generate |
 | Decide | From `AGENTS.md` alone, each capability is adopted (evidence today), watched (observable named) or rejected (reason); four precedence rules: separate instances first, host mechanisms first, enforced controls first, fewer at equal outcome | Proposal: `AGENTS.md` draft, adopted / watch / rejected, footprint, first review date |
 | Approve | An owner approves, edits or cuts the proposal | Approved design |

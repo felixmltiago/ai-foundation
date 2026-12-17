@@ -2,6 +2,20 @@
 
 Semantic versions. Instances adopt changes only through the bootstrap's review mode.
 
+## 0.5.1 · 2026-12-17
+
+From the first scenario runs (two models, four scenarios; failures were specification contradictions, not model errors):
+
+- Organisation AI policy asked in Permission and never again; "If existing, you are a guest".
+- Adopted (existing): capabilities the workspace already provides add no files.
+- Evidence decides both ways: profile defaults rise or drop with today's evidence.
+- interfaces only for phone bots, voice, local agent servers and self-hosted agents; IDE, CLI and chat projects get an adapter.
+- version-control trigger includes remote front ends reaching the workspace through a Git host; bot adapter gets a cloud-drive variant; chat-project adapter gets a local folder or vault variant.
+- model-routing: a reported gap without cases is a watch.
+- Setup: tool's own memory off by default; first provider chosen by the Never rules.
+- Profiles: mission-project collects each criterion, separates scoring from evaluations, closes in Success; team-repository and specialist defaults made deterministic.
+- Scenario expectations corrected for the personal assistant and the specialist; runs logged.
+
 ## 0.5.0 · 2026-12-17
 
 Shrink and prove.

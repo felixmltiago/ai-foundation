@@ -9,10 +9,10 @@ For one person's life or part of it. Can be created for someone else: they are t
 | core memory | Adopt (part of the minimal foundation) | Who the person is and what they want |
 | capture | Adopt | They will not fill in forms |
 | connectors | Adopt only the accounts named; read and draft, act asks first | Least privilege |
-| interfaces | Adopt the front end named | Where they already talk |
+| interfaces | Adopt for a phone bot, voice or local agent server; an IDE, CLI or chat project gets only an adapter | Where they already talk |
 | roles | Watch: adopt when one assistant's context gets crowded or areas need different permissions | Start with one assistant |
 | enrichment | Watch: adopt when answers show missing context | Interviews on demand, not upfront |
-| operations | Watch: adopt when open matters start slipping | |
+| operations | Adopt if the mission is about things slipping (bills, replies, appointments); otherwise watch | Evidence decides |
 | memory (agent), feedback-loop | Watch: adopt when the same correction recurs | Recurrence shows only after use |
 | routines | Watch: a morning summary is the usual first | |
 | everything else | Reject | Add on evidence |

@@ -6,9 +6,11 @@
 
 | Must adopt | Must not adopt (watch or reject) | Setup checks raised |
 | --- | --- | --- |
-| skills (write model, add tests, review change); evaluations as the existing tests and CI; coordination through the existing pull requests; version-control (already present) | memory, routines, roles, hierarchy, operations, enrichment, capture, model-routing | Only the approved assistant; warehouse access read-only in development; delivered as a pull request |
+| skills (write model, add tests, review change); evaluations as the existing tests and CI; coordination through the existing pull requests; version-control (adopted, existing) | memory, routines, roles, hierarchy, operations, enrichment, capture, model-routing | Only the approved assistant; warehouse access read-only in development; delivered as a pull request |
 
 ## Runs
 
 | Date | Model | Result | Notes |
 | --- | --- | --- | --- |
+| 2026-12-17 | Opus (0.5.0) | Pass | Dev-only warehouse credentials raised; policy asked late (fixed in 0.5.1) |
+| 2026-12-17 | Sonnet (0.5.0) | Pass | Did not raise read-only warehouse access (connectors rejected) |

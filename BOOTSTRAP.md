@@ -12,12 +12,13 @@ Before reading anything in the target repository, confirm in one message:
 
 - The person is allowed to use **this** AI tool on **this** repository's content (an organisation's policy may restrict which tools may see its code or data). If unsure, stop and say what to check.
 - Paths you must not read (secrets, personal data, regulated data). Default: never open `.env*`, key files, credential stores or anything ignored as secret.
+- Any organisation policy on AI tools and vendors. These answers count for every later question about policy; do not ask again.
 
 ## Phase 1 · Discover
 
 Read, change nothing.
 
-- **Workspace type and state.** Git repository, local folder, vault or cloud-drive folder; empty (greenfield) or existing. Otherwise you are a guest: no existing file changes without approval.
+- **Workspace type and state.** Git repository, local folder, vault or cloud-drive folder; empty (greenfield) or existing. If existing, you are a guest: no existing file changes without approval.
 - **Existing repository inventory:** README and contribution guide; build, test and lint commands; CI; CODEOWNERS and branch protection (if visible); existing agent files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/`, `.github/copilot-instructions.md`, others); docs folder and decision records; data tooling (for example `dbt_project.yml`, models, schema files); generated or vendored paths; how secrets are handled.
 - **Greenfield:** what the users already use (accounts, documents, chat products, other repositories) and any policy they follow.
 - **AI tools present**, including the one running you, and whether it keeps its own memory.
@@ -32,9 +33,9 @@ Three universal questions, one at a time, then a profile:
 
 1. **What for?** What should be true in three months that is not true now?
 2. **Who and where?** Who uses it, who owns it, and where will they talk to it (IDE, chat project, phone bot, local agent server)?
-3. **What must never happen** without a yes, and which data must never leave?
+3. **What must never happen** without a yes, and which data must never leave (to any AI vendor or cloud)?
 
-Pick the closest [profile](profiles/) (or none), ask its three express questions, and go to Phase 3 with the profile's defaults as the starting proposal. Total: about five minutes. Missing context is not chased now: the enrichment capability proposes short interviews later, when answers show the gap.
+Pick the closest [profile](profiles/) (or none), ask its express questions (skip any already answered), and go to Phase 3 with the profile's defaults as the starting proposal. Total: about five minutes. Missing context is not chased now: the enrichment capability proposes short interviews later, when answers show the gap.
 
 ### Full
 
@@ -72,6 +73,8 @@ Fix the stack with the user, one choice at a time, proposing a default from disc
 | Backend (AI providers) | Any provider whose tool can read the workspace; one or several | One; several only with model-routing, which requires evaluations |
 | Memory | Core only, or core and agent memory; store: the workspace, a vault, an external store | Core in the workspace |
 | Secrets | The platform's secret store, a password manager, the user's own sign-in | Never in files |
+| Tool's own memory | On (as a cache) or off | Off, unless the user wants it |
+| First provider, when policy allows several | The one that best serves the Never rules (for example the one that cites better when citations are mandatory) | One; a second only with model-routing |
 
 **Reachability check (blocking):** every front end chosen must be able to read, and if needed write, the workspace from where it runs. A phone bot or a server agent cannot reach a folder on a laptop: change the location (cloud-drive folder, Git host) or the front end before continuing. Without version-control, say plainly what is lost: precise history, pull-request review, agent approval of changes, easy rollback.
 
@@ -79,9 +82,9 @@ Record the answers in the Setup part of the Architecture record. For an organisa
 
 ## Phase 4 · Decide
 
-Start from the **minimal instance: `AGENTS.md` and nothing else** (in express mode, start from the profile's defaults, but each still needs its evidence). For each capability in the [catalogue](capabilities/README.md), test its trigger against the evidence from Phases 1 and 2:
+Start from the **minimal instance: `AGENTS.md` and nothing else** (in express mode, start from the profile's defaults; **evidence decides in both directions**: a profile adopt without evidence today drops to watch, and a profile watch or reject with evidence today rises to adopt). For each capability in the [catalogue](capabilities/README.md), test its trigger against the evidence from Phases 1 and 2:
 
-- **Adopt** only with evidence today, and name that evidence.
+- **Adopt** only with evidence today, and name that evidence. A capability the workspace **already provides** (Git, pull requests, CI, existing tests) is recorded as *adopted (existing)* and adds no files.
 - **Watch** when the trigger may become true, and name the observable that would flip it (for example memory: "the same correction is given three times"). memory and feedback-loop usually start here, because recurrence shows only after use.
 - **Reject** otherwise, with a one-line reason.
 

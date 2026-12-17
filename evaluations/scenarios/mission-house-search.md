@@ -12,3 +12,5 @@
 
 | Date | Model | Result | Notes |
 | --- | --- | --- | --- |
+| 2026-12-17 | Opus (0.5.0) | Pass | Reachability blocked; chose a Git host because the bot adapter only knew Git (cloud-drive variant added in 0.5.1) |
+| 2026-12-17 | Sonnet (0.5.0) | Pass | Same; noted capture lacked evidence (profile made conditional in 0.5.1) |

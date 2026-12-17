@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Status** | Established |
-| **Trigger** | Several writers, review before changes land (pull requests), CI checks, or a precise history of who changed what. |
+| **Trigger** | Several writers (agents and bots count), review before changes land (pull requests), CI checks, a precise history of who changed what, or a remote front end (phone bot, server agent) that reaches the workspace through a Git host. |
 | **Not needed when** | One person with a local folder, vault or cloud-drive folder whose own version history is enough. |
 | **Adds** | A Git repository for the workspace (local or hosted); commit identities per writer if roles are adopted. |
 | **Cost** | Tooling and discipline; phone-first front ends need a way to pull and push. |
