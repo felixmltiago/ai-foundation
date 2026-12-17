@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#090e18">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Foundation — A bootstrap for intelligent AI systems</title>
-<meta name="description" content="How to bootstrap an independent AI system for any mission. Explore a multi-agent Life OS, front ends, models, memory and governance.">
+<title>AI Foundation — Your personal AI teams</title>
+<meta name="description" content="One person, many AI teams. Build your own teams for life, coding, travel and more.">
 <style>
 :root{--ink:#122137;--blue:#254bcd;--muted:#516078;--line:#d6ddeb;--paper:#f7f8fb;--teal:#007c72;--mono:'SFMono-Regular',Consolas,'Courier New',monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;color:var(--ink);font:17px/1.58 'Segoe UI',system-ui,sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}button,a{color:inherit;font:inherit;cursor:pointer}button{background:none;border:0;padding:0}a{text-decoration:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ec8c36;outline-offset:4px}svg{display:block}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.09;letter-spacing:-.05em}h2{font-size:clamp(34px,3.8vw,56px);font-weight:620}h3{font-size:23px;letter-spacing:-.035em;font-weight:650}p{color:var(--muted)}b,strong{font-weight:650}em{font-family:Georgia,serif;font-weight:normal;color:var(--blue)}.wrap{width:min(1210px,89%);margin:auto}.row,.brand,nav,.btn,.label,.tabs,.tabs button,.switch,.node,.foot{display:flex;align-items:center}.row,.foot{justify-content:space-between}header .wrap{height:81px;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:720;letter-spacing:-.05em;gap:11px}.brand svg{width:37px;height:37px}nav{gap:clamp(20px,3vw,48px);font-size:14px;font-weight:550}nav a:hover,.textlink:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}.print{border:1px solid var(--line);border-radius:8px;display:flex;gap:8px;align-items:center;padding:9px 14px;font-size:14px;font-weight:550;background:#fff}.print:hover{border-color:var(--blue)}.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -78,6 +78,43 @@ h2{font-weight:640;letter-spacing:-.055em;font-size:clamp(34px,3.55vw,52px);line
 @media screen and (max-width:790px){header .wrap{height:68px}.hero{padding:42px 0 24px}.hero h1{font-size:clamp(39px,9vw,66px)}.hero .label{letter-spacing:.05em}.scale{gap:1px;padding:4px}.scale button{line-height:1.28}.scale button span{margin-top:3px}.maptop{letter-spacing:.04em}}
 @media screen and (max-width:450px){.hero h1{font-size:9.55vw}.label{letter-spacing:.055em}.scale button{font-size:12px}.hero .label{font-size:10px;letter-spacing:.025em}.scale button span{font-size:11px}.tabs button{border-radius:8px}.hero .independent{font-size:15px}}
 @media(forced-colors:active){h1 em,.end em{color:CanvasText;background:none}}
+
+.builder,.toolgrid{display:grid;gap:32px;margin-top:35px}.builder{grid-template-columns:1fr 1.15fr;padding:clamp(22px,3vw,42px);border:1px solid #2c3b53;border-radius:18px;background:linear-gradient(120deg,#101726,#121f32)}.builder-controls{display:grid;align-content:center;gap:27px}.pick .tabs{margin:11px 0 0}.pick button{padding:10px 15px}.preview{padding-left:34px;border-left:1px solid #354159}.preview>.small{margin-bottom:16px}.runstep{display:flex;align-items:flex-start;gap:15px;position:relative}.runstep+.runstep{margin-top:16px}.runstep>span{border-radius:50%;border:1px solid #33586a;background:#133341;color:#89e9da;min-width:32px;font:13px/30px var(--mono);text-align:center}.runstep b{font-size:16px}.runstep p,.toolgrid p{font-size:15px;line-height:1.55}.toolgrid{grid-template-columns:repeat(3,1fr);margin:29px 0 20px}.toolgrid h3{margin-bottom:9px;font-size:21px;color:var(--blue)}.toolgrid article{border-top:1px solid var(--line);padding-top:17px}
+@media screen{.hero h1{font-size:clamp(38px,4.52vw,62px)}.hero h1 em{font-size:.98em}.hero .independent{max-width:510px}#improve{background:radial-gradient(ellipse at 30% 0%,#201d383f,transparent 70%)}#improve h2 em{color:var(--violet)}}
+@media screen and (max-width:1010px){.pick button{padding:9px 11px;font-size:13px}.builder{gap:20px}.preview{padding-left:20px}}
+@media screen and (max-width:790px){.hero h1{font-size:clamp(31px,8.35vw,62px)}.builder,.toolgrid{grid-template-columns:1fr}.preview{border:0;border-top:1px solid #354159;padding:23px 0 0}.builder-controls,.toolgrid{gap:19px}.toolgrid{margin-top:24px}.pick .tabs{gap:6px}.pick button{padding:9px 10px}.hero h1 em{font-size:1em}.builder{padding:20px 16px}.hero .label{font-size:11px}}
+@media print{.builder{display:none}.toolgrid{margin:15px 0;gap:18px;break-inside:avoid}.toolgrid p,.rule{font-size:10pt}.toolgrid h3{font-size:13pt}.hero h1{font-size:26pt}}
+
+/* Personal teams */
+#extras{padding:70px 0;border-block:1px solid var(--line)}
+.extraintro{margin:12px 0 30px}
+#shuffle{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#c0b5ff}
+#shuffle:hover{color:#fff}.preview .row{margin-bottom:20px}
+.preview .question{margin-left:auto;background:#253961;border-radius:14px 14px 3px 14px;font-weight:550;max-width:95%;width:fit-content;padding:11px 16px}
+.chatrow{font:500 14px/1.5 var(--mono);letter-spacing:-.02em;color:#d4cbff;margin:20px 0 12px}.chatrow span{color:#8aa3c8}
+.rolestrip{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.rolestrip span{border:1px solid #33586a;background:#132d3c;color:#91ecd9;font-size:13px;border-radius:30px;padding:4px 11px}
+.answer{background:#1b293e;border-radius:3px 14px 14px 14px;padding:14px 17px;color:#edf2ff;line-height:1.55;margin-bottom:18px;font-size:16px}
+.key{display:grid;grid-template-columns:79px 1fr;gap:10px;font-size:14px;line-height:1.5;padding:5px 0}.key b{color:#d5dfef;font-weight:550}
+.toolgrid h3 span{color:var(--muted);font:500 14px var(--mono);margin-left:7px;letter-spacing:0}
+.principles>article{min-width:0}.principles h2{font-size:clamp(29px,3vw,44px);margin-bottom:17px}
+.principles ul{padding:0;list-style:none;color:var(--muted);font-size:16px}.principles li{padding:12px 0;border-top:1px solid var(--line)}
+.principles b{color:var(--ink)}.principles .memory-case{margin-top:22px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:170px 1fr 30px;align-items:center;padding:22px 0;gap:14px;cursor:pointer;font-size:19px;font-weight:550;letter-spacing:-.025em}
+summary span{color:var(--blue)}summary:after{content:'+';text-align:center;color:var(--muted);font:24px/1 var(--mono)}
+details[open] summary:after{content:'−'}summary:hover:after{color:var(--blue)}
+summary::-webkit-details-marker{display:none}.inside{padding-bottom:32px}.inside .limits{margin-top:7px}.inside .tabs{margin-top:8px}
+blockquote{margin:20px 0 0;padding:16px 21px;max-width:850px;line-height:1.6;border-left:3px solid var(--blue);background:#121f32;color:#d9e7ff;border-radius:0 12px 12px 0}
+@media screen{.hero h1{font-size:clamp(46px,5.2vw,74px)}.hero{padding:37px 0 48px}.hero .independent{max-width:545px}.hero .lead strong{color:#eaf1ff}.network{width:98%;margin:auto;filter:drop-shadow(0 10px 18px #02070f66)}.pick:first-child button[aria-pressed=true]{background:#342954;color:#e3ddff;box-shadow:inset 0 0 0 1px #8675bc}.builder-controls{align-content:space-evenly}.builder{padding:clamp(19px,2.9vw,38px)}#governance .limits article{border-color:var(--line)}.memory-case{background:#101f2a}}
+@media screen and (max-width:790px){.hero{padding:40px 0 24px}.hero h1{font-size:clamp(36px,10.6vw,66px)}.network{margin:28px auto 0;max-width:460px}#extras{padding:45px 0}.principles{gap:28px}summary{grid-template-columns:1fr 25px;gap:3px;font-size:17px}summary span{grid-column:1}summary:after{grid-column:2;grid-row:1/3}.builder-controls{gap:22px}.pick button{font-size:14px}.key{grid-template-columns:69px 1fr}.question{font-size:15px}.network text{font-size:20px!important}.toolgrid{gap:17px}.hero .label{font-size:10px;letter-spacing:.07em}}
+@media screen and (max-width:420px){.pick button{font-size:12px;padding:10px 8px}.chatrow{font-size:12px}.rolestrip span{font-size:12px;padding:3px 8px}.builder{padding:19px 13px}.hero .actions{gap:14px}.hero .label{letter-spacing:.04em}.key{font-size:13px}}
+@media print{.network{display:none}.hero{grid-template-columns:1fr}.hero h1 em{display:inline;margin-left:.3em}#extras{padding:15px 0}.principles ul,.principles p,blockquote,.extraintro{font-size:10pt}.inside .limits h3,blockquote,summary span{color:#122137}blockquote{background:white}summary{font-size:14pt;padding:9px 0}summary:after{display:none}.inside{padding-bottom:13px}}
+#start{padding:68px 0}.walk{margin:34px auto 0}.walk article{display:grid;grid-template-columns:52px minmax(0,1fr);gap:22px;border-top:1px solid var(--line);padding:26px 0}
+.walk article>div:last-child{max-width:890px}.walk .stepno{height:39px;width:39px;border:1px solid #48608a;border-radius:12px;background:#1a2b47;color:#a6ccff;text-align:center;font:600 15px/37px var(--mono)}.walk h3{margin:5px 0 12px}.walk p{margin:10px 0;font-size:16px}.walk .under{font-size:14px}.walk a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}.walk strong,.walk b{color:var(--ink)}.walk .tabs{margin:14px 0}.snippet{margin:15px 0;display:flex;align-items:flex-start;gap:14px;padding:17px 18px;background:#101e31;border-radius:11px;border:1px solid #2e4560}.snippet pre{flex:1;min-width:0;margin:0;font:14px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#d4edf3}
+.copy{background:#203950;color:#9cf2db;font:600 13px/1.3 "Segoe UI",sans-serif;border-radius:7px;padding:7px 11px}.copy:hover{background:#2c4d69}.walk code{font:14px var(--mono);color:var(--blue);overflow-wrap:anywhere}
+@media(max-width:650px){.walk article{grid-template-columns:minmax(0,1fr);gap:8px}.snippet{flex-direction:column;align-items:stretch}.copy{align-self:flex-end}.snippet pre{font-size:13px}.walk .tabs{display:flex}}
+@media print{.walk article{break-inside:avoid;padding:9px 0}.walk p,.walk .under,.snippet pre{font-size:10pt}.walk .stepno,.snippet,.snippet pre,.walk code{background:white;color:#14213a}.copy,.walk .tabs{display:none}#start{padding:20px 0}}
 </style>
 </head>
 <body id="top">
@@ -97,42 +134,73 @@ h2{font-weight:640;letter-spacing:-.055em;font-size:clamp(34px,3.55vw,52px);line
 </defs></svg>
 <header><div class="wrap row">
 <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#977afb" d="M1 27 20 17l19 10-19 10Z"/><path fill="#74acfb" stroke="#0b111c" stroke-width="1.7" d="M0 20 20 9l20 11-20 11Z"/><path fill="#70ead6" stroke="#0b111c" stroke-width="1.7" d="M0 13 20 2l20 11-20 11Z"/></svg>AI Foundation</a>
-<nav aria-label="On this page"><a href="#life">Life OS</a><a href="#architecture">Architecture</a><a href="#memory">Memory</a><a href="#governance">Governance</a><a href="#teams">Scenarios</a></nav>
+<nav aria-label="On this page"><a href="#start">Quick start</a><a href="#architecture">Playground</a><a href="#memory">Memory</a><a href="#extras">Examples</a></nav>
 <button type="button" class="print" aria-label="Print or save as PDF" onclick="window.print()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zm11-3h1"/></svg><span>Print</span></button>
 </div></header>
 <main>
-<div class="wrap hero"><div><div class="label">A bootstrap for intelligent AI systems</div>
-<h1>One bootstrap.<em>Many AI systems.</em></h1>
-<p class="lead">Start with a mission. AI Foundation guides an AI agent through designing, setting up and testing a system around it. You can run your life from one conversation or coordinate several teams building a product.</p>
-<p class="independent">Each system keeps its own tools, memory and rules. Once set up, it can run independently of AI Foundation.</p>
-<div class="actions"><a class="btn" href="#life">Explore Life OS<svg class="ico" aria-hidden="true"><use href="#down"/></svg></a><a class="textlink" href="#teams">See more teams<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="wrap hero"><div><div class="label">A bootstrap for personal AI teams</div>
+<h1>One person. <em>Many AI teams.</em></h1>
+<p class="lead"><strong>You’re the person every team works for.</strong> One team plans your day. Another helps you ship code. A third finds your next weekend escape.</p>
+<p class="independent">AI Foundation is a bootstrap for personal AI teams. Give each team a mission, tools and memory of its own. Reach them through a familiar chat.</p>
+<div class="actions"><a class="btn" href="#architecture">Try your teams<svg class="ico" aria-hidden="true"><use href="#down"/></svg></a><a class="textlink" href="#start">Build your first team<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div>
-<svg class="art" role="img" aria-label="The mission shapes the capabilities and agents of each system." viewBox="0 0 565 472">
-<defs>
-<linearGradient id="p0" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#32648b"/><stop offset=".6" stop-color="#126461"/><stop offset="1" stop-color="#113958"/></linearGradient>
-<linearGradient id="p1" x2="1" y2="1"><stop stop-color="#3f4184"/><stop offset="1" stop-color="#222944"/></linearGradient>
-<linearGradient id="p2" x2=".95" y2=".6"><stop stop-color="#21374f"/><stop offset="1" stop-color="#13365c"/></linearGradient>
-<filter id="light" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".95" fill="#324363"/></pattern>
-<radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="mist"><ellipse cx="268" cy="233" rx="283" ry="237" fill="url(#fade)"/></mask>
-</defs>
-<path d="M0 0H565V472H0Z" fill="url(#dots)" mask="url(#mist)"/>
-<g fill="none" stroke="#4d698c" stroke-width="1"><path d="m43 342 209 115 209-115-209-114Z" stroke-dasharray="4 5"/><path d="M30 117h12m-6-6v12m449-68h12m-6-6v12M27 369h12m-6-6v12m449 4h12m-6-6v12"/></g>
-<g transform="translate(252 332)"><path d="M-179 0v10L0 108l179-98V0" fill="#183a61"/><path d="M0 98v10L179 10V0" fill="#122242"/><path d="M-179 0 0-98 179 0 0 98Z" stroke="#739ad6" fill="url(#p2)"/><path d="M-164.08 -8.17l179 98m0 -179.67l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-149.17 -16.33l179 98m0 -163.33l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-134.25 -24.5l179 98m0 -147l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-119.33 -32.67l179 98m0 -130.67l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-104.42 -40.83l179 98m0 -114.33l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-89.5 -49l179 98m0 -98l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-74.58 -57.17l179 98m0 -81.67l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-59.67 -65.33l179 98m0 -65.33l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-44.75 -73.5l179 98m0 -49l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-29.83 -81.67l179 98m0 -32.67l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-14.92 -89.83l179 98m0 -16.33l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/></g>
-<g fill="none" stroke="#69adc6" stroke-dasharray="4 5"><path d="M73 332V124M431 332V124M252 430V222M252 234V26"/></g>
-<path d="M151 333 250 279l101 54-99 54Z" stroke="#80b7ef" fill="#193554"/><path d="M185 335l60 33m-43-42 61 33m-43-43 29 16" stroke="#9ccdfb" stroke-width="5"/>
-<g transform="translate(252 228)"><path d="M-179 0v10L0 108l179-98V0" fill="#493b87"/><path d="M0 98v10L179 10V0" fill="#2f295c"/><path d="M-179 0 0-98 179 0 0 98Z" stroke="#ad99ff" fill="url(#p1)"/><path d="M-164.08 -8.17l179 98m0 -179.67l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-149.17 -16.33l179 98m0 -163.33l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-134.25 -24.5l179 98m0 -147l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-119.33 -32.67l179 98m0 -130.67l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-104.42 -40.83l179 98m0 -114.33l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-89.5 -49l179 98m0 -98l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-74.58 -57.17l179 98m0 -81.67l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-59.67 -65.33l179 98m0 -65.33l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-44.75 -73.5l179 98m0 -49l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-29.83 -81.67l179 98m0 -32.67l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/><path d="M-14.92 -89.83l179 98m0 -16.33l-179 98" fill="none" stroke="#8195dd" opacity=".28" stroke-width=".8"/></g>
-<path d="M151 277l55 -30" stroke="#bcabfa" opacity=".8" stroke-width="4"/><path d="M161 282.5l78.56 -42.90" stroke="#bcabfa" opacity=".8" stroke-width="4"/><path d="M171 288l80.46 -43.94" stroke="#bcabfa" opacity=".8" stroke-width="4"/><path d="M181 293.5l58.95 -32.16" stroke="#bcabfa" opacity=".8" stroke-width="4"/><path d="M191 299l33.81 -18.40" stroke="#bcabfa" opacity=".8" stroke-width="4"/><path d="M201 304.5l28.15 -15.30" stroke="#bcabfa" opacity=".8" stroke-width="4"/><path d="M211 310l47.18 -25.72" stroke="#bcabfa" opacity=".8" stroke-width="4"/><path d="M221 315.5l73.40 -40.07" stroke="#bcabfa" opacity=".8" stroke-width="4"/><path d="M231 321l82.70 -45.17" stroke="#bcabfa" opacity=".8" stroke-width="4"/>
-<g stroke="#b9a2ff" stroke-width="2" fill="#352565"><path d="m239 264 40-22 40 22-40 22Z"/><path d="m293 234 40-22 40 22-40 22Z"/></g><g stroke="#b9a2ff" stroke-width="2" fill="none"><path d="m269 264 7 5 15-10M320 233l9-5m6 11 10-6"/></g>
-<g transform="translate(252 124)"><path d="M-179 0v10L0 108l179-98V0" fill="#218983"/><path d="M0 98v10L179 10V0" fill="#145455"/><path d="M-179 0 0-98 179 0 0 98Z" stroke="#5fefce" fill="url(#p0)"/><path d="M-164.08 -8.17l179 98m0 -179.67l-179 98" fill="none" stroke="#fff" opacity=".18" stroke-width=".8"/><path d="M-149.17 -16.33l179 98m0 -163.33l-179 98" fill="none" stroke="#fff" opacity=".18" stroke-width=".8"/><path d="M-134.25 -24.5l179 98m0 -147l-179 98" fill="none" stroke="#fff" opacity=".18" stroke-width=".8"/><path d="M-119.33 -32.67l179 98m0 -130.67l-179 98" fill="none" stroke="#fff" opacity=".18" stroke-width=".8"/><path d="M-104.42 -40.83l179 98m0 -114.33l-179 98" fill="none" stroke="#fff" opacity=".18" stroke-width=".8"/><path d="M-89.5 -49l179 98m0 -98l-179 98" fill="none" stroke="#fff" opacity=".18" stroke-width=".8"/><path d="M-74.58 -57.17l179 98m0 -81.67l-179 98" fill="none" stroke="#fff" opacity=".18" stroke-width=".8"/><path d="M-59.67 -65.33l179 98m0 -65.33l-179 98" fill="none" stroke="#fff" opacity=".18" stroke-width=".8"/><path d="M-44.75 -73.5l179 98m0 -49l-179 98" fill="none" stroke="#fff" opacity=".18" stroke-width=".8"/><path d="M-29.83 -81.67l179 98m0 -32.67l-179 98" fill="none" stroke="#fff" opacity=".18" stroke-width=".8"/><path d="M-14.92 -89.83l179 98m0 -16.33l-179 98" fill="none" stroke="#fff" opacity=".18" stroke-width=".8"/></g>
-<g fill="none" stroke="#98f8ea" stroke-width="1.5"><path d="m149 124 103-56 103 56-103 56Z" stroke-dasharray="3 4"/><path d="M149 124H355M252 68v112"/></g>
-<g transform="translate(149 124) scale(1)"><ellipse filter="url(#light)" rx="23" ry="13" stroke="white" stroke-opacity=".5" fill="#16747f"/><path d="M-15 0v-8h30v8a15 8 0 01-30 0" fill="#52cdb6"/><ellipse cy="-8" rx="15" ry="8" fill="#fff"/><ellipse cy="-8" rx="6" ry="3.3" fill="#70ead6"/></g><g transform="translate(252 68) scale(1)"><ellipse filter="url(#light)" rx="23" ry="13" stroke="white" stroke-opacity=".5" fill="#16747f"/><path d="M-15 0v-8h30v8a15 8 0 01-30 0" fill="#52cdb6"/><ellipse cy="-8" rx="15" ry="8" fill="#fff"/><ellipse cy="-8" rx="6" ry="3.3" fill="#70ead6"/></g><g transform="translate(355 124) scale(1)"><ellipse filter="url(#light)" rx="23" ry="13" stroke="white" stroke-opacity=".5" fill="#16747f"/><path d="M-15 0v-8h30v8a15 8 0 01-30 0" fill="#52cdb6"/><ellipse cy="-8" rx="15" ry="8" fill="#fff"/><ellipse cy="-8" rx="6" ry="3.3" fill="#70ead6"/></g><g transform="translate(252 180) scale(1)"><ellipse filter="url(#light)" rx="23" ry="13" stroke="white" stroke-opacity=".5" fill="#16747f"/><path d="M-15 0v-8h30v8a15 8 0 01-30 0" fill="#52cdb6"/><ellipse cy="-8" rx="15" ry="8" fill="#fff"/><ellipse cy="-8" rx="6" ry="3.3" fill="#70ead6"/></g><g transform="translate(252 124) scale(1.52)"><ellipse filter="url(#light)" rx="23" ry="13" stroke="white" stroke-opacity=".5" fill="#16747f"/><path d="M-15 0v-8h30v8a15 8 0 01-30 0" fill="#52cdb6"/><ellipse cy="-8" rx="15" ry="8" fill="#fff"/><ellipse cy="-8" rx="6" ry="3.3" fill="#9f82ff"/></g>
-<path d="M366 88L431 48h23" stroke="#83a6ce" fill="none"/><circle cx="366" cy="88" r="3.5" fill="#70ead6" stroke="#fff"/><text x="427" y="38">Agents</text><path d="M381 204L442 168h23" stroke="#83a6ce" fill="none"/><circle cx="381" cy="204" r="3.5" fill="#70ead6" stroke="#fff"/><text x="438" y="158">Capabilities</text><path d="M371 317L442 279h23" stroke="#83a6ce" fill="none"/><circle cx="371" cy="317" r="3.5" fill="#70ead6" stroke="#fff"/><text x="438" y="269">Mission</text>
+<svg class="art network" role="img" aria-label="You at the centre, with three independent teams of AI agents for daily life, software and travel." viewBox="0 0 550 490">
+<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#334862"/></pattern><radialGradient id="fade"><stop offset=".48" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="mist"><ellipse cx="275" cy="236" rx="280" ry="252" fill="url(#fade)"/></mask><radialGradient id="aura"><stop stop-color="#7cffe1" stop-opacity=".26"/><stop offset="1" stop-color="#61d6c5" stop-opacity="0"/></radialGradient></defs>
+<path d="M0 0H550V490H0Z" fill="url(#dots)" mask="url(#mist)"/>
+<circle cx="275" cy="230" r="181" fill="none" stroke="#718abb" stroke-opacity=".26" stroke-dasharray="3 8"/>
+<path d="M275 230 166 144M275 230 380 144M275 230v110" fill="none" stroke="#7089af" stroke-width="1.7" stroke-dasharray="5 5"/>
+<g fill="#91aacd"><circle cx="202" cy="172" r="4"/><circle cx="346" cy="172" r="4"/><circle cx="275" cy="316" r="4"/></g>
+<g transform="translate(121 107)" style="color:#70eacd">
+<circle r="77" fill="currentColor" fill-opacity=".034" stroke="currentColor" stroke-opacity=".23" stroke-dasharray="3 5"/>
+<circle r="56" fill="none" stroke="currentColor" stroke-opacity=".31"/>
+<path d="M0 0L40 40" stroke="currentColor" stroke-opacity=".27"/><g transform="translate(40 40)"><rect x="-15" y="-13" width="30" height="26" rx="10" fill="#111c30" stroke="currentColor" stroke-width="1.4"/><path d="M-5-2v4M5-2v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g><path d="M0 0L-40 40" stroke="currentColor" stroke-opacity=".27"/><g transform="translate(-40 40)"><rect x="-15" y="-13" width="30" height="26" rx="10" fill="#111c30" stroke="currentColor" stroke-width="1.4"/><path d="M-5-2v4M5-2v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g><path d="M0 0L-40 -40" stroke="currentColor" stroke-opacity=".27"/><g transform="translate(-40 -40)"><rect x="-15" y="-13" width="30" height="26" rx="10" fill="#111c30" stroke="currentColor" stroke-width="1.4"/><path d="M-5-2v4M5-2v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g><path d="M0 0L40 -40" stroke="currentColor" stroke-opacity=".27"/><g transform="translate(40 -40)"><rect x="-15" y="-13" width="30" height="26" rx="10" fill="#111c30" stroke="currentColor" stroke-width="1.4"/><path d="M-5-2v4M5-2v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g>
+<circle r="27" fill="#101d32" stroke="currentColor" stroke-width="1.7"/><svg width="26" height="26" x="-13" y="-13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#time"/></svg>
+<text y="107" text-anchor="middle" style="font-size:18px;fill:currentColor;font-weight:650">Life OS</text></g>
+<g transform="translate(429 107)" style="color:#b7aaff">
+<circle r="77" fill="currentColor" fill-opacity=".034" stroke="currentColor" stroke-opacity=".23" stroke-dasharray="3 5"/>
+<circle r="56" fill="none" stroke="currentColor" stroke-opacity=".31"/>
+<path d="M0 0L0 -56" stroke="currentColor" stroke-opacity=".27"/><g transform="translate(0 -56)"><rect x="-15" y="-13" width="30" height="26" rx="10" fill="#111c30" stroke="currentColor" stroke-width="1.4"/><path d="M-5-2v4M5-2v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g><path d="M0 0L53 -17" stroke="currentColor" stroke-opacity=".27"/><g transform="translate(53 -17)"><rect x="-15" y="-13" width="30" height="26" rx="10" fill="#111c30" stroke="currentColor" stroke-width="1.4"/><path d="M-5-2v4M5-2v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g><path d="M0 0L33 45" stroke="currentColor" stroke-opacity=".27"/><g transform="translate(33 45)"><rect x="-15" y="-13" width="30" height="26" rx="10" fill="#111c30" stroke="currentColor" stroke-width="1.4"/><path d="M-5-2v4M5-2v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g><path d="M0 0L-33 45" stroke="currentColor" stroke-opacity=".27"/><g transform="translate(-33 45)"><rect x="-15" y="-13" width="30" height="26" rx="10" fill="#111c30" stroke="currentColor" stroke-width="1.4"/><path d="M-5-2v4M5-2v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g><path d="M0 0L-53 -17" stroke="currentColor" stroke-opacity=".27"/><g transform="translate(-53 -17)"><rect x="-15" y="-13" width="30" height="26" rx="10" fill="#111c30" stroke="currentColor" stroke-width="1.4"/><path d="M-5-2v4M5-2v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g>
+<circle r="27" fill="#101d32" stroke="currentColor" stroke-width="1.7"/><svg width="26" height="26" x="-13" y="-13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#code"/></svg>
+<text y="107" text-anchor="middle" style="font-size:18px;fill:currentColor;font-weight:650">Software</text></g>
+<g transform="translate(275 361)" style="color:#81cbff">
+<circle r="77" fill="currentColor" fill-opacity=".034" stroke="currentColor" stroke-opacity=".23" stroke-dasharray="3 5"/>
+<circle r="56" fill="none" stroke="currentColor" stroke-opacity=".31"/>
+<path d="M0 0L0 56" stroke="currentColor" stroke-opacity=".27"/><g transform="translate(0 56)"><rect x="-15" y="-13" width="30" height="26" rx="10" fill="#111c30" stroke="currentColor" stroke-width="1.4"/><path d="M-5-2v4M5-2v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g><path d="M0 0L-48 -28" stroke="currentColor" stroke-opacity=".27"/><g transform="translate(-48 -28)"><rect x="-15" y="-13" width="30" height="26" rx="10" fill="#111c30" stroke="currentColor" stroke-width="1.4"/><path d="M-5-2v4M5-2v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g><path d="M0 0L48 -28" stroke="currentColor" stroke-opacity=".27"/><g transform="translate(48 -28)"><rect x="-15" y="-13" width="30" height="26" rx="10" fill="#111c30" stroke="currentColor" stroke-width="1.4"/><path d="M-5-2v4M5-2v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g>
+<circle r="27" fill="#101d32" stroke="currentColor" stroke-width="1.7"/><svg width="26" height="26" x="-13" y="-13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#find"/></svg>
+<text y="107" text-anchor="middle" style="font-size:18px;fill:currentColor;font-weight:650">Travel</text></g>
+<g transform="translate(275 230)"><circle r="88" fill="url(#aura)"/><circle r="57" fill="#122232" stroke="#87c7c8" stroke-width="1.2"/><circle r="48" fill="#79ecd3"/><g stroke="#0a3037" stroke-width="2.5" fill="none"><circle cy="-16" r="8"/><path d="M-15 4a15 14 0 0 1 30 0"/></g><text text-anchor="middle" y="27" style="font-weight:750;font-size:19px;fill:#0a3037">You</text></g>
+<path d="M53 298h14m-7-7v14M465 320h14m-7-7v14M269 46h12m-6-6v12" fill="none" stroke="#60738f" stroke-width="1.5"/>
 </svg>
 </div>
-<section id="life" class="white"><div class="wrap">
-<div class="intro life-intro"><div><div class="label">01 &nbsp; Life OS</div><h2>One conversation.<br><em>A team behind it.</em></h2></div>
-<p>You ask for a morning briefing. Your assistant can answer directly or coordinate specialists for different parts of your life. <strong>Change the team size</strong> to see how the same request travels through the system.</p></div>
+<section id="architecture" class="white"><div class="wrap">
+<div class="intro"><div><div class="label">Playground</div><h2>Pick a <em>team.</em></h2></div>
+<p><strong>Grok Bot or OpenBot</strong> just orchestrates. It routes the request and brings you the answer. <strong>Claude, GPT or Gemini</strong> does the thinking in the cloud.</p></div>
+<div class="builder">
+<div class="builder-controls">
+<div class="pick"><div class="small">Your team</div><div class="tabs" id="jobs" role="group" aria-label="Your team"><button type="button" aria-controls="path" aria-pressed="true">Life OS</button><button type="button" aria-controls="path" aria-pressed="false">Software</button><button type="button" aria-controls="path" aria-pressed="false">Travel</button></div></div><div class="pick"><div class="small">Front end</div><div class="tabs" id="routes" role="group" aria-label="Front end"><button type="button" aria-controls="path" aria-pressed="true">Grok Bot</button><button type="button" aria-controls="path" aria-pressed="false">OpenBot</button></div></div><div class="pick"><div class="small">Cloud model for this team</div><div class="tabs" id="models" role="group" aria-label="Cloud model"><button type="button" aria-controls="path" aria-pressed="true">Claude</button><button type="button" aria-controls="path" aria-pressed="false">GPT</button><button type="button" aria-controls="path" aria-pressed="false">Gemini</button></div></div><div class="pick"><div class="small">When</div><div class="tabs" id="triggers" role="group" aria-label="When"><button type="button" aria-controls="path" aria-pressed="true">When I ask</button><button type="button" aria-controls="path" aria-pressed="false">Every morning</button><button type="button" aria-controls="path" aria-pressed="false">On change</button></div></div>
+</div>
+<div class="preview"><div class="row"><div class="small">Preview</div><button id="shuffle" type="button" aria-controls="path"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(12 12 12)"/><path d="M8 7h.1M16 17h.1M12 12h.1" stroke-width="3"/></svg>Surprise me</button></div><div id="path" aria-live="polite" aria-atomic="true"></div></div></div>
+<div class="printbox" id="routeprint"><p>Try a daily briefing, a code check or a weekend plan. Pick Grok Bot or OpenBot to coordinate the task. Select Claude, GPT or Gemini as the cloud model. Start on demand and automate only if useful.</p></div>
+<p class="under">Try changing one team’s model, then switch teams. Each keeps its own setup while this page is open. This offline demo uses fictional replies. At work, use approved tools and keep work data separate.</p>
+<div class="toolgrid">
+<article><h3>MCP <span>Connect</span></h3><p>Let the Life OS team read your calendar through the Model Context Protocol.</p></article>
+<article><h3>CLI <span>Run</span></h3><p>Let the software team run tests with a command-line tool.</p></article>
+<article><h3>Automations <span>Repeat</span></h3><p>Schedule a morning briefing or ask the travel team to flag a fare change.</p></article>
+</div>
+</div></section>
+
+<section id="memory"><div class="wrap">
+<div class="split principles">
+<article><div class="label">Memory</div><h2>AI memory <em>is a cache.</em></h2><p>Each team has its own sources of truth. Switch models and the next one can read the same approved records. Your travel team doesn’t need your work files.</p>
+<ul><li><b>Your notes</b> keep preferences, decisions and useful corrections.</li><li><b>Your apps</b> keep live facts like appointments and tasks.</li><li><b>Chat memory</b> helps with the current conversation. Check the original when it matters.</li></ul></article>
+<article><div class="label">Self-improvement</div><h2>Teach your <em>team.</em></h2><p>You say, “I’d rather walk 15 minutes than change trains twice.” Save that preference once. Next time, the travel team can apply it to a new route.</p>
+<div class="memory-case"><div class="small">New model? Try a rematch.</div><p>Give both models the same trip and one they haven’t seen. Which one respects your preference and gets you there on time? Keep the winner. You can always switch back.</p></div></article>
+</div>
+<p class="rule">You decide what sticks. Save useful feedback, refine the instructions and test model upgrades. The team learns your preferences without retraining the model.</p>
+</div></section>
+<div id="extras" class="white"><div class="wrap"><div class="label">Explore more</div><h2>Your teams, <em>your rules.</em></h2><p class="extraintro">See how a team can grow, what needs your approval and where else agents can help.</p>
+<details id="life"><summary><span>Life OS</span>Grow your team from 1 to 14 agents</summary><div class="inside">
+<p>Ask for a morning briefing. Change the team size to see what happens behind the scenes.</p>
 <div class="scale" id="scale" role="group" aria-label="Life OS team size">
 <button type="button" aria-controls="lifeview" aria-pressed="false">Personal assistant <span>1 agent</span></button>
 <button type="button" aria-controls="lifeview" aria-pressed="false">Specialist team <span>5 agents</span></button>
@@ -140,41 +208,8 @@ h2{font-weight:640;letter-spacing:-.055em;font-size:clamp(34px,3.55vw,52px);line
 </div>
 <div id="lifeview" class="maplive" aria-live="polite" aria-atomic="true"></div>
 <div class="printbox" id="lifeprint"></div>
-<p class="under">These are example designs. Add a specialist when a job needs different expertise, information or permissions. A team of 14 can call just two agents for a simple request.</p>
-<noscript><p>Life OS can grow from one assistant to a chief of staff, a strategy adviser and four domain leads with two specialists each. Enable JavaScript to explore the team and its decisions.</p></noscript>
-</div></section>
-
-<section id="architecture"><div class="wrap">
-<div class="intro"><div><div class="label">02 &nbsp; Architecture</div><h2>Where you talk.<br><em>Where the work happens.</em></h2></div>
-<p>You might open Grok Bot on your phone, talk to an agent hosted on OpenBot, or use a regular AI chat. The front end is where you interact. The back end supplies the models and tools that carry out the work.</p></div>
-<div class="tabs routebuttons" id="routes" role="group" aria-label="Choose an example front end">
-<button type="button" aria-controls="path" aria-pressed="true">Grok Bot</button>
-<button type="button" aria-controls="path" aria-pressed="false">OpenBot</button>
-<button type="button" aria-controls="path" aria-pressed="false">One AI app</button>
-</div>
-<div class="route" id="path" aria-live="polite" aria-atomic="true"></div>
-<div class="printbox" id="routeprint"></div>
-<div class="split">
-<div><h3 class="minititle">One AI product can play both roles</h3><p>An AI app can provide the conversation and run the assistant using its own model and tools. With a separate back end, the same chat can send tasks to a local agent or an approved model service. A model alone cannot start workers or grant access.</p></div>
-<div><h3 class="minititle">A connection has its own permissions</h3><p>A native connector, a local checkout or a scoped Git credential can give an agent access to the workspace. Check each tool’s actual ability to read, write, run tests and request approval. Keep credentials in a secret store.</p></div>
-</div>
-<p class="rule"><strong>Switching interfaces.</strong> Start a plan on a phone and continue on a laptop. Both clients must read the same approved plan and check its latest revision. If a client cannot reach it, the assistant should flag that gap before continuing.</p>
-<p class="under">OpenBot and Grok Bot are illustrative options. Verify the installed product’s connectors, delegation support and access controls before relying on them.</p>
-</div></section>
-
-<section id="memory" class="white"><div class="wrap">
-<div class="intro"><div><div class="label">03 &nbsp; Memory</div><h2>A single source of truth<br><em>for each fact.</em></h2></div>
-<p>Every important fact has one authoritative home. The system’s context map records where to look, who owns it and who can change it. Agents can share that map while seeing different information.</p></div>
-<div class="ledger" role="table" aria-label="Memory types and ownership">
-<div class="record head" role="row"><div role="columnheader">Memory type</div><div role="columnheader">Authoritative location</div><div role="columnheader">Who controls it</div></div>
-<div class="record" role="row"><strong role="rowheader">Core memory</strong><span role="cell">Approved workspace</span><p role="cell">You own the mission, preferences and boundaries. AGENTS.md records the rules and links to the approved sources. A change to a standing rule requires your approval.</p></div><div class="record" role="row"><strong role="rowheader">Operational state</strong><span role="cell">Calendar, task tracker or source app</span><p role="cell">The calendar owns event times. The task tracker owns completion status. Agents read the latest value and write only through an authorised connection.</p></div><div class="record" role="row"><strong role="rowheader">Agent memory</strong><span role="cell">Scoped notes for each agent</span><p role="cell">A specialist may record its own working lessons, such as which report layout is clearest. It can propose a shared rule. Only the owner can promote it to core memory.</p></div><div class="record" role="row"><strong role="rowheader">Working context</strong><span role="cell">Current task or session</span><p role="cell">A temporary worker receives the minimum context for its assignment. It returns evidence to the lead and releases its working context under the retention policy.</p></div><div class="record" role="row"><strong role="rowheader">Derived views</strong><span role="cell">Briefings and chat summaries</span><p role="cell">A briefing is a snapshot. Link it to its sources and mark when it was generated. If a fact changes, refresh the briefing from the original record.</p></div>
-</div>
-<div class="memory-case"><div class="small">When two memories disagree</div><p>Yesterday’s briefing says the train leaves at 18:00. The updated booking says 17:30. The travel agent checks the booking, flags the stale calendar entry and asks before changing it. If it cannot reach the booking, it reports uncertainty.</p></div>
-<p class="under">Core memory can live in a local folder, a private repository or an approved vault. Built-in chat memory is an optional cache. Keep sensitive records in their source systems and share only the minimum authorised summary.</p>
-</div></section>
-
-<section id="governance" class="dark"><div class="wrap">
-<div class="intro"><div><div class="label">04 &nbsp; Governance</div><h2>Who can decide <em>what?</em></h2></div><p>The owner sets the boundaries. The coordinator passes each specialist a narrower assignment. <strong>Delegation can reduce access, never expand it.</strong> Each tool must enforce the limits it supports.</p></div>
+<p class="under">These are examples, not targets. Add a specialist only when a job needs different skills or access.</p></div></details>
+<details id="governance"><summary><span>Ground rules</span>Try an approval decision</summary><div class="inside">
 <div class="limits">
 <article><h3>Act alone</h3><p>Read authorised sources, identify a scheduling conflict and draft a reply. The assistant can do this under a standing instruction.</p></article>
 <article><h3>Ask first</h3><p>Send a message, move an appointment or change a standing preference. Show the exact proposed change and wait for the authorised person.</p></article>
@@ -184,31 +219,56 @@ h2{font-weight:640;letter-spacing:-.055em;font-size:clamp(34px,3.55vw,52px);line
 <div class="options" id="choices" role="group" aria-label="Choose a simulated approval decision"><button type="button" aria-controls="result" aria-pressed="true">Approve move</button><button type="button" aria-controls="result" aria-pressed="false">Draft only</button><button type="button" aria-controls="result" aria-pressed="false">Decline</button></div></div>
 <div class="verdict" id="result" aria-live="polite" aria-atomic="true"></div></div>
 <div class="printbox"><p>Even with owner approval, an assistant with a read-only calendar must hand off a meeting change to an authorised writer. The calendar remains unchanged until the update is confirmed.</p></div>
-<p class="under"><strong>Accountability.</strong> Record the assignment, acting identity, evidence, approval and outcome without storing secrets. Keep private data behind real access controls. Use separate workspaces when different people must be isolated. Revoke a retired agent’s access at the source.</p>
-</div></section>
-
-<section id="teams" class="white"><div class="wrap">
-<div class="intro"><div><div class="label">05 &nbsp; Multi-agent scenarios</div><h2>Same bootstrap.<br><em>Different teams.</em></h2></div><p>Choose a mission. Notice how the lead, specialists, sources and approval rules change. A temporary team can exist for one request. A permanent team can keep working against a shared backlog.</p></div>
+<p class="under">Keep a short record of important actions. Give each tool only the access it needs. Disconnect tools you stop using.</p></div></details>
+<details id="teams"><summary><span>Extra hands</span>Six ways to use a team of agents</summary><div class="inside">
 <div class="tabs" role="group" aria-label="Select a multi-agent scenario" id="tabs"></div>
 <div class="panel" id="example">
 <div class="story"><div aria-live="polite" aria-atomic="true" id="facts"></div>
 <button type="button" class="switch" id="toggle" role="switch" aria-checked="true" aria-controls="facts diagram"><span class="toggle" aria-hidden="true"></span>Runtime supports temporary subagents</button></div>
 <figure id="diagram" class="diagram"></figure>
 </div>
-<p class="under">Each scenario is an illustrative design. The diagrams show how responsibilities fit together. An agent may call specialists in parallel or in sequence, depending on dependencies and available tools.</p>
-<div id="all" class="printmore"></div>
-</div></section>
-<section class="process"><div class="wrap">
-<div class="intro"><div><div class="label">06 &nbsp; The bootstrap</div><h2>How to create <em>an instance.</em></h2></div><p>An instance is one independent AI system with a mission and an owner. The bootstrap is the setup and review process. People and their chosen tools run the resulting system.</p></div>
-<div class="steps"><article class="step"><div class="number">01<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></div><h3>Discover</h3><p>Confirm what the agent may read. Identify the mission, owner, existing tools, private data and the outcome that would make the system useful.</p></article><article class="step"><div class="number">02<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></div><h3>Design</h3><p>Choose the smallest team that can do the job. Map sources, permissions, memory and handoffs. Adopt what is justified today, watch for emerging needs and reject the rest.</p></article><article class="step"><div class="number">03<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></div><h3>Set up</h3><p>Show the proposed files and permissions first. After approval, create the instructions and configure authorised integrations. A simple instance can start with one AGENTS.md file.</p></article><article class="step"><div class="number">04<svg class="ico" aria-hidden="true"><use href="#tick"/></svg></div><h3>Test and hand over</h3><p>Try a real task and a forbidden action. Verify the result before delivery. Record remaining limits and a review date. The instance can then operate independently.</p></article></div>
-</div></section>
-<div class="wrap end"><div class="label">The design principle</div><h2>Reuse the method. <em>Own each system.</em></h2>
-<p>A personal Life OS and a software team can start from the same bootstrap. Each keeps its own data, decisions, credentials and review process. You can change models, add specialists or replace a front end without giving another system access to yours.</p></div></main>
+<p class="under">These examples need a runtime that supports delegation. Otherwise one assistant can work through the steps in order.</p>
+<div id="all" class="printmore"></div></div></details>
+</div></div>
+<section id="start"><div class="wrap">
+<div class="intro"><div><div class="label">Quick start</div><h2>Build your <em>first team.</em></h2></div><p>Try a travel planner and a budget checker. You’ll need Git, access to the private repository and one signed-in coding assistant. The example needs no live calendar, extra connector or booking account.</p></div>
+<div class="walk">
+<article><div class="stepno">01</div><div><h3>Prepare two folders</h3>
+<p>Choose your setup tool. In a terminal, start in an empty parent folder and run these commands for the review branch.</p>
+<div class="tabs" id="clients" role="group" aria-label="Setup tool"><button type="button" aria-controls="commands" aria-pressed="true">Claude Code</button><button type="button" aria-controls="commands" aria-pressed="false">Codex CLI</button></div>
+<div class="snippet"><pre id="commands">git clone --branch review/adaptive-ai-bootstrap https://github.com/felixmltiago/ai-foundation.git
+mkdir travel-team
+cd travel-team
+claude</pre><button type="button" class="copy" data-for="commands">Copy</button></div>
+<p class="under">Already cloned this branch? Skip the first line. <b>ai-foundation/</b> holds the instructions. <b>travel-team/</b> holds your team’s files. Start the assistant inside travel-team. Give it read access to the neighbouring foundation folder if needed. If this branch has been merged and removed, omit <code>--branch review/adaptive-ai-bootstrap</code>.</p>
+<p class="under">Setup help &nbsp; <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository">Git</a> · <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> · <a href="https://developers.openai.com/codex/cli/">Codex CLI</a></p>
+</div></article>
+<article><div class="stepno">02</div><div><h3>Tell the team what you want</h3><p>Paste this into the assistant. The interview covers the goal, the people involved and your limits. Skip anything you already answered.</p>
+<div class="snippet"><pre id="prompt">Follow ../ai-foundation/BOOTSTRAP.md in express mode. Help me build a travel team with a route planner and a budget checker. Use this folder for memory. For now, use only examples I provide. Show me the plan before writing anything.</pre><button type="button" class="copy" data-for="prompt">Copy</button></div>
+<p class="under">For example, “Find a trip under €120. Only I can approve a booking.” You can decide on tools later.</p></div></article>
+<article><div class="stepno">03</div><div><h3>Check the setup before saying yes</h3>
+<p><strong>Memory.</strong> Keep the team’s rules and approved preferences in <code>travel-team/AGENTS.md</code>. If you already keep travel notes in a vault, link to them. Never put personal notes in the foundation clone.</p>
+<p><strong>Connections.</strong> Start with none. Later, if the team needs live dates, connect only the calendar you choose. Sign in through the tool, grant read-only access and test with a harmless event. Keep tokens out of chat and files.</p>
+<p><strong>Agents.</strong> Approve the proposed files when they look right. If your tool can’t launch separate workers, let it do the two jobs in sequence.</p></div></article>
+<article><div class="stepno">04</div><div><h3>Try a tiny trip</h3><p>Start a new chat in the team folder. Ask the assistant to read AGENTS.md first, then try this.</p>
+<div class="snippet"><pre id="trial">I have €120 for a day trip. Option A is a €45 return ticket plus €30 for lunch. Option B is €95 plus €35. Compare both, recommend one and don’t book anything.</pre><button type="button" class="copy" data-for="trial">Copy</button></div>
+<p class="under"><strong>Expected result</strong> · A costs €75, leaving €45. B costs €130, which is €10 over budget. Nothing gets booked.</p>
+<p>For a second team, reuse the foundation and create another folder, such as <code>coding-team/</code>. Give it its own mission, memory and access.</p></div></article></div>
+</div></section></main>
 <footer class="wrap foot"><span>AI Foundation &nbsp; / &nbsp; Interactive concept guide</span><a href="#top">Back to top ↑</a></footer>
 <script>
 const $=id=>document.getElementById(id);
 const icon=name=>'<svg class="ico" aria-hidden="true"><use href="#'+name+'"/></svg>';
 function select(group,index){Array.from($(group).children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))}
+const commands=$('commands').textContent.trim().split('\n');
+const baseCommands=commands.slice(0,-1).join('\n');
+Array.from($('clients').children).forEach((btn,i)=>btn.addEventListener('click',()=>{select('clients',i);$('commands').textContent=baseCommands+'\n'+(i?'codex':'claude')}));
+document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{
+ const target=$(button.dataset.for);
+ try{await navigator.clipboard.writeText(target.textContent);button.textContent='Copied'}
+ catch{const range=document.createRange();range.selectNodeContents(target);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent='Selected · copy manually'}
+ setTimeout(()=>button.textContent='Copy',2200);
+}));
 const question='“What should I take care of before I travel tomorrow?”';
 const areas=[
  ['Finance','Spending and bills','Bill tracker','Budget analyst'],
@@ -228,18 +288,29 @@ function life(i){
 }
 Array.from($('scale').children).forEach((b,i)=>b.addEventListener('click',()=>life(i)));life(2);
 $('lifeprint').innerHTML='<p><strong>'+question+'</strong></p>'+stages.map((s,i)=>'<article><h3>'+s.name+' · '+s.count+(i?' agents':' agent')+'</h3><p>'+s.why+'</p>'+(i===2?'<p>'+areas.map(([name,job,a,b])=>'<b>'+name+'</b> — '+a+' and '+b).join('<br>')+'</p>':'')+'<p><i>'+s.answer+'</i></p></article>').join('');
-const paths=[
- ['Grok Bot','Phone chat','You ask for a morning briefing in a bot conversation. The bot needs a verified connection to your system.','Lead agent','The lead checks the Life OS rules and assigns only the relevant questions to authorised workers.','Connected services','An approved runtime calls the models and tools. Scoped connectors provide current facts from your task list and calendar.','One reply','You see a short briefing on the phone. The bot waits for a decision before handing off any proposed change.'],
- ['OpenBot','Local interface','You open a chat connected to an OpenBot host. The host needs access to the intended workspace.','Local coordinator','The lead loads the current role instructions and checks whether separate workers are available.','Configured models','Workers use the allowed local or remote models. Data stays on the machine only if the selected tools and models keep it there.','Local handoff','The lead returns one briefing. A local draft stays in the approved workspace until an authorised tool can send it.'],
- ['One AI app','Standard AI chat','You ask the same question in a regular AI application with access to your approved sources.','Built-in assistant','The app uses its own assistant to interpret the request and follow your instance rules.','Same product','The app’s model and available tools handle the task. Without delegation support, one assistant works through the steps in order.','Same conversation','You get a single answer with its sources. If no connector can save the decision, the assistant prepares an update for you to apply.']
+const demos=[
+ ['What needs my attention today?','Your calendar','an MCP connection reads approved events.','You have 45 minutes before your first meeting. Enough time for the proposal, then coffee.','No meetings moved.'],
+ ['Can I ship this change?','Your Git project','the CLI runs the approved tests.','The CSV export works, but one test still fails on empty rows. Want a suggested fix?','No code pushed.'],
+ ['Where can I go for a quiet weekend?','Your travel notes','an MCP connection reads your saved ideas.','You saved two seaside towns. The smaller one has a direct train and that bakery you bookmarked.','Nothing booked.']
 ];
-function renderPath(index){
- select('routes',index);
- const path=paths[index];
- $('path').innerHTML=['Front end','Coordinator','Back end','Response'].map((name,i)=>'<div><div class="small">0'+(i+1)+' / '+name+'</div><h3>'+path[1+i*2]+'</h3><p>'+path[2+i*2]+'</p></div>').join('');
+const rosters=[['Planner','Priorities','Daily brief'],['Developer','Tester','Reviewer'],['Scout','Route planner','Budget check']];
+const configs=[{routes:0,models:0,triggers:1},{routes:1,models:1,triggers:2},{routes:0,models:2,triggers:0}];
+let active=0;
+function renderSetup(){
+ const setup=configs[active];
+ select('jobs',active);
+ for(const key of Object.keys(setup))select(key,setup[key]);
+ const bot=['Grok Bot','OpenBot'][setup.routes],model=['Claude','GPT','Gemini'][setup.models];
+ const [request,source,tool,reply,limit]=demos[active];
+ const start=['On request','Every morning at 08:00','When the source changes'][setup.triggers];
+ const rows=[['Source',source+' · '+tool.charAt(0).toUpperCase()+tool.slice(1)],['Timing',start],['Your call',limit]];
+ $('path').innerHTML='<div class="question">'+request+'</div><div class="chatrow">'+bot+' <span>→</span> '+model+' <span>→</span> '+bot+'</div><div class="rolestrip">'+rosters[active].map(name=>'<span>'+name+'</span>').join('')+'</div><div class="answer">'+reply+'</div>'+rows.map(([t,d])=>'<p class="key"><b>'+t+'</b><span>'+d+'</span></p>').join('');
 }
-Array.from($('routes').children).forEach((b,i)=>b.addEventListener('click',()=>renderPath(i)));renderPath(0);
-$('routeprint').innerHTML=paths.map(p=>'<article><h3>'+p[0]+'</h3><p>'+[p[2],p[4],p[6],p[8]].join(' ')+'</p></article>').join('');
+for(const key of ['jobs','routes','models','triggers'])Array.from($(key).children).forEach((b,i)=>b.addEventListener('click',()=>{if(key==='jobs')active=i;else configs[active][key]=i;renderSetup()}));
+$('shuffle').addEventListener('click',()=>{active=(active+1+Math.floor(Math.random()*2))%3;for(const key of Object.keys(configs[active])){const count=$(key).children.length;configs[active][key]=(configs[active][key]+1+Math.floor(Math.random()*(count-1)))%count}renderSetup()});
+renderSetup();
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(el=>{el.dataset.open=String(el.open);el.open=true}));
+window.addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(el=>{if(el.dataset.open)el.open=el.dataset.open==='true'}));
 const outcomes=[
  ['Approved, awaiting handoff','Your decision allows the move, but the calendar cannot be edited through this connection. The agent prepares a change request for an authorised person.','No event changed. Approval is recorded as pending execution.'],
  ['Draft prepared','The agent writes a proposed message for you to review. It does not send an invitation or edit the event.','No event changed. The draft stays with you.'],
@@ -258,27 +329,27 @@ user:'One developer',main:'Lead agent',sub:'Plans and delegates',nodes:[['code',
 how:'Six developer agents work in pairs across three teams. One owner defines the API contract. Each active change has its own branch and checkout. Two available review slots limit work in progress to two changes.',
 use:'An independent reviewer checks the current revision. A QA agent tests saving a search on the web and reopening it on mobile. Pull requests and CI hold the evidence.',
 limit:'Human owners approve migrations and releases. Overlapping edits pause until the lead assigns one owner.',
-user:'Product owner',main:'Engineering lead',sub:'6 developers · 3 teams',nodes:[['data','API','Devs 1–2'],['code','Web','Devs 3–4'],['code','Mobile','Devs 5–6']],result:'Reviewer and QA',note:'Independent review and integration tests',caption:'Standing teams · One backlog · Separate workspaces'},
+user:'You · Product owner',main:'Engineering lead',sub:'6 developers · 3 teams',nodes:[['data','API','Devs 1–2'],['code','Web','Devs 3–4'],['code','Mobile','Devs 5–6']],result:'Reviewer and QA',note:'Independent review and integration tests',caption:'Standing teams · One backlog · Separate workspaces'},
 {title:'Data platform',icon:'data',q:'Why did yesterday’s revenue report change?',
 how:'A data lead delegates lineage tracing, source reconciliation and model checks. Agents use approved read-only data and a development environment.',
 use:'A single incident report links the affected models, source timestamps, test results and any unresolved discrepancy. The approved metric definition governs the calculation.',
 limit:'The team can propose a fix. Production changes and backfills need the data owner’s approval.',
-user:'Analytics owner',main:'Data lead',sub:'Bounds the investigation',nodes:[['find','Lineage','Upstream jobs'],['data','Analyst','Source totals'],['tick','Tester','Model checks']],result:'Incident report',note:'Evidence and proposed fix',caption:'One investigation · Production stays read-only'},
+user:'You · Analyst',main:'Data lead',sub:'Bounds the investigation',nodes:[['find','Lineage','Upstream jobs'],['data','Analyst','Source totals'],['tick','Tester','Model checks']],result:'Incident report',note:'Evidence and proposed fix',caption:'One investigation · Production stays read-only'},
 {title:'Research',icon:'book',q:'Which of these suppliers meets our requirements?',
 how:'One agent collects approved documents. Another extracts comparable terms. A third checks citations and challenges unsupported conclusions.',
 use:'The lead returns a comparison with a source and date for each claim. Signed documents take precedence over a stale summary. Missing terms stay unknown.',
 limit:'A person resolves material gaps and makes the selection. Agents cannot accept terms or contact suppliers.',
-user:'Project owner',main:'Research lead',sub:'Defines criteria and scope',nodes:[['book','Researcher','Sources'],['data','Analyst','Terms'],['find','Critic','Citations']],result:'Sourced comparison',note:'Known facts and open questions',caption:'Three specialists · Evidence before recommendation'},
+user:'You · Researcher',main:'Research lead',sub:'Defines criteria and scope',nodes:[['book','Researcher','Sources'],['data','Analyst','Terms'],['find','Critic','Citations']],result:'Sourced comparison',note:'Known facts and open questions',caption:'Three specialists · Evidence before recommendation'},
 {title:'Customer support',icon:'mail',q:'A delivery is late. What can we tell the customer?',
 how:'A case lead asks an order specialist for the current shipment status and a policy specialist for the applicable terms. A writer drafts a reply using only approved facts.',
 use:'The case record contains the proposed response and links to the order and policy version. If the carrier and order system disagree, the lead flags that discrepancy.',
 limit:'An authorised person approves outgoing messages, commitments and refunds. The writer receives no payment details.',
-user:'Support manager',main:'Case lead',sub:'One customer request',nodes:[['find','Orders','Shipment'],['book','Policy','Terms'],['mail','Writer','Draft reply']],result:'Response for review',note:'With source references',caption:'A shared case record · Limited customer data'},
+user:'You · Support lead',main:'Case lead',sub:'One customer request',nodes:[['find','Orders','Shipment'],['book','Policy','Terms'],['mail','Writer','Draft reply']],result:'Response for review',note:'With source references',caption:'A shared case record · Limited customer data'},
 {title:'Home search',icon:'home',q:'Find up to five homes that fit my commute and budget.',
 how:'A search agent gathers permitted listings. A second removes duplicates and checks hard criteria. A travel specialist estimates journeys from the approved location.',
 use:'A ranked shortlist links to original listings. The criteria file holds your approved budget. If no home qualifies, the team explains which conditions ruled each one out.',
 limit:'Only you can change the budget or contact a seller. Archive the assignment and revoke temporary access when the search ends.',
-user:'Home buyer',main:'Search coordinator',sub:'Checks the agreed criteria',nodes:[['home','Scout','Listings'],['tick','Verifier','Eligibility'],['time','Travel','Commute']],result:'Up to five homes',note:'Reasons, sources and uncertainties',caption:'A temporary team with a clear end date'}
+user:'You · Home buyer',main:'Search coordinator',sub:'Checks the agreed criteria',nodes:[['home','Scout','Listings'],['tick','Verifier','Eligibility'],['time','Travel','Commute']],result:'Up to five homes',note:'Reasons, sources and uncertainties',caption:'A temporary team with a clear end date'}
 ];
 const solo={...examples[0],title:'Solo developer without delegation',how:'The runtime supports one agent. It implements the export, tests edge cases and checks its own changes in sequence.',use:'One patch with test results, a self-review and any unverified assumptions. The repository and CI keep the evidence.',limit:'You review the result. If the project requires an independent approval, a separate authorised reviewer must provide it.',main:'One agent',sub:'One step at a time',nodes:[['code','Build → Test → Self-review','In the same session']],note:'With a verification checklist',caption:'Sequential execution · No subagents'};
 let current=0,parallel=true;

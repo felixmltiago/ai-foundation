@@ -4,6 +4,9 @@ Semantic versions. Instances adopt changes only through the bootstrap's review m
 
 ## Unreleased
 
+- Centre the bootstrap on one person with several independent AI teams. Separate [first-time setup](GETTING-STARTED.md), the mission interview and optional connections. Include a connector-free travel example and a personal team playground.
+- Distinguish checks before publishing from live activation for clients that can only read the default branch.
+
 - Add an offline English [interactive guide](docs/ai-foundation.html) and [operating examples](docs/operating-model.md) for one mission across different AI products and teams.
 - Trace the front end, execution environment, providers, sources and handoffs. Cover Life OS with 1, 5 or 14 agents and solo development with temporary workers or sequential execution.
 - Record one authority per fact, distinguish temporary context from agent memory, and verify limits on delegation, approval and retention.

@@ -118,23 +118,23 @@ Rules of composition:
 The bootstrap is the product. Any capable agent runs it inside the target repository by following [BOOTSTRAP.md](BOOTSTRAP.md). It understands before it proposes, and proposes before it writes.
 
 ```
-Permission → Discover → Understand → Setup → Decide → Approve → Generate → Verify → Detach
+Permission → Discover → Interview → Setup → Decide → Approve → Generate → Verify → Deliver → Detach
 ```
 
 | Phase | Does | Output |
 | --- | --- | --- |
 | Permission | Confirms this AI tool may see this repository's content, and which paths are off-limits | Go or stop |
 | Discover | Greenfield or existing; scans an existing repo read-only (README, contribution rules, build and test commands, CI, CODEOWNERS, existing agent files, data tooling such as `dbt_project.yml`, secrets handling) | Summary of at most eight lines |
-| Understand | At most fifteen minutes, one question at a time, fourteen questions each tied to what it decides; skips what discovery answered; unknowns become watch items | Requirements list |
+| Interview | Ask only about the mission, desired result, decision maker and limits. Defer technical choices to Setup. | Requirements list |
 | Setup | Fixes the stack with the user: workspace and location (Git, local folder or vault, cloud drive), front ends, execution environment, providers, source ownership, memory store and sync, where secrets live | Setup record; adapters to generate |
 | Decide | From `AGENTS.md` alone, each capability is adopted (evidence today), watched (observable named) or rejected (reason); four precedence rules: separate instances first, host mechanisms first, enforced controls first, fewer at equal outcome | Proposal: `AGENTS.md` draft, adopted / watch / rejected, footprint, first review date |
 | Approve | An owner approves, edits or cuts the proposal | Approved design |
 | Generate | Writes `AGENTS.md`, the files of each adopted capability, adapters for tools in use; prepares an additive patch for an existing repository | Files |
 | Verify | Answers three questions from the files alone, stops at one boundary, adapters load, one evaluation case if adopted, nothing secret or foundation-related committed | Pass or fix |
-| Deliver | Deliver the verified changes by pull request where authorised or hand off the patch to an authorised writer | Pull request, commit, files or handoff |
+| Deliver | Deliver verified changes, then check anything requiring the published revision. Leave unverified integrations disabled. | Files or handoff and activation status |
 | Detach | Removes the bootstrap copy; records the foundation version in the architecture record | A sovereign instance |
 
-**Express mode** is the default for speed: three universal questions (what for, who and where, what must never happen), then a [profile](profiles/) (personal assistant, software team, team repository, mission project, specialist) supplies a starting proposal and targeted questions. Repository and agents are initialised in minutes; the gaps are filled later by the enrichment capability, which proposes short interviews when answers show missing context. The full interview remains available.
+**Express mode** asks three questions about the job, the people and the limits. A [profile](profiles/) helps identify gaps. Setup proposes the team workspace, model and any necessary connections in a single message. Use the [tutorial](GETTING-STARTED.md) for cloning and first use. Full mode explores extra requirements only when useful.
 
 The same procedure in **review mode** re-checks an existing instance: are the triggers still true, which capabilities to add or remove, and which foundation changes to adopt.
 

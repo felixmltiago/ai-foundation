@@ -1,6 +1,6 @@
 # Profiles
 
-A profile is a **starting proposal**, not an architecture: a set of capabilities usually adopted or watched for a common kind of instance, plus the three to five questions that settle the rest. It exists so the bootstrap's express mode can initialise a repository and its agents in minutes. Every choice in a profile is still shown to the owner as adopt / watch / reject, and any of it can be cut.
+Profiles are optional starting points. During the interview ask only about the job, people and limits. Save questions about tools, connectors and storage for Setup. Reuse earlier answers.
 
 | Profile | For | Typical shape |
 | --- | --- | --- |
@@ -10,4 +10,4 @@ A profile is a **starting proposal**, not an architecture: a set of capabilities
 | [mission-project](mission-project.md) | A bounded, very specific goal (a house search, a trip, a purchase, a research question) | One or two agents, routines, a clear end |
 | [specialist](specialist.md) | A narrow expert that must be right | One agent, heavy evaluations, possibly several models |
 
-No profile fits: start from the minimal instance and the full interview.
+If no profile fits, start from the minimal instance. Ask extra questions only where they change the design.

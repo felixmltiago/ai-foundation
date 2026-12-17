@@ -6,6 +6,7 @@ The terms of the foundation. The bootstrap reads this first; every file uses the
 | --- | --- |
 | **Foundation** | This method: principles, kernel, capabilities, profiles, adapters, bootstrap. It never runs and holds no data. |
 | **Instance** | One AI-native environment created from the foundation, for one mission. Sovereign: it shares nothing with other instances and does not depend on the foundation at runtime. |
+| **Team** | Agents working together on a mission for a person. The same person can own several independent instances, each with its own team. |
 | **Workspace** | Where an instance's files live: a Git repository, a local folder, a local vault (such as Obsidian) or a cloud-drive folder. |
 | **Greenfield / existing** | An empty workspace, or one that already holds work (code, docs, notes) the bootstrap must respect. |
 | **Mission** | Why an instance exists, what is out of scope, and what success looks like. |
@@ -32,7 +33,7 @@ The terms of the foundation. The bootstrap reads this first; every file uses the
 | **Adopt / watch / reject** | The three decisions per capability: adopted with evidence today; watched with the observable that would flip it; rejected with a reason. |
 | **Established / candidate** | Capability status: a widely used practice, or one that originated in the reference implementation and awaits an instance in another domain. |
 | **Profile** | A starting proposal of capabilities and express questions for a common kind of instance. Never binding. |
-| **Bootstrap** | The procedure an agent follows to create or review an instance: Permission, Discover, Understand, Setup, Decide, Approve, Generate, Verify, Deliver, Detach. |
+| **Bootstrap** | The procedure an agent follows to create or review an instance: Permission, Discover, Interview, Setup, Decide, Approve, Generate, Verify, Deliver, Detach. |
 | **Express / full** | Bootstrap interview modes: three universal questions plus a profile, or the full question set. |
 | **Setup** | The bootstrap phase that fixes workspace and location, front ends, execution, providers, memory and secrets. |
 | **Review mode** | Re-running the bootstrap on an existing instance to add, remove or update capabilities and adopt foundation changes. |

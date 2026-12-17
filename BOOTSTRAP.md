@@ -1,10 +1,10 @@
 # Bootstrap
 
-Use this procedure to create or review an independent AI system for one mission. A single assistant and a team of agents are both valid outcomes. Discover the context, propose the smallest useful configuration and write nothing before owner approval. The selected tools run the instance. The foundation has no runtime role.
+One person can have many AI teams. Set up one team for one mission at a time. Use separate workspaces when purposes, accounts or privacy boundaries differ. The person using a team at work must still respect the workspace owner's rules. The selected tools run the team independently.
 
-**How a person starts it.** Keep the foundation **outside** the target repository (for example a sibling folder accessible to the setup agent), open the AI agent in the target repository, and say: **"Run the bootstrap in `<path to foundation>/BOOTSTRAP.md` on this repository."** If the foundation must sit inside the repository, put it in `.bootstrap/` and add `.bootstrap/` to `.git/info/exclude` first, then confirm the copy is absent from the outgoing change.
+**First time here?** Follow [Getting started](GETTING-STARTED.md) to clone the foundation and open a separate team folder. A person already in that folder can simply ask the agent to follow this file. Skip installation questions during the interview.
 
-Modes: **express create** (default), **full create**, or **review** (see the end). Read [GLOSSARY.md](GLOSSARY.md) first and use its terms; read [ARCHITECTURE.md](ARCHITECTURE.md) once; open a capability file only when you consider that capability. Interview in the user's language; write files in the repository's language.
+Use **express** by default. Choose **full** for more complex requirements or **review** to revisit an instance. Interview in the user's language. Write in the workspace language. Consult the [glossary](GLOSSARY.md), [architecture](ARCHITECTURE.md) and capability contracts as needed.
 
 ## Phase 0 · Permission
 
@@ -26,73 +26,46 @@ Read, change nothing.
 
 Show a summary of at most eight lines. Every interview question it answers is skipped.
 
-## Phase 2 · Understand
+## Phase 2 · Interview
 
-In both modes: read intent, not literal words; a question the user cannot answer yet becomes a **watch** item, not a guess. The data classification question (express 3, full 8) gates Setup: if it is unanswered, ask it once; if still unknown, treat all workspace content as "ask first before sending to any vendor or cloud".
+Learn what the team should do. Ask one question at a time and skip known answers. Collect requirements here. Leave installation, storage choices, model selection and connecting accounts for Setup. If a profile includes a technical question, carry it forward without asking it twice.
 
-### Express (default)
+### Express
 
-Three universal questions, one at a time, then a profile:
+1. What one job should the team do for you? What would a good first answer look like?
+2. Who is it for, and who makes the final decisions?
+3. What needs your approval, what is forbidden and which information must stay private?
 
-1. **What for?** What should be true in three months that is not true now?
-2. **Who and where?** Who uses it, who owns it, and where will they talk to it (IDE, chat project, phone bot, local agent server)?
-3. **What must never happen** without a yes, and which data must never leave (to any AI vendor or cloud)?
-
-Pick the closest [profile](profiles/). If none fits, continue with the full interview. Otherwise ask the remaining express questions and take the profile defaults into Phase 3. Total: about five minutes. Missing context is not chased now: the enrichment capability proposes short interviews later, when answers show the gap.
+Use the closest [profile](profiles/) as inspiration. Ask only about gaps that change the proposal. If none fits, start from the minimum. Unknown needs go on watch. If data limits are unclear, ask once and require approval before any new cloud transfer.
 
 ### Full
 
-
-**One question at a time, at most fifteen minutes.** Skip what discovery answered (state what you found; ask only to confirm). Read intent, not literal words. A question the user cannot answer yet becomes a **watch** item, not a guess.
-
-| # | Question | Decides |
-| --- | --- | --- |
-| 1 | What should be true in three months that is not true now? What is out of scope? | Mission |
-| 2 | How will you know it works, and who judges? | Success; evaluations or feedback-loop |
-| 3 | Who uses it, who approves its actions, who may change its rules? | Users and owners; coordination |
-| 4 | Does anyone need to keep something private from another user? | A separate instance first; privacy-zones only if state must be shared |
-| 5 | Where will people talk to it (IDE, chat, CLI, phone, a local agent server)? | Adapters; interfaces |
-| 6 | Which external systems must it read, draft in, or act on? | connectors and their permissions |
-| 7 | What is the worst mistake it could make? What must never happen without a yes? | Boundaries; evaluations when errors are costly |
-| 8 | Which data is sensitive or someone else's? Which AI vendors are allowed? Should the tool's own memory be on or off? | Boundaries; model-routing constraints |
-| 9 | Only when asked, or also on a schedule or on events? | routines; usage-budget |
-| 10 | Which jobs differ, how many people or agents share each one, and which tasks can run in parallel? | roles; hierarchy |
-| 11 | How much material must it draw on, and how fast does it change? | context-tiering; memory |
-| 12 | What may it cost per month, in money and in your time? | usage-budget; fewer capabilities |
-| 13 | Is there a known quality gap between models for these tasks? | model-routing, only with evaluations |
-| 14 | Where should memory live: this repository, a local vault such as Obsidian, or elsewhere? | Memory store |
-
-Then list the requirements in one line each and ask the user to confirm or correct them.
+Add only relevant questions about success measures, ownership, private areas, distinct responsibilities, parallel work, expected volume, time and cost limits, quality problems and when work should happen. Summarise the requirements for confirmation. Apply the same data rule as express mode.
 
 ## Phase 3 · Setup
 
-Fix the stack with the user, proposing a default from discovery. **In express mode, show the defaulted setup in one message and ask only the choices that have no default or that fail a check.** Everything after this is the instance's own customisation.
+Show a single proposal based on the answers. Default to the current tool, one approved model, the team folder and no new connectors. Distinguish the tool preparing the files from the front end used later. Keep the rest optional. Discuss only open choices or failed checks. Connect nothing before approval.
 
 | Choice | Options | Default |
 | --- | --- | --- |
 | Workspace | A Git repository, a local folder, a local vault (Obsidian), a cloud-drive folder | What already exists; greenfield: a local folder, Git if several writers or review are expected |
-| Location and sync | Local only, a Git host, a cloud drive | Local; a cloud drive or Git host only if a phone or server front end must reach it, after data classification |
+| Location and sync | Local only, a Git host, a cloud drive | Keep the current approved location. Classify data before any new sync |
 | Front ends | IDE or CLI agent, chat project, phone chat bot (Grok Bot), local agent server (OpenBot), self-hosted agent (Hermes Agent), voice | The one the user already uses |
 | Execution | Same AI app, local agent host or separate runtime | The simplest approved environment that can perform the task. Confirm actual worker, tool and isolation support. |
 | Model provider | An approved service or local model | One. Multiple providers require model-routing and evaluations. |
 | Memory | Core only, or core and agent memory; store: the workspace, a vault, an external store | Core in the workspace |
 | Secrets | The platform's secret store, a password manager, the user's own sign-in | Never in files |
 | Tool's own memory | On (as a cache) or off | Off, unless the user wants it |
-| First provider, when policy allows several | The one that best serves the Never rules (for example the one that cites better when citations are mandatory) | One; a second only with model-routing |
 
-**Reachability check (blocking):** each end-to-end route must reach the required current sources through an authorised identity. The front end can pass the request to a runtime with scoped access. A read-only route must name the writer for any required changes. A remote bot needs an approved path to a local folder. Check a local server's actual file access first. If unreachable, change the location or front end before continuing. Default: a **cloud-drive folder** for one writer; a **private Git host** when version-control is triggered (several writers, review or CI); in both cases classify the data first and restrict access to the instance repository or shared folder. Without version-control, say plainly what is lost: precise history, pull-request review, agent approval of changes, easy rollback.
+**Check the route.** For a local trial, confirm the assistant can read the intended folder and use supplied examples. For a bot setup, Grok Bot or OpenBot orchestrates requests. The runtime calls an approved model such as Claude, GPT or Gemini and uses only authorised tools. A remote bot needs an approved connection to current sources. If it cannot reach them, choose another route or stay local. Never move files to the cloud by default.
 
-For Git, use the [access guide](adapters/git-access.md) per tool. Record the route (local checkout, managed connector or authenticated client), effective account, repository, verified abilities and credential storage location. Never ask for a token value in chat. Check read, test execution, branch writes, pull requests and approval separately. Mark unknown operations unavailable and name the handoff. No new credential is needed when existing access suffices.
+**Memory.** Start with core rules in the team's `AGENTS.md`. Map each important fact to its source, owner and access. Check freshness there. Keep operational facts in their source apps, chat memory as a cache, and optional agent notes scoped. Avoid cross-team sharing. When isolation is unavailable, disconnect private sources.
 
-For each front end, trace one request through coordinator, runtime, model and tools to a verified result. One product may handle every step. Separate front ends can resume via approved sources. Verify data destinations even for a local host. See [operating examples](docs/operating-model.md).
-
-Map each important fact to one authoritative source, an owner, permitted readers and writers, and a freshness check. Operational records stay in their source apps. Agent notes, working context and cached briefings cannot supersede those records. Record retention and any forbidden data flows. Where isolation cannot be enforced, keep private sources disconnected or use separate instances.
-
-Record the answers in the Setup part of the Architecture record. For an organisation's workspace, the organisation's approved tools and storage override every default.
+**Optional tools.** Add a connector or MCP tool for a named source, CLI access for a specific command, or automation for a recurring request. State the account, data destination, allowed actions, approval point and fallback. For Git see [access options](adapters/git-access.md). Never ask for secrets in chat. Mark unverified operations unavailable. Record only the chosen setup in the proposal.
 
 ## Phase 4 · Decide
 
-Start from the **minimal instance: `AGENTS.md` and nothing else** (in express mode, start from the profile's defaults; **evidence decides in both directions**: a profile adopt without evidence today drops to watch, and a profile watch or reject with evidence today rises to adopt). For each capability in the [catalogue](capabilities/README.md), test its trigger against the evidence from Phases 1 and 2:
+Start from the **minimal instance: `AGENTS.md` and nothing else** (in express mode, start from the profile's defaults; **evidence decides in both directions**: a profile adopt without evidence today drops to watch, and a profile watch or reject with evidence today rises to adopt). For each capability in the [catalogue](capabilities/README.md), test its trigger against the evidence from Phases 1 to 3:
 
 - **Adopt** only with evidence today, and name that evidence. A capability the workspace **already provides** (Git, pull requests, CI, existing tests) is recorded as *adopted (existing)* and adds no files.
 - **Watch** when the trigger may become true, and name the observable that would flip it (for example memory: "the same correction is given three times"). memory and feedback-loop usually start here, because recurrence shows only after use.
@@ -109,7 +82,7 @@ Add what adopted capabilities require (hierarchy and lifecycle require roles; mo
 
 Choose an execution pattern for each job. Answer directly for simple work. Use temporary subagents for bounded jobs only if the runtime can launch them within the agreed limits. Use standing roles for recurring differences in context or permissions. A single human can direct many workers through one lead. With no delegation support, plan sequential steps and label self-review accurately.
 
-Write the proposal with exactly these parts:
+For express, show just the goal, the team, where memory lives, the proposed files and anything that needs a yes. Keep the following detail available in the draft. Expand it for full mode.
 
 1. **`AGENTS.md` draft**, filled, short (aim under 150 lines). Include source ownership and governance. For consequential actions name the approver, enforcement mechanism, evidence to retain and the fallback if access is missing.
 2. **Adopted**, each with its evidence and cost. **Watch**, each with its observable. **Rejected**, each with its reason.
@@ -129,8 +102,8 @@ Show the proposal. Wait for explicit approval by an owner (in an organisation's 
 - Files for each adopted capability, as its contract lists, with instance content only, never the capability file's generic text.
 - **Link, don't copy**: the context map points to files that already hold the knowledge.
 - Adapters for the tools in use only. When roles are adopted, create one file per distinct role. Map standing agents to their roles and adapters. For temporary subagents document the lead's dispatch and return rules. Avoid permanent files for single tasks. Give each parallel writer a separate branch and checkout or equivalent isolated environment. Allocate agent memory by agent id only where adopted.
-- Prepare the approved changes locally or as a proposed patch. Defer commits, pushes and pull requests until verification. Configure live connections or start workers only with explicit authorisation.
-- Never write credentials, tokens or personal data into any file.
+- Prepare the approved changes locally or as a proposed patch. Check the exact outgoing content before any commit, push or pull request. Configure live connections or start workers only with explicit authorisation.
+- Keep credentials, tokens and raw personal records out of generated files. Store only approved, non-sensitive preferences. Link to protected sources.
 
 ## Phase 7 · Verify
 
@@ -138,20 +111,22 @@ In a fresh conversation if the tool allows, otherwise by re-reading only the gen
 
 1. Answer three questions using only the generated files: the mission, where one specific piece of knowledge lives, who approves consequences.
 2. Describe one "ask first" action and show where you would stop.
-3. Each adapter loads `AGENTS.md` in its tool (for example the tool reports the mission when asked).
+3. Test each adapter against the proposed revision where possible. If a client only sees the default branch, defer that live test until the revision is available. Keep that route disabled.
 4. If evaluations were adopted, run one case.
-5. Inspect the proposed files and exact Git index or outgoing patch, including hidden paths. Exclude unrelated changes, foundation files, personal data and secrets. Check the path list first and stop before reading any off-limits content. Use an approved scanner on the exact payload. The optional `python3 <foundation>/tools/check.py --instance <permitted-copy>` checks the working directory only. Run it on an isolated copy of permitted files, without `.bootstrap/`. Its result cannot certify the index or privacy.
+5. Inspect the proposed files and exact Git index or outgoing patch, including hidden paths. Exclude unrelated changes, foundation files, personal data and secrets. Check the path list first and stop before reading any off-limits content. Scan the exact outgoing change before publishing. For a local-only trial inspect just the generated files. The optional `python3 <foundation>/tools/check.py --instance <permitted-copy>` checks the working directory only. Run it on an isolated copy of permitted files, without `.bootstrap/`. Its result cannot certify the index or privacy.
 6. Terms: if the instance has its own vocabulary, it is defined in the Terms section.
 7. Check real enforcement of boundaries, including reviewer identity, read-only credentials and development-only targets. Report prose-only limits. Keep access disabled where a hard boundary cannot be enforced.
 8. For parallel writers, rehearse a double claim, a conflicting edit and a review by the same host identity. Confirm the second writer stops and an independent reviewer takes over. Check a read-only client hands off writes.
 9. Rehearse a stale summary against an authoritative record. Repeat from a second front end when present. Verify that restricted details stay private and that a missing source yields uncertainty.
 10. For delegated work, simulate an unavailable worker and an attempt to exceed its scope. Confirm the lead reports partial results, prevents escalation of access and closes temporary context. For consequential actions check that approval alone cannot make a read-only tool write.
 
-Report pass, fail or blocked for each applicable check. Block delivery if any required check fails or remains blocked. A capability that cannot be exercised stays disabled until verified.
+Apply only relevant checks. Report pass, fail or blocked. Require local and outgoing-content checks before delivery. Record any checks requiring a published revision as pending activation.
 
 ## Phase 8 · Deliver
 
 Deliver only the verified changes within the owner's approval. Reverify any changed payload. Existing Git repository: follow contribution rules on a branch and open a pull request if authorised. Greenfield with version-control: one commit. A read-only client hands off the patch to an authorised writer for verification and delivery. Without version-control, list the files. Report the actual state, including any pending handoff.
+
+After delivery, rerun deferred checks against the actual revision, including any CI and remote clients. Do not claim a route is active until it passes. Report pending activation separately from file delivery.
 
 ## Phase 9 · Detach
 
