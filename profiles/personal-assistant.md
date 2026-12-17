@@ -19,9 +19,7 @@ For one person's life or part of it. Can be created for someone else: they are t
 
 Style (company, coach, single assistant) is the person's choice and lives in AGENTS.md, not in the foundation.
 
-## Variant: company style (super personal assistant)
-
-### Life OS
+## Variant: company style (personal team)
 
 Choose the smallest arrangement that solves the current problem. These examples keep one conversation even when the team grows.
 

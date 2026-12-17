@@ -8,7 +8,7 @@ The bootstrap is the product, so it is tested like one. Each scenario gives the 
 - [Personal assistant, first week](scenarios/personal-assistant-minimal.md)
 - [Home search](scenarios/mission-house-search.md)
 - [Specialist](scenarios/specialist.md)
-- [Life OS and a read-only calendar](scenarios/life-os-governance.md)
+- [Company-style personal team and a read-only calendar](scenarios/personal-team-governance.md)
 - [Solo developer without a worker runtime](scenarios/solo-developer.md)
 - [Four developers sharing one role](scenarios/parallel-developers.md)
 - [Mixed Git access and shared host identity](scenarios/mixed-git-access.md)

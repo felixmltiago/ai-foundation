@@ -2,19 +2,26 @@
 
 Semantic versions. Instances adopt changes only through the bootstrap's review mode.
 
+## 0.6.1 · 2026-12-17
+
+- The reference implementation's name removed everywhere: the company-style variant is called a personal team; scenario renamed to personal-team-governance.
+- Vendor products removed from the core bootstrap flow; they remain as examples in adapters.
+- Express mode runs Verify checks 1–5 and 7; the others run in full mode or when their trigger applies.
+- EVIDENCE.md: lessons promoted from the reference implementation in 0.6.0, each rewritten generically.
+- Leakage rule names instance names explicitly.
 ## 0.6.0 · 2026-12-17
 
 - Centre the bootstrap on one person with several independent AI teams. Separate [first-time setup](GETTING-STARTED.md), the mission interview and optional connections. Start in a new or existing workspace with a read-only proposal. Verify the loaded instructions in a fresh session.
 - Distinguish checks before publishing from live activation for clients that can only read the default branch.
 
 - Add an offline English [interactive guide](docs/ai-foundation.html) and [operating examples](docs/operating-model.md) for one mission across different AI products and teams.
-- Trace the front end, execution environment, providers, sources and handoffs. Cover Life OS with 1, 5 or 14 agents and solo development with temporary workers or sequential execution.
+- Trace the front end, execution environment, providers, sources and handoffs. Cover a company-style personal team with 1, 5 or 14 agents and solo development with temporary workers or sequential execution.
 - Record one authority per fact, distinguish temporary context from agent memory, and verify limits on delegation, approval and retention.
 
 - Software teams can share one developer role across multiple agents and teams. Assign ownership, isolate work, limit concurrent changes and review the integrated result.
 - Verify Git access per tool. Use existing connectors, local checkouts or scoped authentication where appropriate. Separate agent ids from host approval identities.
 - Verify the outgoing change before delivery. A read-only tool can hand off a patch.
-- Add proposal scenarios for parallel development, mixed Git access, Life OS governance and sequential fallback.
+- Add proposal scenarios for parallel development, mixed Git access, personal-team governance and sequential fallback.
 
 ## 0.5.3 · 2026-12-17
 

@@ -16,7 +16,7 @@ One team can start with just `AGENTS.md`. Reuse the bootstrap for your next team
 
 | Piece | Your choice |
 | --- | --- |
-| Front end | For a bot setup, Grok Bot or OpenBot handles orchestration only. A single chat can return the team's combined answer. |
+| Front end | For a bot setup, a phone bot or local agent host handles orchestration only ([adapters](adapters/)). A single chat can return the team's combined answer. |
 | Back end | Choose an approved cloud model such as Claude, GPT or Gemini. Test alternatives on your own tasks before switching. |
 | Memory | Your workspace holds rules and approved lessons. Each fact has one source of truth. Chat memory is a cache. |
 | Tools | Connect a source with MCP, run commands through a CLI or start a routine on a schedule. All are optional. |
@@ -27,7 +27,7 @@ Keep personal and work projects separate. Use only approved work tools and data.
 ## Explore when useful
 
 - [Bootstrap instructions](BOOTSTRAP.md) and [starter file](kernel/AGENTS.md)
-- [Life OS](profiles/personal-assistant.md#life-os), [software teams](profiles/software-team.md) and [other profiles](profiles/)
+- [company-style personal team](profiles/personal-assistant.md#variant-company-style-personal-team), [software teams](profiles/software-team.md) and [other profiles](profiles/)
 - [Operating examples](docs/operating-model.md), [adapters](adapters/), [Git access](adapters/git-access.md) and [optional capabilities](capabilities/)
 - [Architecture](ARCHITECTURE.md), [glossary](GLOSSARY.md), [evaluations](evaluations/), [checks](tools/check.py) and [evidence](EVIDENCE.md)
 - [Released version](VERSION) and [changes under review](CHANGELOG.md)

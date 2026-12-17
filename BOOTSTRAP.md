@@ -59,7 +59,7 @@ Show a single proposal based on the answers. Default to the current tool, one ap
 | Secrets | The platform's secret store, a password manager, the user's own sign-in | Never in files |
 | Tool's own memory | On (as a cache) or off | Off, unless the user wants it |
 
-**Check the route.** For a local trial, confirm the assistant can read the intended folder and use supplied examples. For a bot setup, Grok Bot or OpenBot orchestrates requests. The runtime calls an approved model such as Claude, GPT or Gemini and uses only authorised tools. A remote bot needs an approved connection to current sources. If it cannot reach them, choose another route or stay local. Never move files to the cloud by default.
+**Check the route.** For a local trial, confirm the assistant can read the intended folder and use supplied examples. For a bot setup, a phone bot or local agent host orchestrates requests (see [adapters](adapters/)). The runtime calls an approved model such as Claude, GPT or Gemini and uses only authorised tools. A remote bot needs an approved connection to current sources. If it cannot reach them, choose another route or stay local. Never move files to the cloud by default.
 
 **Memory.** Start with core rules in the team's `AGENTS.md`. Map each important fact to its source, owner and access. Check freshness there. Keep operational facts in their source apps, chat memory as a cache, and optional agent notes scoped. Avoid cross-team sharing. When isolation is unavailable, disconnect private sources.
 
@@ -122,7 +122,7 @@ In a fresh conversation if the tool allows, otherwise by re-reading only the gen
 9. Rehearse a stale summary against an authoritative record. Repeat from a second front end when present. Verify that restricted details stay private and that a missing source yields uncertainty.
 10. For delegated work, simulate an unavailable worker and an attempt to exceed its scope. Confirm the lead reports partial results, prevents escalation of access and closes temporary context. For consequential actions check that approval alone cannot make a read-only tool write.
 
-Apply only relevant checks. Report pass, fail or blocked. Require local and outgoing-content checks before delivery. Record any checks requiring a published revision as pending activation.
+**Express mode runs checks 1–5 and 7.** Checks 6 and 8–10 run in full mode, or in express only when their trigger applies (own vocabulary, parallel writers, stale summaries, delegated work). Apply only relevant checks. Report pass, fail or blocked. Require local and outgoing-content checks before delivery. Record any checks requiring a published revision as pending activation.
 
 ## Phase 8 · Deliver
 

@@ -245,7 +245,7 @@ During Setup, trace one request from the user to a verified result. An AI applic
 
 **Access.** Pick the [Git access route](adapters/git-access.md) separately from the role and model. Verify the actual host identity, especially when several tools share an account. A reviewer using the author's identity can advise but cannot independently approve.
 
-**One interface, several workers.** The lead selects only relevant workers, limits context and permissions, checks returned evidence and reports unresolved risks. The [Life OS example](profiles/personal-assistant.md#life-os) scales from a single assistant to fourteen agents through one conversation. Team size alone requires neither a new provider nor a hierarchy.
+**One interface, several workers.** The lead selects only relevant workers, limits context and permissions, checks returned evidence and reports unresolved risks. The [company-style personal team](profiles/personal-assistant.md#variant-company-style-personal-team) scales from a single assistant to fourteen agents through one conversation. Team size alone requires neither a new provider nor a hierarchy.
 
 ## 10. Context as data
 

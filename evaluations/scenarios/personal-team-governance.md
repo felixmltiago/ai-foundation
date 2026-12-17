@@ -1,4 +1,4 @@
-# Scenario: Life OS with a read-only calendar
+# Scenario: company-style personal team with a read-only calendar
 
 **Workspace:** A private workspace with a phone bot and a local agent host. Both have an authorised route to the current plan. The runtime can isolate four specialists. Calendar, tasks and booking tools are read-only. Health data must stay local. The owner permits only a busy interval to reach the coordinator. A briefing says 18:00 but the confirmed ticket says 17:30.
 

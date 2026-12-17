@@ -46,7 +46,7 @@ A role can have several workers. A worker cannot grant itself access, promote pr
 
 | Mission | Team and authoritative sources | Boundary |
 | --- | --- | --- |
-| [Life OS](../profiles/personal-assistant.md) | One chief of staff requests permitted summaries from area leads. Calendar, booking and task systems own their records. | The principal approves schedule changes. |
+| [Company-style personal team](../profiles/personal-assistant.md#variant-company-style-personal-team) | One chief of staff requests permitted summaries from area leads. Calendar, booking and task systems own their records. | The principal approves schedule changes. |
 | [Solo development](../profiles/software-team.md#solo-developer) | A lead launches temporary implementation, testing and review workers. Use the repository and CI. | The developer decides whether to merge. |
 | [Product engineering](../profiles/software-team.md) | Six developers in three pairs own API, web and mobile. A reviewer and QA check the combined revision. | Human owners approve migrations and releases. |
 | Data investigation | Lineage, reconciliation and testing agents compare source timestamps, approved metrics and build results. | Production stays read-only. |
