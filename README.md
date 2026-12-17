@@ -2,7 +2,7 @@
 
 **Define the foundation once. Instantiate intelligence anywhere. Own each instance independently.**
 
-A minimal, domain-agnostic foundation for turning any workspace (an existing dbt repository, a team's codebase, a local notes vault, a cloud-drive folder) into an AI-native environment: a personal assistant, a team's AI setup, a research project, a niche specialist. It is a method, not a system: it never runs and holds no data. Each repository it bootstraps is fully independent: no shared memory, credentials, orchestrator or runtime link back here.
+A minimal, domain-agnostic foundation for turning any workspace (an existing dbt repository, a team's codebase, a local notes vault, a cloud-drive folder) into an AI-native environment: a personal assistant, a team's AI setup, a research project, a niche specialist. It is a method, not a system: it never runs and holds no data. Each instance it bootstraps is fully independent: no shared memory, credentials, orchestrator or runtime link back here.
 
 | Part | What it is |
 | --- | --- |

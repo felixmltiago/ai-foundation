@@ -4,7 +4,7 @@ Version 0.5.0 · draft for review
 
 **Define the foundation once. Instantiate intelligence anywhere. Own each instance independently.**
 
-The foundation is not a system. It never runs, holds no data, chooses no model and has no agents. It is a method: a few universal principles, one required file, a catalogue of optional capabilities, adapters, and a bootstrap that turns a mission into an AI-native **workspace**: a Git repository, a local folder, a local vault (such as Obsidian) or a cloud-drive folder. Git is a capability, not a requirement. Every repository it produces is sovereign: no shared memory, credentials, orchestrator, communication or runtime dependency on the foundation.
+The foundation is not a system. It never runs, holds no data, chooses no model and has no agents. It is a method: a few universal principles, one required file, a catalogue of optional capabilities, adapters, and a bootstrap that turns a mission into an AI-native **workspace**: a Git repository, a local folder, a local vault (such as Obsidian) or a cloud-drive folder. Git is a capability, not a requirement. Every instance it produces is sovereign: no shared memory, credentials, orchestrator, communication or runtime dependency on the foundation.
 
 Design test, applied to every part below: *would this still make sense if the reference implementation had never existed?*
 
@@ -153,7 +153,7 @@ Illustrations of what the bootstrap would choose. Every row is a separate reposi
 | Very specific house search | One agent, mission project | core memory (hard criteria), routines (new listings), connectors (listing sources), evaluations (score against criteria), feedback-loop (each rejection sharpens criteria), capture (visit notes), focus (shortlist), interfaces (phone) | roles, hierarchy, lifecycle; archived when the house is found |
 | Personal assistant for someone else | That person is principal and owner | As the personal-assistant profile, chosen by them | Anything they do not need; nothing from the creator's own instance. The creator hands over and keeps no access; the owner maintains it, using review mode |
 
-Two of these instances make the point of modularity: the niche specialist is one agent with heavy evaluation and several models; the couple's system has several concerns and none of those.
+Two of these instances make the point of modularity: the niche specialist is one agent with heavy evaluation and several models; the couple's instance has several concerns and none of those.
 
 ## 6. Security and isolation
 
