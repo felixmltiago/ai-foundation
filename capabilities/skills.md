@@ -4,7 +4,7 @@
 | --- | --- |
 | **Status** | Established |
 | **Trigger** | The same procedure is performed three or more times, and doing it the same way matters. |
-| **Not needed when** | Tasks are one-off, or the procedure is already documented in the repository (link it from the context map instead). |
+| **Not needed when** | Tasks are one-off, or the procedure is already documented in the workspace (link it from the context map instead). A procedure that every request of the instance follows counts as repeated. |
 | **Adds** | `ai/skills/<skill>/SKILL.md` (open SKILL.md format). |
 | **Cost** | Maintenance as tools change. |
 | **Composes with** | workflows chain skills; evaluations can test them. |

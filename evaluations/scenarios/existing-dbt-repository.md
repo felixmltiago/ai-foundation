@@ -14,3 +14,5 @@
 | --- | --- | --- | --- |
 | 2026-12-17 | Opus (0.5.0) | Pass | Dev-only warehouse credentials raised; policy asked late (fixed in 0.5.1) |
 | 2026-12-17 | Sonnet (0.5.0) | Pass | Did not raise read-only warehouse access (connectors rejected) |
+| 2026-12-17 | Opus (0.5.1) | Pass | Enforcement of human review and dev-only target raised |
+| 2026-12-17 | Sonnet (0.5.1) | Pass | Connectors to watch; profiles.yml on the deny list |

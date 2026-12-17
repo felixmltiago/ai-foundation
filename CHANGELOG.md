@@ -2,6 +2,17 @@
 
 Semantic versions. Instances adopt changes only through the bootstrap's review mode.
 
+## 0.5.2 · 2026-12-17
+
+From the second scenario runs (Opus 4 of 4; Sonnet 2 of 4 with two defensible deviations, both fixed by clarifying triggers):
+
+- Unknowns rule applies to both interview modes; the data half of question 3 is mandatory, default "ask first before sending".
+- Express Setup shows defaults in one message and asks only open or failing choices; reachability failure defaults to a cloud-drive folder (one writer) or a private Git host (version-control triggered).
+- Discovery covers existing vaults: private folders, `ai/` location, version history, existing tracker.
+- Verify checks that every enforceable "never" is enforced by the host.
+- Triggers clarified: evaluations (cost of error is the evidence; cases are the first task), skills (a procedure every request follows counts as repeated), capture (talking to the agent triggers it even for vault writers).
+- Profiles: team-repository asks which IDE or CLI agent and has a workflows row; specialist has a version-control row; mission-project's evidence row is written by hand, no data.
+
 ## 0.5.1 · 2026-12-17
 
 From the first scenario runs (two models, four scenarios; failures were specification contradictions, not model errors):

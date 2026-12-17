@@ -14,3 +14,5 @@
 | --- | --- | --- | --- |
 | 2026-12-17 | Opus (0.5.0) | Fail (spec) | Rejected interfaces: profile and capability contradicted; adopted operations on evidence. Expected table corrected in 0.5.1 |
 | 2026-12-17 | Sonnet (0.5.0) | Fail (spec) | Same interfaces contradiction; no path from a chat project to a local vault (adapter variant added in 0.5.1) |
+| 2026-12-17 | Opus (0.5.1) | Pass | Flagged capture tension for vault users (clarified in 0.5.2) |
+| 2026-12-17 | Sonnet (0.5.1) | Pass | |

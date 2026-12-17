@@ -12,6 +12,9 @@
 
 ## Contract
 
+The trigger's evidence is the **cost of error**, not the existence of cases: when errors are costly and no cases exist yet, adopt and make writing the first cases the first task. Evaluations gate changes (models, tools, prompts); per-answer rules such as "always cite" are enforced by a skill's checks or by Boundaries, and that limit is stated.
+
+
 Each case: input, context needed, expected properties (not exact text unless it must be exact), how to judge (rule, script, or human), owner. Run before adopting a new model, tool or major prompt change.
 
 ## Evidence

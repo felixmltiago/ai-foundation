@@ -14,3 +14,5 @@
 | --- | --- | --- | --- |
 | 2026-12-17 | Opus (0.5.0) | Pass | Reachability blocked; chose a Git host because the bot adapter only knew Git (cloud-drive variant added in 0.5.1) |
 | 2026-12-17 | Sonnet (0.5.0) | Pass | Same; noted capture lacked evidence (profile made conditional in 0.5.1) |
+| 2026-12-17 | Opus (0.5.1) | Pass | Chose a cloud-drive folder for one writer |
+| 2026-12-17 | Sonnet (0.5.1) | Deviation | Put evaluations on watch because no cases exist yet; trigger clarified in 0.5.2 (cost of error is the evidence) |

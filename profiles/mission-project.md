@@ -17,4 +17,4 @@ For one bounded, very specific goal with an end: finding a house that meets prec
 | roles | Watch | One agent is usually enough |
 | everything else | Reject | Add on evidence |
 
-At the end: a closing note in Success, the instance archived, lessons logged as one evidence row in the foundation (no data).
+At the end: a closing note in Success, the instance archived, and the owner may write one generic row in the foundation's evidence log by hand (context type and capabilities only, no data; nothing is copied from the instance).

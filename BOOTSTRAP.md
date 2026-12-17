@@ -20,12 +20,15 @@ Read, change nothing.
 
 - **Workspace type and state.** Git repository, local folder, vault or cloud-drive folder; empty (greenfield) or existing. If existing, you are a guest: no existing file changes without approval.
 - **Existing repository inventory:** README and contribution guide; build, test and lint commands; CI; CODEOWNERS and branch protection (if visible); existing agent files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/`, `.github/copilot-instructions.md`, others); docs folder and decision records; data tooling (for example `dbt_project.yml`, models, schema files); generated or vendored paths; how secrets are handled.
+- **Existing vault or notes folder:** which folders are private (off-limits), where agent-written files will go (`ai/` inside the vault), whether the vault keeps version history, any tracker or task list already there.
 - **Greenfield:** what the users already use (accounts, documents, chat products, other repositories) and any policy they follow.
 - **AI tools present**, including the one running you, and whether it keeps its own memory.
 
 Show a summary of at most eight lines. Every interview question it answers is skipped.
 
 ## Phase 2 · Understand
+
+In both modes: read intent, not literal words; a question the user cannot answer yet becomes a **watch** item, not a guess. The data half of question 3 gates Setup: if it is unanswered, ask it once; if still unknown, treat all workspace content as "ask first before sending to any vendor or cloud".
 
 ### Express (default)
 
@@ -63,7 +66,7 @@ Then list the requirements in one line each and ask the user to confirm or corre
 
 ## Phase 3 · Setup
 
-Fix the stack with the user, one choice at a time, proposing a default from discovery. Everything after this is the instance's own customisation.
+Fix the stack with the user, proposing a default from discovery. **In express mode, show the defaulted setup in one message and ask only the choices that have no default or that fail a check.** Everything after this is the instance's own customisation.
 
 | Choice | Options | Default |
 | --- | --- | --- |
@@ -76,7 +79,7 @@ Fix the stack with the user, one choice at a time, proposing a default from disc
 | Tool's own memory | On (as a cache) or off | Off, unless the user wants it |
 | First provider, when policy allows several | The one that best serves the Never rules (for example the one that cites better when citations are mandatory) | One; a second only with model-routing |
 
-**Reachability check (blocking):** every front end chosen must be able to read, and if needed write, the workspace from where it runs. A phone bot or a server agent cannot reach a folder on a laptop: change the location (cloud-drive folder, Git host) or the front end before continuing. Without version-control, say plainly what is lost: precise history, pull-request review, agent approval of changes, easy rollback.
+**Reachability check (blocking):** every front end chosen must be able to read, and if needed write, the workspace from where it runs. A phone bot or a server agent cannot reach a folder on a laptop: change the location or the front end before continuing. Default: a **cloud-drive folder** for one writer; a **private Git host** when version-control is triggered (several writers, review or CI); in both cases classify the data first and scope the token or share to the instance folder only. Without version-control, say plainly what is lost: precise history, pull-request review, agent approval of changes, easy rollback.
 
 Record the answers in the Setup part of the Architecture record. For an organisation's workspace, the organisation's approved tools and storage override every default.
 
@@ -130,6 +133,7 @@ In a fresh conversation if the tool allows, otherwise by re-reading only the gen
 4. If evaluations were adopted, run one case.
 5. Nothing from the foundation, no secret and no personal data is staged or committed: run `python3 <foundation>/tools/check.py --instance <workspace>` if Python is available, otherwise check by hand.
 6. Terms: if the instance has its own vocabulary, it is defined in the Terms section.
+7. Every "never" that the host can enforce is enforced (branch protection with a required human reviewer, read-only credentials, dev-only targets); report any that remain prose only.
 
 Report pass or fail for each check; fix failures before finishing.
 

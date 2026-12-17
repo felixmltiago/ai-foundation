@@ -11,4 +11,5 @@ For a narrow expert that must be right: a regulation, a niche technical domain, 
 | model-routing | Watch; adopt when evaluation cases show one model wins per question type | Requires evaluations; a reported gap alone is not enough |
 | skills | Adopt for recurring analyses | Consistency |
 | memory | Watch | Edge cases learned from use |
+| version-control | Adopted (existing) if Git; otherwise reject | |
 | roles, hierarchy, routines, interfaces, capture, operations, lifecycle, coordination, privacy-zones, enrichment, feedback-loop, usage-budget, context-ops, workflows, connectors | Reject by default; watch only with a named observable | Add on evidence |
