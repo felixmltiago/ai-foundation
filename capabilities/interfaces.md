@@ -1,0 +1,18 @@
+# Capability: interfaces
+
+| | |
+| --- | --- |
+| **Trigger** | Users work outside the repository's tools: phone, chat apps, voice, or a local agent server. |
+| **Not needed when** | Users work in the IDE or a chat project connected to the repository. |
+| **Adds** | `ai/interfaces.md` and the adapter for each product. |
+| **Cost** | A product per user to configure and pay for; drift between product settings and files. |
+| **Composes with** | Often with routines, capture, model-routing. |
+| **Remove** | Delete the product's configuration, then the entry. |
+
+## Contract
+
+Each interface is a thin pointer to AGENTS.md (and a role file if any); behaviour is never defined inside the product; what the interface may do alone versus hand to a stronger model is stated.
+
+## Evidence
+
+From the reference implementation (see [EVIDENCE.md](../EVIDENCE.md)): Chat bots on the phone made the system usable daily; keeping their instructions as pointers avoided drift.
