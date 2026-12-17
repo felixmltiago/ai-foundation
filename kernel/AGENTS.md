@@ -44,11 +44,14 @@ The AI tool's own memory: <on | off>. If on, it is a cache; this repository wins
 - Measures: <one or two outcome measures, never activity counts>
 - Review: <date or cadence> (run the foundation's review mode)
 
+## Terms
+
+<Optional. Words that mean something specific in this instance, one line each. Delete this section if not needed.>
+
 ## Architecture record
 
 - Foundation version: <x.y.z>, bootstrapped <YYYY-MM-DD>
 - Setup: workspace <Git | folder | vault | cloud folder> at <location>; front ends <...>; AI providers <...>; memory <core | core + agent> in <store>; secrets in <...>
-- Bridges: <none | name, direction, other instance's owner>
 - Mode: <greenfield | existing repository>
 - Adopted capabilities:
   - <capability>: <requirement that triggered it>

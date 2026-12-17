@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Established |
 | **Trigger** | Different tasks are served measurably better or cheaper by different models or providers, or usage limits or policy require spreading load. |
 | **Not needed when** | One tool and one model meet every need, or policy allows a single vendor. |
 | **Adds** | `ai/runtime.md` (a table: task or role, provider, model, fallback) and a small runner script if calls are automated. |

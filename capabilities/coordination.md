@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Established |
 | **Trigger** | More than one writer (people or agents) changes the same repository. |
 | **Not needed when** | One writer, including one person with one agent. |
 | **Adds** | A Coordination section in AGENTS.md, or `ai/coordination.md`. |

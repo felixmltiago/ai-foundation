@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Established |
 | **Trigger** | Users work outside the repository's tools: phone, chat apps, voice, or a local agent server. |
 | **Not needed when** | Users work in the IDE or a chat project connected to the repository. |
 | **Adds** | `ai/interfaces.md` and the adapter for each product (see [adapters](../adapters/): chat bots such as Grok Bot, local agent servers such as OpenBot or Hermes Agent, chat projects, IDE and CLI agents). |

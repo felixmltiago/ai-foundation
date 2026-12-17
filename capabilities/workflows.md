@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Established |
 | **Trigger** | Multi-step work with handoffs between people or roles, or approval gates (review, release, incident). |
 | **Not needed when** | A single step, or a sequence one agent does alone: a skill is enough. |
 | **Adds** | `ai/workflows/<workflow>.md`. |

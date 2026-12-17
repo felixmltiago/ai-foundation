@@ -8,11 +8,11 @@ For one bounded, very specific goal with an end: finding a house that meets prec
 | --- | --- | --- |
 | core memory (criteria) | Adopt | The criteria are the instance's core |
 | routines | Adopt if sources change (new listings, prices, papers) | It must look without being asked |
-| connectors / discovery | Adopt the sources named | Search and watch, never contact or pay without a yes |
+| connectors | Adopt the sources named | Search and watch, never contact or pay without a yes |
 | evaluations | Adopt: score each candidate against the hard criteria | Being wrong wastes visits and money |
-| feedback-loop | Adopt | Each rejected candidate sharpens the criteria |
+| feedback-loop | Adopt | Each rejected candidate sharpens the criteria (here recurrence is the point, not a risk) |
 | capture | Adopt | Notes and photos from visits |
-| focus | Adopt a shortlist | Few candidates in play at once |
+| operations | Watch: adopt when the shortlist outgrows a list in core memory | Few candidates in play at once |
 | interfaces | Adopt the front end named | Usually the phone |
 | roles | Watch | One agent is usually enough |
 | everything else | Reject | Add on evidence |

@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Established |
 | **Trigger** | The mission needs data from, or actions in, external systems (email, calendar, drive, warehouse, CI, APIs). |
 | **Not needed when** | Everything needed is in the repository or supplied by the user. |
 | **Adds** | `ai/connectors.md`: one row per system. |

@@ -6,7 +6,7 @@ What instances taught. One row per instantiation, no data, no names: context typ
 
 | Date | Context type | Mode | Capabilities adopted | Rejected | Time to first useful answer | Files generated | Leakage into foundation | Outcome |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12 | Personal assistant, one owner, many life areas (reference implementation, built before the foundation) | Greenfield | roles, hierarchy, memory (core + agent), skills, routines, connectors, capture, coordination, privacy-zones, lifecycle, feedback-loop, usage-budget, interfaces, context-tiering, model-routing, continuity, focus, enrichment, discovery, context-ops | evaluations | Days (hand-built) | Many | Source of the first draft; challenged in ARCHITECTURE.md section 8 | Live |
+| 2026-12 | Personal assistant, one owner, many life areas (reference implementation, built before the foundation) | Greenfield | roles, hierarchy, memory (core + agent), skills, routines, connectors, capture, coordination, privacy-zones, lifecycle, feedback-loop, usage-budget, interfaces, context-tiering, model-routing, operations, enrichment, context-ops (discovery and a bridge also existed, now dropped or deferred) | evaluations | Days (hand-built) | Many | Source of the first draft; challenged in ARCHITECTURE.md section 8 | Live |
 
 ## Reference implementation: what it proved and what it did not
 

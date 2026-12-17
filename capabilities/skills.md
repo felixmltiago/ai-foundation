@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Established |
 | **Trigger** | The same procedure is performed three or more times, and doing it the same way matters. |
 | **Not needed when** | Tasks are one-off, or the procedure is already documented in the repository (link it from the context map instead). |
 | **Adds** | `ai/skills/<skill>/SKILL.md` (open SKILL.md format). |

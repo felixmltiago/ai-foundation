@@ -14,4 +14,4 @@ For an existing or new repository a team works in: a data project (for example d
 | roles | Watch | Until review volume shows a dedicated reviewer would help |
 | connectors | Adopt read-only where needed (warehouse, CI status) | Least privilege |
 | memory | Reject | The repository, pull requests and decision records already are the memory |
-| routines, interfaces, hierarchy, capture, focus, enrichment, discovery, lifecycle, feedback-loop, usage-budget, model-routing, privacy-zones, continuity | Reject or watch | Add on evidence |
+| routines, interfaces, hierarchy, capture, operations, enrichment, lifecycle, feedback-loop, usage-budget, model-routing, privacy-zones, version-control (already present if Git) | Reject or watch | Add on evidence |

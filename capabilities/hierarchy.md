@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Candidate |
 | **Trigger** | Many roles need aggregation, escalation, or a single voice towards the user. |
 | **Not needed when** | Few roles, or users happy to address roles directly. |
 | **Adds** | A structure section in AGENTS.md: who reports to whom, who aggregates, escalation path. |

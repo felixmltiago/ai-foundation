@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Candidate |
 | **Trigger** | Users react to outputs and those reactions must shape future behaviour. |
 | **Not needed when** | Outputs are judged by tests or rules, not by preference. |
 | **Adds** | A feedback rule in AGENTS.md; a feedback section in memory if memory is adopted, else in AGENTS.md's ways of working. |

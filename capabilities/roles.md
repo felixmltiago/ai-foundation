@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Established |
 | **Trigger** | Distinct responsibilities need different context, permissions or voice (for example a reviewer that must not also write the code). |
 | **Not needed when** | One responsibility, or several that share the same context and permissions: write them as sections of AGENTS.md instead. |
 | **Adds** | `ai/roles/<role>.md`, one per role; a roster table in AGENTS.md. |

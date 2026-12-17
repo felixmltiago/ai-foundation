@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Candidate |
 | **Trigger** | The core context about the principal or domain has gaps that limit answers, and the principal will not write documentation but will answer questions. |
 | **Not needed when** | The domain is fully documented, or the principals prefer to write it themselves. |
 | **Adds** | A gaps section in `ai/context.md` (or the core memory) and the skill `ai/skills/enrich/SKILL.md`. |

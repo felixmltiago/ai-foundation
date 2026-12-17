@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Established |
 | **Trigger** | Errors are costly, outputs are reused or acted on, or models and tools change and quality must be protected. |
 | **Not needed when** | Low-stakes, easily checked outputs where the user's judgement on real requests is enough. |
 | **Adds** | `ai/evals/` with cases and a short README on how to run them. |

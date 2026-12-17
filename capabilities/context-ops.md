@@ -2,11 +2,12 @@
 
 | | |
 | --- | --- |
+| **Status** | Candidate |
 | **Trigger** | The context store grows, several agents or people write to it, or derived summaries must stay true to their sources: data-engineering discipline applied to context. |
 | **Not needed when** | A small context with one writer. |
 | **Adds** | A Context operations section in AGENTS.md and optional checks in CI or a script. |
 | **Cost** | Setting up checks; rules to follow. |
-| **Composes with** | Underpins memory, context-tiering, coordination and continuity. |
+| **Composes with** | Underpins memory, context-tiering, coordination and operations. |
 | **Remove** | Drop the checks; keep 'one source per fact' as a habit. |
 
 ## Contract

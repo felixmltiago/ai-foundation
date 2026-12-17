@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Established |
 | **Trigger** | Usage limits or cost matter. |
 | **Not needed when** | Unlimited or negligible usage. |
 | **Adds** | A budget rule in AGENTS.md and a usage log outside version control. |

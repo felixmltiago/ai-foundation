@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Established |
 | **Trigger** | Learnings from interaction (preferences, decisions and their reasons, what failed) must persist across sessions and are not already captured in the repository's own docs or history. |
 | **Not needed when** | The repository already is the memory (code, docs, decision records, commit history), or sessions are independent by design. |
 | **Adds** | Agent memory: `ai/memory/<role>.md` per role (only with roles, when learnings diverge) or one `ai/memory.md`. Core memory (what every agent must know) is the context the minimal foundation already maps; this capability adds what agents learn. |

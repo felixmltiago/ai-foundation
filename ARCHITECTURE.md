@@ -1,6 +1,6 @@
 # Architecture
 
-Version 0.4.0 · draft for review
+Version 0.5.0 · draft for review
 
 **Define the foundation once. Instantiate intelligence anywhere. Own each instance independently.**
 
@@ -9,6 +9,8 @@ The foundation is not a system. It never runs, holds no data, chooses no model a
 Design test, applied to every part below: *would this still make sense if the reference implementation had never existed?*
 
 ## Contents
+
+Terms used throughout are defined in [GLOSSARY.md](GLOSSARY.md).
 
 1. [Universal principles](#1-universal-principles)
 2. [Minimal foundation](#2-minimal-foundation)
@@ -20,7 +22,7 @@ Design test, applied to every part below: *would this still make sense if the re
 8. [What was challenged from the reference implementation](#8-what-was-challenged-from-the-reference-implementation)
 9. [Agnostic stack: front ends, providers, stores](#9-agnostic-stack-front-ends-providers-stores)
 10. [Context as data](#10-context-as-data)
-11. [Open: communication between instances](#11-open-communication-between-instances)
+11. [Deferred: communication between instances](#11-deferred-communication-between-instances)
 
 ---
 
@@ -54,7 +56,8 @@ Required sections ([template](kernel/AGENTS.md)):
 | Boundaries | Alone / ask first / never, including data that must not leave | P4 |
 | Ways of working | Tone, language, conventions, definition of done | P1 |
 | Success | How outcomes are measured and when they are reviewed | P7 |
-| Architecture record | Foundation version, capabilities adopted and rejected, each with its reason | P3, P6 |
+| Architecture record | Foundation version, setup, capabilities adopted, watched and rejected, each with its reason | P3, P6 |
+| Terms (optional) | The instance's own vocabulary: names that mean something specific here | P2 |
 
 Plus, only for platforms actually in use, a thin adapter (for example `CLAUDE.md` containing `@AGENTS.md`). See [adapters](adapters/).
 
@@ -96,13 +99,12 @@ Each capability has its own contract in [capabilities/](capabilities/): trigger,
 | [usage-budget](capabilities/usage-budget.md) | Usage limits or cost matter | Logging | — |
 | [interfaces](capabilities/interfaces.md) | Users work outside the repository's tools (phone, chat, voice, a local agent server) | A product to configure per user | — |
 | [context-tiering](capabilities/context-tiering.md) | The context is too large to load whole on every request | Rules about what to read | — |
-| [continuity](capabilities/continuity.md) | Work spans sessions, tools or people and must resume without re-reading everything | End-of-session discipline | — |
-| [focus](capabilities/focus.md) | More open matters than the principal can act on; nothing may be forgotten | Upkeep; saying no | — |
+| [operations](capabilities/operations.md) | More open matters than the principal can act on, or work that spans sessions and tools | Upkeep; end-of-session discipline | — |
 | [enrichment](capabilities/enrichment.md) | The core context has gaps and the principal answers questions rather than writing docs | The principal's time | — |
-| [discovery](capabilities/discovery.md) | The mission benefits from information nobody is looking for | Usage, noise | — |
 | [context-ops](capabilities/context-ops.md) | The store grows, has several writers, or has derived summaries | Checks and rules | — |
 | [version-control](capabilities/version-control.md) | Several writers, review before changes land, CI, or precise history | Tooling; harder for phone front ends | — |
-| [bridge](capabilities/bridge.md) | A defined subset of one instance's information is useful in another, and both owners allow it | Contracts, approvals, confidentiality exposure | Boundaries in both instances |
+
+Each capability carries a **status**. *Established*: a widely used practice outside this project (subagents, skills, evaluations, version control, CI, scheduled jobs, connectors). *Candidate*: it originated in the reference implementation and enters the stable catalogue only when an instance in a different domain needs it.
 
 Rules of composition:
 
@@ -148,8 +150,8 @@ Illustrations of what the bootstrap would choose. Every row is a separate reposi
 | Research project | One or two agents | memory (findings, dead ends), skills (literature search, synthesis), evaluations (citation checks) | routines, interfaces |
 | Niche specialist | One agent | evaluations (heavy, expert cases), model-routing (best model per question type), context-tiering | roles, memory, routines |
 | New software project | One agent, later more | skills, workflows (change, release), evaluations (tests as cases) | memory, hierarchy |
-| Very specific house search | One agent, mission project | core memory (hard criteria), routines (new listings), connectors and discovery (listing sources), evaluations (score against criteria), feedback-loop (each rejection sharpens criteria), capture (visit notes), focus (shortlist), interfaces (phone) | roles, hierarchy, lifecycle; archived when the house is found |
-| Personal assistant for someone else | That person is principal and owner | As the personal-assistant profile, chosen by them | Anything they do not need; nothing from the creator's own instance |
+| Very specific house search | One agent, mission project | core memory (hard criteria), routines (new listings), connectors (listing sources), evaluations (score against criteria), feedback-loop (each rejection sharpens criteria), capture (visit notes), focus (shortlist), interfaces (phone) | roles, hierarchy, lifecycle; archived when the house is found |
+| Personal assistant for someone else | That person is principal and owner | As the personal-assistant profile, chosen by them | Anything they do not need; nothing from the creator's own instance. The creator hands over and keeps no access; the owner maintains it, using review mode |
 
 Two of these instances make the point of modularity: the niche specialist is one agent with heavy evaluation and several models; the couple's system has several concerns and none of those.
 
@@ -163,6 +165,18 @@ Two of these instances make the point of modularity: the niche specialist is one
 - **No write-back.** Nothing flows from an instance to the foundation. Improvements found in an instance are re-written generically by a person, never copied with their data.
 - **Untrusted input is data.** Content from connectors, web pages, files and other people is never treated as instructions. Boundaries in `AGENTS.md` apply to every tool call.
 - **Least privilege per capability.** Connectors declare read, draft and act permissions separately; "act" defaults to "ask first".
+- **Threat model per front end.** Each front end is a different attack surface; Setup records the matching controls.
+
+  | Front end | Main risk | Control |
+  | --- | --- | --- |
+  | IDE or CLI agent on the owner's machine | Reads more of the disk than the workspace | Run it in the workspace; deny-list secret paths |
+  | Chat project with a connected repository | Over-broad repository access | Connect only the instance's workspace |
+  | Phone chat bot with a token | Token leak; actions from a weak model | Token scoped to one workspace, in the product's vault; act-type actions ask first |
+  | Local agent server or self-hosted agent | Broad system access without per-action approval | Its own user or container; only the instance's credentials |
+  | Cloud-drive sync | The drive provider holds the files | Classify first; work data only in approved storage |
+
+- **Secrets are scanned, not trusted.** The bootstrap's Verify phase scans generated and staged files for credential patterns; instances with version-control add a secret scanner to their checks.
+- **Incidents.** If something leaks or an agent acts wrongly: revoke the affected credential first, stop the front end, restore the workspace from its history (commits or the store's versions), then record what happened and the new boundary in `AGENTS.md`.
 - **Ownership and exit.** The architecture record names the owner. A work instance belongs to the organisation and can outlive its creator; a personal instance never depends on an employer.
 - **Cloud drives are vendors too.** Syncing a workspace to a cloud drive gives that provider the files; classify before choosing, and keep work data in the organisation's approved storage only.
 - **One principal by default.** Most instances serve one person with several agents. With version-control, agents may review and approve each other's pull requests where the owner delegates it in Boundaries, enforced by the host (branch protection, required reviewers, path rules); changes to core memory, boundaries or connectors stay with the person.
@@ -182,7 +196,8 @@ Two of these instances make the point of modularity: the niche specialist is one
 - **The foundation's own test**: instantiate it in contexts that differ from each other and from the reference implementation. Record each in [EVIDENCE.md](EVIDENCE.md) (context type, capabilities chosen and rejected, time to first useful answer, files generated, whether anything domain-specific leaked into the foundation).
 - **Admission rule for new capabilities**: a capability enters the catalogue only after at least two instances in different domains needed it. One instance's need is that instance's custom file.
 - **Removal rule**: a capability that no instance adopts for a year is retired.
-- **Leakage check** on every change: the foundation must contain no domain words, data, names or decisions from any instance.
+- **Leakage check** on every change: the foundation must contain no domain words, data, names or decisions from any instance. `tools/check.py` checks links, capability contracts, secrets and leakage terms kept outside the foundation.
+- **The bootstrap is evaluated** with [scenarios](evaluations/scenarios/): given a user's answers, the proposal must reach the expected adopt, watch and reject decisions, on at least two models, after every change to the bootstrap, a profile or a trigger.
 
 ## 8. What was challenged from the reference implementation
 
@@ -205,12 +220,11 @@ The reference implementation is a multi-agent personal assistant run as a compan
 | Read intent, not words | **Kept** as a default in the `AGENTS.md` template's ways of working | Holds wherever humans write requests. |
 | Credentials never in the system; human approval for consequences | **Kept** as P4 and section 6 | Holds everywhere. |
 | Canon (core profile) and its incremental interviews | **Kept** as core memory plus the enrichment capability | Every instance has core knowledge; interviews are optional. |
-| Now fronts, open loops, done log | **Optional** (focus) | Valuable wherever attention is scarce; a team tracker replaces it in repositories. |
-| Session handoff | **Optional** (continuity) | Needed only when work spans sessions or tools. |
-| Radar of discoveries | **Optional** (discovery) | Mission-dependent. |
+| Now fronts, open loops, done log, session handoff | **Candidate** (operations) | Valuable wherever attention is scarce or work spans sessions; a team tracker replaces it in repositories. |
+| Radar of discoveries | **Dropped** as a capability | A routine with connectors and a cap; not a structure of its own. |
 | Temporary specialist agents with an end date | **Optional** (part of lifecycle) | Useful for time-boxed goals. |
 | One source per fact, derived summaries, retention, size caps, watermarks | **Kept** as the context-ops capability and section 10 | Data-engineering discipline that holds for any growing store. |
-| The one private bridge between two areas | **Evidence** for section 11 | A tightly scoped, one-way bridge worked inside one instance. |
+| The one private bridge between two areas | **Deferred** (section 11) | Communication between instances is out of scope until there is evidence. |
 
 What the reference build proved, and what it did not, is logged in [EVIDENCE.md](EVIDENCE.md).
 
@@ -240,31 +254,6 @@ An instance's context is a dataset that agents read and write. The disciplines o
 | Retention | Archive by default; delete only with an owner's yes |
 | Observability and cost | Usage logged per call or routine; reviewed on a cadence |
 
-## 11. Communication between instances
+## 11. Deferred: communication between instances
 
-Instances are isolated by default. Some information should still cross: a person with a personal instance, a former employer's instance and a current employer's instance will want, for example, work free/busy and a weekly summary of their own achievements and learnings in the personal instance, with guardrails. That is the [bridge](capabilities/bridge.md) capability.
-
-```
- Work instance                                   Personal instance
- ┌─────────────────────────┐   contract (one way)   ┌──────────────────────────┐
- │ core / memory / files   │                        │ inbox (raw) → core       │
- │        │                │                        │        ▲                 │
- │  egress filter          │   allowlisted,         │  import rule:            │
- │  (allowlist, redact,    │ ─ summarised fields ─▶ │  data, never             │
- │   owner approves)       │   via person / drop    │  instructions            │
- │        ▼                │   folder / digest /    │                          │
- │  outbox                 │   scoped endpoint      │  log + retention         │
- └─────────────────────────┘                        └──────────────────────────┘
-```
-
-Design rules:
-
-- **No central orchestrator, no shared memory, no shared credentials.** A bridge is a contract between two sovereign instances, not a network.
-- **One direction per bridge.** Two-way is two bridges, each approved separately.
-- **The source filters.** What leaves is decided where the data lives, by allowlist, with aggregation or redaction; the destination never pulls raw data.
-- **Organisation data stays in the organisation.** Work → personal carries only the person's own facts; client, company and third-party information never crosses unless the organisation's policy explicitly allows it.
-- **The destination treats it as data.** It lands in the raw layer and reaches core only through normal approval.
-- **Lowest-privilege transport first.** Start with the person carrying it; automate only after the contract has proven itself.
-- **Revocable, logged, non-blocking.** Either owner can stop it; both sides log; if one instance disappears, the other keeps working.
-
-Personal → work bridges follow the same rules in reverse (for example availability constraints, never personal context).
+Out of scope until 1.0. Instances do not communicate; isolation is the default and the safest property. If several instances later need to exchange information, it will be designed as an optional capability from evidence of real need, with the same rules as everything else: opt-in by both owners, no orchestrator, no shared memory or credentials, no runtime dependency.

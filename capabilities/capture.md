@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Candidate |
 | **Trigger** | Users give information conversationally (notes, decisions, photos of documents) that must land in the right files without them filling anything in. |
 | **Not needed when** | Users already write directly in the repository. |
 | **Adds** | `ai/inbox/` and a rule in AGENTS.md for how captures are triaged. |

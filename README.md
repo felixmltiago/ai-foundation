@@ -6,12 +6,15 @@ A minimal, domain-agnostic foundation for turning any workspace (an existing dbt
 
 | Part | What it is |
 | --- | --- |
+| [GLOSSARY.md](GLOSSARY.md) | The terms of the foundation; read first |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Principles, minimal foundation, capabilities, bootstrap, implementations, security, evaluation |
 | [BOOTSTRAP.md](BOOTSTRAP.md) | The procedure an AI agent follows to create or review an instance |
 | [kernel/AGENTS.md](kernel/AGENTS.md) | The one required file every instance gets |
-| [capabilities/](capabilities/) | Twenty-four optional, independent, removable capabilities, each with a trigger and a contract |
+| [capabilities/](capabilities/) | Twenty-one optional, independent, removable capabilities, each with a trigger and a contract |
 | [profiles/](profiles/) | Starting proposals for express mode: personal assistant, team repository, mission project, specialist |
 | [adapters/](adapters/) | Thin pointers for IDE and CLI agents, chat projects, Grok Bot, OpenBot, Hermes Agent; memory stores |
+| [evaluations/](evaluations/) | Scenarios that test the bootstrap's decisions |
+| [tools/check.py](tools/check.py) | Checks for the foundation and for instances |
 | [EVIDENCE.md](EVIDENCE.md) | What each instantiation taught, without data |
 
 ## Use it
@@ -24,4 +27,4 @@ Works for empty (greenfield) and existing repositories; in an existing one it ch
 
 ## Status
 
-0.4.0, a draft for review. One reference implementation (built before the foundation) as evidence; the first bootstrap on an existing repository is next.
+0.5.0, a draft for review. One reference implementation (built before the foundation) as evidence; the first bootstrap on an existing repository is next.

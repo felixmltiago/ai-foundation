@@ -6,17 +6,15 @@ For one person's life or part of it. Can be created for someone else: they are t
 
 | Capability | Default | Why |
 | --- | --- | --- |
-| roles | Adopt if more than one area | One role per area keeps context small |
-| hierarchy | Watch | Only if the person wants one voice aggregating the roles |
-| memory (core + agent) | Core adopt; agent watch | Core holds who the person is; agent memory once corrections recur |
-| enrichment | Adopt | The person will answer questions, not write documents |
+| core memory | Adopt (part of the minimal foundation) | Who the person is and what they want |
 | capture | Adopt | They will not fill in forms |
-| focus | Adopt | Few active fronts, open loops with next steps |
-| continuity | Adopt | Several tools continue the same work |
-| feedback-loop | Watch | Adopt after the first week of reactions |
-| connectors | Adopt the accounts named | Read and draft; act asks first |
-| routines | Watch | A morning summary is the usual first one |
-| interfaces | Adopt the front end named | Thin pointer to the instance |
-| discovery, usage-budget, model-routing, evaluations, privacy-zones, lifecycle, coordination, context-ops, skills, workflows, context-tiering | Reject or watch | Add on evidence |
+| connectors | Adopt only the accounts named; read and draft, act asks first | Least privilege |
+| interfaces | Adopt the front end named | Where they already talk |
+| roles | Watch: adopt when one assistant's context gets crowded or areas need different permissions | Start with one assistant |
+| enrichment | Watch: adopt when answers show missing context | Interviews on demand, not upfront |
+| operations | Watch: adopt when open matters start slipping | |
+| memory (agent), feedback-loop | Watch: adopt when the same correction recurs | Recurrence shows only after use |
+| routines | Watch: a morning summary is the usual first | |
+| everything else | Reject | Add on evidence |
 
 Style (company, coach, single assistant) is the person's choice and lives in AGENTS.md, not in the foundation.

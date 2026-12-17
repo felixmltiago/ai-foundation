@@ -2,6 +2,20 @@
 
 Semantic versions. Instances adopt changes only through the bootstrap's review mode.
 
+## 0.5.0 · 2026-12-17
+
+Shrink and prove.
+
+- Communication between instances deferred until 1.0: bridge capability and section 11 design removed.
+- Capabilities carry a status: established (widely used practice) or candidate (from the reference implementation, awaiting another domain).
+- Merged focus and continuity into operations; dropped discovery (a routine with connectors). 21 capabilities.
+- Lighter profile defaults: the personal-assistant profile adopts four capabilities and watches the rest.
+- GLOSSARY.md: the foundation's terms, read first by the bootstrap; optional Terms section in each instance's AGENTS.md for its own vocabulary.
+- Bootstrap evaluation scenarios (dbt repository, house search, personal assistant, specialist) with expected decisions.
+- tools/check.py: links, capability contracts, secrets and leakage for the foundation; kernel sections, placeholders, size, secrets and detachment for instances.
+- Setup reachability check is blocking; what is lost without version-control is stated.
+- Security: threat model per front end, secret scanning at Verify, incident procedure.
+
 ## 0.4.0 · 2026-12-17
 
 - Git is now optional (version-control capability): an instance lives in a workspace, which can be a Git repository, a local folder or vault, or a cloud-drive folder.

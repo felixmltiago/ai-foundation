@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Established |
 | **Trigger** | Work must happen without being asked: a daily summary, a check on a schedule, a reaction to an event. |
 | **Not needed when** | The instance only acts when a user asks. |
 | **Adds** | `ai/routines.md`: what runs, when, on which host, what it reads, where output goes, and when it stays silent. |

@@ -11,4 +11,4 @@ For a narrow expert that must be right: a regulation, a niche technical domain, 
 | model-routing | Watch, adopt when cases show one model wins per question type | Requires evaluations |
 | skills | Adopt for recurring analyses | Consistency |
 | memory | Watch | Edge cases learned from use |
-| roles, hierarchy, routines, interfaces, capture, focus, continuity, lifecycle, coordination, privacy-zones, discovery, enrichment, feedback-loop, usage-budget, context-ops, workflows, connectors | Reject or watch | Add on evidence |
+| roles, hierarchy, routines, interfaces, capture, operations, lifecycle, coordination, privacy-zones, enrichment, feedback-loop, usage-budget, context-ops, workflows, connectors | Reject or watch | Add on evidence |

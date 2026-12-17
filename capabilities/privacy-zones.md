@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Candidate |
 | **Trigger** | More than one principal, with matters private to some of them (a couple, a team with HR matters). |
 | **Not needed when** | One principal, or nothing private between principals. |
 | **Adds** | `ai/private/<principal>/` folders and a rule in Boundaries. |

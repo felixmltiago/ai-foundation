@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| **Status** | Established |
 | **Trigger** | Several writers, review before changes land (pull requests), CI checks, or a precise history of who changed what. |
 | **Not needed when** | One person with a local folder, vault or cloud-drive folder whose own version history is enough. |
 | **Adds** | A Git repository for the workspace (local or hosted); commit identities per writer if roles are adopted. |

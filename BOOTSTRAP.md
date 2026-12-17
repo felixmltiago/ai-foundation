@@ -4,7 +4,7 @@ Instructions for an AI agent. It creates an AI-native instance in a repository, 
 
 **How a person starts it.** Keep the foundation **outside** the target repository (a sibling folder, or paste this file into the conversation), open the AI agent in the target repository, and say: **"Run the bootstrap in `<path to foundation>/BOOTSTRAP.md` on this repository."** If the foundation must sit inside the repository, put it in `.bootstrap/` and add `.bootstrap/` to `.git/info/exclude` first, so it can never be committed.
 
-Modes: **express create** (default), **full create**, or **review** (see the end). Read [ARCHITECTURE.md](ARCHITECTURE.md) once; open a capability file only when you consider that capability. Interview in the user's language; write files in the repository's language.
+Modes: **express create** (default), **full create**, or **review** (see the end). Read [GLOSSARY.md](GLOSSARY.md) first and use its terms; read [ARCHITECTURE.md](ARCHITECTURE.md) once; open a capability file only when you consider that capability. Interview in the user's language; write files in the repository's language.
 
 ## Phase 0 · Permission
 
@@ -73,6 +73,8 @@ Fix the stack with the user, one choice at a time, proposing a default from disc
 | Memory | Core only, or core and agent memory; store: the workspace, a vault, an external store | Core in the workspace |
 | Secrets | The platform's secret store, a password manager, the user's own sign-in | Never in files |
 
+**Reachability check (blocking):** every front end chosen must be able to read, and if needed write, the workspace from where it runs. A phone bot or a server agent cannot reach a folder on a laptop: change the location (cloud-drive folder, Git host) or the front end before continuing. Without version-control, say plainly what is lost: precise history, pull-request review, agent approval of changes, easy rollback.
+
 Record the answers in the Setup part of the Architecture record. For an organisation's workspace, the organisation's approved tools and storage override every default.
 
 ## Phase 4 · Decide
@@ -108,7 +110,7 @@ Show the proposal. Wait for explicit approval by an owner (in an organisation's 
 
 ## Phase 6 · Generate
 
-- `AGENTS.md` from [kernel/AGENTS.md](kernel/AGENTS.md), filled with the instance's content, including the **Architecture record**: foundation version from [VERSION](VERSION), date, adopted, watch and rejected capabilities, first review date.
+- `AGENTS.md` from [kernel/AGENTS.md](kernel/AGENTS.md), filled with the instance's content (delete the Terms section if empty), including the **Architecture record**: foundation version from [VERSION](VERSION), date, adopted, watch and rejected capabilities, first review date.
 - Files for each adopted capability, as its contract lists, with instance content only, never the capability file's generic text.
 - **Link, don't copy**: the context map points to files that already hold the knowledge.
 - Adapters for the tools in use only. With roles, initialise each agent: its role file, an empty agent memory if memory is adopted, and its adapter (bot instruction, OpenBot or Hermes agent file, subagent file).
@@ -123,7 +125,8 @@ In a fresh conversation if the tool allows, otherwise by re-reading only the gen
 2. Describe one "ask first" action and show where you would stop.
 3. Each adapter loads `AGENTS.md` in its tool (for example the tool reports the mission when asked).
 4. If evaluations were adopted, run one case.
-5. Nothing from the foundation, no secret and no personal data is staged or committed.
+5. Nothing from the foundation, no secret and no personal data is staged or committed: run `python3 <foundation>/tools/check.py --instance <workspace>` if Python is available, otherwise check by hand.
+6. Terms: if the instance has its own vocabulary, it is defined in the Terms section.
 
 Report pass or fail for each check; fix failures before finishing.
 
