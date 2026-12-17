@@ -4,7 +4,7 @@ Version 0.5.0 · draft for review
 
 **Define the foundation once. Instantiate intelligence anywhere. Own each instance independently.**
 
-The foundation is not a system. It never runs, holds no data, chooses no model and has no agents. It is a method: a few universal principles, one required file, a catalogue of optional capabilities, adapters, and a bootstrap that turns a mission into an AI-native **workspace**: a Git repository, a local folder, a local vault (such as Obsidian) or a cloud-drive folder. Git is a capability, not a requirement. Every instance it produces is sovereign: no shared memory, credentials, orchestrator, communication or runtime dependency on the foundation.
+The foundation creates **teams of AI agents, each dedicated to one problem** (or a single agent when that is enough). The foundation itself is not a system. It never runs, holds no data, chooses no model and has no agents. It is a method: a few universal principles, one required file, a catalogue of optional capabilities, adapters, and a bootstrap that turns a mission into an AI-native **workspace**: a Git repository, a local folder, a local vault (such as Obsidian) or a cloud-drive folder. Git is a capability, not a requirement. Every instance it produces is sovereign: no shared memory, credentials, orchestrator, communication or runtime dependency on the foundation.
 
 Design test, applied to every part below: *would this still make sense if the reference implementation had never existed?*
 

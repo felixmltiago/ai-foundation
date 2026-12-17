@@ -18,3 +18,19 @@ For one person's life or part of it. Can be created for someone else: they are t
 | everything else | Reject | Add on evidence |
 
 Style (company, coach, single assistant) is the person's choice and lives in AGENTS.md, not in the foundation.
+
+## Variant: company style (super personal assistant)
+
+For a person who wants their life run like a company, with many areas and one aggregated voice. It is the reference implementation's shape, and a style the person chooses, never the default.
+
+| Capability | In this variant | Why |
+| --- | --- | --- |
+| roles | Adopt: one role per life area (for example finance, operations, health, career) | Areas need different context and permissions |
+| hierarchy | Adopt: a board for strategy, operations aggregating, heads per area | One voice to the person; escalation |
+| operations | Adopt: a few active fronts, open loops, handoff | Many areas compete for attention |
+| routines | Adopt: a morning briefing and a weekly report | The team works without being asked |
+| memory (agent), feedback-loop | Adopt once the first week shows recurring corrections | Each head learns its area |
+| enrichment | Adopt | Core context about the person grows through short interviews |
+| interfaces | Adopt: one phone bot per role, or one per C-level | Daily use from the phone |
+| lifecycle | Watch: adopt when roles start changing often | Hiring and retiring roles |
+| model-routing | Watch: requires evaluations | Different models per role only on evidence |

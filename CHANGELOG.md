@@ -2,6 +2,13 @@
 
 Semantic versions. Instances adopt changes only through the bootstrap's review mode.
 
+## 0.5.3 · 2026-12-17
+
+- Positioning: each instance is a team of AI agents (or one agent) dedicated to one problem.
+- Profile software-team: a product built by architect, developer, reviewer and tester agents with a human lead.
+- Personal-assistant profile: company-style variant (super personal assistant), a style the person chooses.
+- README: use cases.
+
 ## 0.5.2 · 2026-12-17
 
 From the second scenario runs (Opus 4 of 4; Sonnet 2 of 4 with two defensible deviations, both fixed by clarifying triggers):
