@@ -1,0 +1,18 @@
+# Capability: version-control
+
+| | |
+| --- | --- |
+| **Trigger** | Several writers, review before changes land (pull requests), CI checks, or a precise history of who changed what. |
+| **Not needed when** | One person with a local folder, vault or cloud-drive folder whose own version history is enough. |
+| **Adds** | A Git repository for the workspace (local or hosted); commit identities per writer if roles are adopted. |
+| **Cost** | Tooling and discipline; phone-first front ends need a way to pull and push. |
+| **Composes with** | Enables coordination through pull requests, agent approval of changes, CI-based evaluations and context-ops checks. |
+| **Remove** | Export the current files to the chosen store; keep the history archived. |
+
+## Contract
+
+Every writer commits only its own changes with its identity; history is the lineage. With a host, branch protection and required reviews enforce Boundaries.
+
+## Evidence
+
+From the reference implementation (see [EVIDENCE.md](../EVIDENCE.md)): Git gave reliable lineage across four tools and several bots; it was also the hardest part for phone-based front ends.

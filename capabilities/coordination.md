@@ -17,6 +17,6 @@ Who writes what (zones), how changes outside one's zone are proposed and who app
 
 From the reference implementation (see [EVIDENCE.md](../EVIDENCE.md)): Write zones plus proposals prevented most conflicts with several bots on one branch; main-only commits were flagged for review as writers grew.
 
-## Agent approval of changes
+## Agent approval of changes (requires version-control)
 
 The usual shape is one person and several agents. The owner may delegate review and approval of pull requests to a reviewer agent, within limits written in Boundaries (for example: agents may merge changes to their own zones and to agent memory; changes to core memory, boundaries or connectors need the person). Enforce it with the host's controls (branch protection, required reviewers, path rules), not only with prose.

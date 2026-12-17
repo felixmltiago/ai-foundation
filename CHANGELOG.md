@@ -2,6 +2,13 @@
 
 Semantic versions. Instances adopt changes only through the bootstrap's review mode.
 
+## 0.4.0 · 2026-12-17
+
+- Git is now optional (version-control capability): an instance lives in a workspace, which can be a Git repository, a local folder or vault, or a cloud-drive folder.
+- Bootstrap Setup phase: workspace and location, front ends, AI providers, memory scope and store, secrets; recorded in the Architecture record.
+- Bridge capability and section 11: one-way, contract-based communication between instances, filtered at the source, with work-to-personal guardrails.
+- Cloud drives treated as vendors in security; workspace location added to the agnostic stack.
+
 ## 0.3.0 · 2026-12-17
 
 - Express bootstrap (three questions plus a profile) as the default; full interview on request; memory-store question.

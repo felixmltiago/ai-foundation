@@ -4,6 +4,7 @@ Optional, independent, removable. The bootstrap adopts one only when its trigger
 
 | Capability | Trigger |
 | --- | --- |
+| [bridge](bridge.md) | Two separate instances with different owners or purposes, where a defined subset of one's information is useful in the other and both owners (and any organisation's policy) allow it. Example: a work instance sending free/busy blocks and a weekly, person-written summary of achievements and learnings to the person's personal instance. |
 | [capture](capture.md) | Users give information conversationally (notes, decisions, photos of documents) that must land in the right files without them filling anything in. |
 | [connectors](connectors.md) | The mission needs data from, or actions in, external systems (email, calendar, drive, warehouse, CI, APIs). |
 | [context-ops](context-ops.md) | The context store grows, several agents or people write to it, or derived summaries must stay true to their sources: data-engineering discipline applied to context. |
@@ -25,6 +26,7 @@ Optional, independent, removable. The bootstrap adopts one only when its trigger
 | [routines](routines.md) | Work must happen without being asked: a daily summary, a check on a schedule, a reaction to an event. |
 | [skills](skills.md) | The same procedure is performed three or more times, and doing it the same way matters. |
 | [usage-budget](usage-budget.md) | Usage limits or cost matter. |
+| [version-control](version-control.md) | Several writers, review before changes land (pull requests), CI checks, or a precise history of who changed what. |
 | [workflows](workflows.md) | Multi-step work with handoffs between people or roles, or approval gates (review, release, incident). |
 
 Admission rule: a new capability enters this catalogue only after two instances in different domains needed it.

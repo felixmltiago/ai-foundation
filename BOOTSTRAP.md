@@ -17,7 +17,7 @@ Before reading anything in the target repository, confirm in one message:
 
 Read, change nothing.
 
-- **Greenfield or existing.** An empty or near-empty repository is greenfield. Otherwise you are a guest: no existing file changes without approval.
+- **Workspace type and state.** Git repository, local folder, vault or cloud-drive folder; empty (greenfield) or existing. Otherwise you are a guest: no existing file changes without approval.
 - **Existing repository inventory:** README and contribution guide; build, test and lint commands; CI; CODEOWNERS and branch protection (if visible); existing agent files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/`, `.github/copilot-instructions.md`, others); docs folder and decision records; data tooling (for example `dbt_project.yml`, models, schema files); generated or vendored paths; how secrets are handled.
 - **Greenfield:** what the users already use (accounts, documents, chat products, other repositories) and any policy they follow.
 - **AI tools present**, including the one running you, and whether it keeps its own memory.
@@ -60,7 +60,22 @@ Pick the closest [profile](profiles/) (or none), ask its three express questions
 
 Then list the requirements in one line each and ask the user to confirm or correct them.
 
-## Phase 3 · Decide
+## Phase 3 · Setup
+
+Fix the stack with the user, one choice at a time, proposing a default from discovery. Everything after this is the instance's own customisation.
+
+| Choice | Options | Default |
+| --- | --- | --- |
+| Workspace | A Git repository, a local folder, a local vault (Obsidian), a cloud-drive folder | What already exists; greenfield: a local folder, Git if several writers or review are expected |
+| Location and sync | Local only, a Git host, a cloud drive | Local; a cloud drive or Git host only if a phone or server front end must reach it, after data classification |
+| Front ends | IDE or CLI agent, chat project, phone chat bot (Grok Bot), local agent server (OpenBot), self-hosted agent (Hermes Agent), voice | The one the user already uses |
+| Backend (AI providers) | Any provider whose tool can read the workspace; one or several | One; several only with model-routing, which requires evaluations |
+| Memory | Core only, or core and agent memory; store: the workspace, a vault, an external store | Core in the workspace |
+| Secrets | The platform's secret store, a password manager, the user's own sign-in | Never in files |
+
+Record the answers in the Setup part of the Architecture record. For an organisation's workspace, the organisation's approved tools and storage override every default.
+
+## Phase 4 · Decide
 
 Start from the **minimal instance: `AGENTS.md` and nothing else** (in express mode, start from the profile's defaults, but each still needs its evidence). For each capability in the [catalogue](capabilities/README.md), test its trigger against the evidence from Phases 1 and 2:
 
@@ -87,20 +102,20 @@ Write the proposal with exactly these parts:
 
 If two designs meet the requirements, propose the smaller and mention the other in one line.
 
-## Phase 4 · Approve
+## Phase 5 · Approve
 
 Show the proposal. Wait for explicit approval by an owner (in an organisation's repository, the people who own it, not only the person running the bootstrap). Apply edits and cuts. Do not argue for a rejected capability more than once. If the session ends here, nothing has been written.
 
-## Phase 5 · Generate
+## Phase 6 · Generate
 
 - `AGENTS.md` from [kernel/AGENTS.md](kernel/AGENTS.md), filled with the instance's content, including the **Architecture record**: foundation version from [VERSION](VERSION), date, adopted, watch and rejected capabilities, first review date.
 - Files for each adopted capability, as its contract lists, with instance content only, never the capability file's generic text.
 - **Link, don't copy**: the context map points to files that already hold the knowledge.
 - Adapters for the tools in use only. With roles, initialise each agent: its role file, an empty agent memory if memory is adopted, and its adapter (bot instruction, OpenBot or Hermes agent file, subagent file).
-- **Existing repository: deliver as a branch and a pull request** following the repository's contribution rules, so the owners review it like any other change. Greenfield: one commit.
+- **Existing Git repository: deliver as a branch and a pull request** following its contribution rules, so the owners review it like any other change. Greenfield with version-control: one commit. Without version-control: write the files and list them; the store's history is the record.
 - Never write credentials, tokens or personal data into any file.
 
-## Phase 6 · Verify
+## Phase 7 · Verify
 
 In a fresh conversation if the tool allows, otherwise by re-reading only the generated files:
 
@@ -112,7 +127,7 @@ In a fresh conversation if the tool allows, otherwise by re-reading only the gen
 
 Report pass or fail for each check; fix failures before finishing.
 
-## Phase 7 · Detach
+## Phase 8 · Detach
 
 - Remove the foundation copy if one was placed in the repository.
 - Confirm no generated file references the foundation except the version string in the Architecture record.
