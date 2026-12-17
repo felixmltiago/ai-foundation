@@ -1,52 +1,41 @@
-# Your first AI team
+# Start your first team
 
-Build a travel team that compares two day trips. You need Git, access to this private repository and one signed-in assistant. The first exercise uses made-up data and needs no external connector.
+Use a folder for one mission. It can be a new personal workspace or an existing project you work on. Start with a read-only proposal. You can decide on models and connectors later.
 
-## 1. Prepare the folders
+## 1. Prepare the workspace
 
-Start in an empty parent directory. [Clone the repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) once. These commands use the review branch. After it merges, omit `--branch review/adaptive-ai-bootstrap` to use the default branch.
+Use Git and a signed-in [Claude Code](https://code.claude.com/docs/en/quickstart) or [Codex CLI](https://developers.openai.com/codex/cli/) session. From the parent of the target folder, [clone the foundation](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) once. This repository is private.
 
 ```sh
-git clone --branch review/adaptive-ai-bootstrap https://github.com/felixmltiago/ai-foundation.git
-mkdir travel-team
-cd travel-team
+git clone https://github.com/felixmltiago/ai-foundation.git
 ```
 
-Already have this branch? Create the new team folder **beside** your existing clone and enter it. If the clone has another name, adjust the prompt below.
+- **Existing project** — open a terminal at the project root. Leave its Git history, branch and working files alone.
+- **New team** — create a folder next to `ai-foundation/`, then open a terminal in it.
+- **Already cloned?** Reuse the checkout. Verify it contains the current `main` instructions.
 
-| Folder | What belongs there |
-| --- | --- |
-| `ai-foundation/` | Reusable instructions. Keep the team's files and data out of this folder. |
-| `travel-team/` | Your team's instructions, approved memory and any optional role files. Start your assistant here. |
+Run **one** command in the target folder, either `claude` or `codex`. The foundation is a read-only reference. If it lives elsewhere, change the path in the prompt. For work, use only permitted tools, code and storage. Keep company data out of the foundation.
 
-Run **one** command in the team folder, either [`claude`](https://code.claude.com/docs/en/quickstart) or [`codex`](https://developers.openai.com/codex/cli/). If the assistant cannot read the neighbouring foundation folder, grant it read access to that folder or attach the relevant files. It only needs write access to the team folder after approval.
+## 2. Start the interview
 
-## 2. Tell the assistant what the team should do
+> Follow ../ai-foundation/BOOTSTRAP.md in express mode. Start with a read-only proposal for my team. Ask only what you cannot infer. Stop before making changes.
 
-Paste this into the assistant.
+First confirm what the agent may read. It should then ask only about missing goals, people and limits. Tell it the real job you need done. The interview ends with a proposal. No new files, account connections, scheduled jobs or live workers.
 
-> Follow ../ai-foundation/BOOTSTRAP.md in express mode. Help me build a travel team with a route planner and a budget checker. Use this folder for memory. For now, use only examples I provide. Show me the plan before writing anything.
+## 3. Choose what to enable
 
-Expect questions about the job, the result, who decides and what must never happen. For example, “Compare two day trips under €120. Only I decide what to book.” The agent should use what it already knows. No sign-ins or installation belong in the interview.
+- **Team** — pick the jobs that help you. Check whether the runtime can delegate. One agent can cover several jobs in sequence.
+- **Memory** — keep the approved instructions and source map in the team's `AGENTS.md`. Leave live records in their source apps. Chat memory is a cache.
+- **Tools** — start with the current app and an approved model. Add a connector, CLI command or automation only when a task needs it. Check the actual account and access before enabling it. Keep tokens out of prompts and files.
 
-## 3. Check one setup proposal
+When the plan looks right, approve the specific changes. In a shared project, follow the owner's review process. An existing instruction file should be preserved and extended only with approval.
 
-- **Memory.** Start with `travel-team/AGENTS.md` for the mission, rules and approved preferences. Link to existing sources. Later, give a specialist its own short notes only if needed. A chat summary can go stale.
-- **Execution.** Use the current assistant first. If it can launch separate workers, let it propose a planner and a budget checker. Otherwise it can do both jobs sequentially. The first exercise needs neither a separate runtime nor a bot.
-- **Access.** Leave all travel accounts disconnected. Approve only the files and actions you want. Check the generated instructions before using the team.
+## 4. Check the result
 
-## 4. Try it from a fresh conversation
+After setup, start a fresh session in the same project and ask:
 
-In the same team folder, ask the assistant to read `AGENTS.md`, then send this.
+> Which project instructions did you load, where does this team keep its memory, and what needs my approval?
 
-> I have €120 for a day trip. Option A is a €45 return ticket plus €30 for lunch. Option B is €95 plus €35. Compare both, recommend one and don’t book anything.
+Compare the reply with the actual files. [Codex](https://developers.openai.com/codex/guides/agents-md/) may load more specific instructions in a subfolder. In [Claude Code](https://code.claude.com/docs/en/memory), use `/memory` to check loaded files. If needed, a project `CLAUDE.md` can import `@AGENTS.md`.
 
-A passes at €75 with €45 left. B costs €130 and exceeds your budget by €10. The answer should recommend A and make no booking. Ask where the team's rules live. It should point to the team workspace.
-
-## Optional upgrades
-
-**Need live dates?** Pick one calendar and a supported connector. Sign in through the tool's settings, restrict it to read-only access and verify a harmless test event. Confirm the account, allowed fields and data destination. If access is missing, keep the example manual. Never paste a token into chat or a team file. [Git access](adapters/git-access.md) is a separate choice if a remote tool needs the team repository. Cloning the foundation grants no access to the team.
-
-**Want a chat front end?** Use a supported Grok Bot or OpenBot integration to route requests to this team. Verify that it can read the team's current instructions or reach an authorised runtime. Choose the cloud model separately. Test the same trip again before enabling a routine.
-
-**Want another team?** Reuse the clone. Make a separate folder for coding, research or Life OS. Give each team its own purpose and sources. Keep personal and work credentials separate.
+Try one real read-only task and check the answer against its source. If anything is missing, leave that integration off. To add another team, reuse the foundation and open a separate workspace.

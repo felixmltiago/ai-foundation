@@ -2,9 +2,9 @@
 
 Semantic versions. Instances adopt changes only through the bootstrap's review mode.
 
-## Unreleased
+## 0.6.0 · 2026-12-17
 
-- Centre the bootstrap on one person with several independent AI teams. Separate [first-time setup](GETTING-STARTED.md), the mission interview and optional connections. Include a connector-free travel example and a personal team playground.
+- Centre the bootstrap on one person with several independent AI teams. Separate [first-time setup](GETTING-STARTED.md), the mission interview and optional connections. Start in a new or existing workspace with a read-only proposal. Verify the loaded instructions in a fresh session.
 - Distinguish checks before publishing from live activation for clients that can only read the default branch.
 
 - Add an offline English [interactive guide](docs/ai-foundation.html) and [operating examples](docs/operating-model.md) for one mission across different AI products and teams.

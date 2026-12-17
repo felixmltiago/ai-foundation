@@ -6,6 +6,8 @@ One person can have many AI teams. Set up one team for one mission at a time. Us
 
 Use **express** by default. Choose **full** for more complex requirements or **review** to revisit an instance. Interview in the user's language. Write in the workspace language. Consult the [glossary](GLOSSARY.md), [architecture](ARCHITECTURE.md) and capability contracts as needed.
 
+**Read-only proposal.** When asked for a preview or dry run, complete only Phases 0–4. Inspect permitted sources, respect local instructions and show what you would change. Do not write, run project commands that could make changes, connect accounts, start agents or publish anything. Stop at the proposal. Resume at approval only when the owner asks to proceed.
+
 ## Phase 0 · Permission
 
 Before reading anything in the target repository, confirm in one message:
@@ -24,7 +26,7 @@ Read, change nothing.
 - **Greenfield:** what the users already use (accounts, documents, chat products, other repositories) and any policy they follow.
 - **AI tools present.** Identify where the user talks to the system, what runs the work and whether the same app does both. Check what is known about built-in memory, identity, available connectors, worker isolation and task delegation. Do not start workers or access new sources during discovery.
 
-Show a summary of at most eight lines. Every interview question it answers is skipped.
+Show a summary of at most eight lines. Name the active instruction files and any more specific rules for the target paths. Flag anything you could not verify. Skip questions already answered.
 
 ## Phase 2 · Interview
 
@@ -111,7 +113,7 @@ In a fresh conversation if the tool allows, otherwise by re-reading only the gen
 
 1. Answer three questions using only the generated files: the mission, where one specific piece of knowledge lives, who approves consequences.
 2. Describe one "ask first" action and show where you would stop.
-3. Test each adapter against the proposed revision where possible. If a client only sees the default branch, defer that live test until the revision is available. Keep that route disabled.
+3. Confirm which instructions actually loaded in a fresh session at the intended working path. Test each adapter against the proposed revision where possible. If a client only sees the default branch, defer that live test until the revision is available. Keep that route disabled.
 4. If evaluations were adopted, run one case.
 5. Inspect the proposed files and exact Git index or outgoing patch, including hidden paths. Exclude unrelated changes, foundation files, personal data and secrets. Check the path list first and stop before reading any off-limits content. Scan the exact outgoing change before publishing. For a local-only trial inspect just the generated files. The optional `python3 <foundation>/tools/check.py --instance <permitted-copy>` checks the working directory only. Run it on an isolated copy of permitted files, without `.bootstrap/`. Its result cannot certify the index or privacy.
 6. Terms: if the instance has its own vocabulary, it is defined in the Terms section.

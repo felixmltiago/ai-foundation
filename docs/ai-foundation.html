@@ -140,8 +140,8 @@ blockquote{margin:20px 0 0;padding:16px 21px;max-width:850px;line-height:1.6;bor
 <main>
 <div class="wrap hero"><div><div class="label">A bootstrap for personal AI teams</div>
 <h1>One person. <em>Many AI teams.</em></h1>
-<p class="lead"><strong>You’re the person every team works for.</strong> One team plans your day. Another helps you ship code. A third finds your next weekend escape.</p>
-<p class="independent">AI Foundation is a bootstrap for personal AI teams. Give each team a mission, tools and memory of its own. Reach them through a familiar chat.</p>
+<p class="lead"><strong>You’re the person every team works for.</strong> Pick a mission. Choose the agents, the model and the tools. Get one answer from the team.</p>
+<p class="independent">AI Foundation sets up each team in its own workspace. You keep control of its memory and permissions.</p>
 <div class="actions"><a class="btn" href="#architecture">Try your teams<svg class="ico" aria-hidden="true"><use href="#down"/></svg></a><a class="textlink" href="#start">Build your first team<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div>
 <svg class="art network" role="img" aria-label="You at the centre, with three independent teams of AI agents for daily life, software and travel." viewBox="0 0 550 490">
@@ -200,7 +200,7 @@ blockquote{margin:20px 0 0;padding:16px 21px;max-width:850px;line-height:1.6;bor
 </div></section>
 <div id="extras" class="white"><div class="wrap"><div class="label">Explore more</div><h2>Your teams, <em>your rules.</em></h2><p class="extraintro">See how a team can grow, what needs your approval and where else agents can help.</p>
 <details id="life"><summary><span>Life OS</span>Grow your team from 1 to 14 agents</summary><div class="inside">
-<p>Ask for a morning briefing. Change the team size to see what happens behind the scenes.</p>
+<p>Change the team size to see how agents prepare one morning briefing.</p>
 <div class="scale" id="scale" role="group" aria-label="Life OS team size">
 <button type="button" aria-controls="lifeview" aria-pressed="false">Personal assistant <span>1 agent</span></button>
 <button type="button" aria-controls="lifeview" aria-pressed="false">Specialist team <span>5 agents</span></button>
@@ -231,45 +231,39 @@ blockquote{margin:20px 0 0;padding:16px 21px;max-width:850px;line-height:1.6;bor
 <div id="all" class="printmore"></div></div></details>
 </div></div>
 <section id="start"><div class="wrap">
-<div class="intro"><div><div class="label">Quick start</div><h2>Build your <em>first team.</em></h2></div><p>Try a travel planner and a budget checker. You’ll need Git, access to the private repository and one signed-in coding assistant. The example needs no live calendar, extra connector or booking account.</p></div>
+<div class="intro"><div><div class="label">Quick start</div><h2>Start with <em>your project.</em></h2></div><p>Bring one real task. You’ll get a read-only proposal before anything changes. No extra connector is needed.</p></div>
 <div class="walk">
-<article><div class="stepno">01</div><div><h3>Prepare two folders</h3>
-<p>Choose your setup tool. In a terminal, start in an empty parent folder and run these commands for the review branch.</p>
+<article><div class="stepno">01</div><div><h3>Clone the foundation once</h3><p>Use a terminal in the parent folder of your project. You need Git and access to this private repository. Skip this step if the current version is already there.</p>
+<div class="snippet"><pre id="clone">git clone https://github.com/felixmltiago/ai-foundation.git</pre><button type="button" class="copy" data-for="clone">Copy</button></div>
+<p class="under">Keep <b>ai-foundation/</b> beside your project. Your team’s data belongs in its own workspace.</p>
+</div></article>
+<article><div class="stepno">02</div><div><h3>Open the team’s folder</h3><p>Use the existing project root or create a new folder for the team. Open a terminal there. Choose your signed-in assistant and run the command below.</p>
 <div class="tabs" id="clients" role="group" aria-label="Setup tool"><button type="button" aria-controls="commands" aria-pressed="true">Claude Code</button><button type="button" aria-controls="commands" aria-pressed="false">Codex CLI</button></div>
-<div class="snippet"><pre id="commands">git clone --branch review/adaptive-ai-bootstrap https://github.com/felixmltiago/ai-foundation.git
-mkdir travel-team
-cd travel-team
-claude</pre><button type="button" class="copy" data-for="commands">Copy</button></div>
-<p class="under">Already cloned this branch? Skip the first line. <b>ai-foundation/</b> holds the instructions. <b>travel-team/</b> holds your team’s files. Start the assistant inside travel-team. Give it read access to the neighbouring foundation folder if needed. If this branch has been merged and removed, omit <code>--branch review/adaptive-ai-bootstrap</code>.</p>
+<div class="snippet"><pre id="commands">claude</pre><button type="button" class="copy" data-for="commands">Copy</button></div>
 <p class="under">Setup help &nbsp; <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository">Git</a> · <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> · <a href="https://developers.openai.com/codex/cli/">Codex CLI</a></p>
 </div></article>
-<article><div class="stepno">02</div><div><h3>Tell the team what you want</h3><p>Paste this into the assistant. The interview covers the goal, the people involved and your limits. Skip anything you already answered.</p>
-<div class="snippet"><pre id="prompt">Follow ../ai-foundation/BOOTSTRAP.md in express mode. Help me build a travel team with a route planner and a budget checker. Use this folder for memory. For now, use only examples I provide. Show me the plan before writing anything.</pre><button type="button" class="copy" data-for="prompt">Copy</button></div>
-<p class="under">For example, “Find a trip under €120. Only I can approve a booking.” You can decide on tools later.</p></div></article>
-<article><div class="stepno">03</div><div><h3>Check the setup before saying yes</h3>
-<p><strong>Memory.</strong> Keep the team’s rules and approved preferences in <code>travel-team/AGENTS.md</code>. If you already keep travel notes in a vault, link to them. Never put personal notes in the foundation clone.</p>
-<p><strong>Connections.</strong> Start with none. Later, if the team needs live dates, connect only the calendar you choose. Sign in through the tool, grant read-only access and test with a harmless event. Keep tokens out of chat and files.</p>
-<p><strong>Agents.</strong> Approve the proposed files when they look right. If your tool can’t launch separate workers, let it do the two jobs in sequence.</p></div></article>
-<article><div class="stepno">04</div><div><h3>Try a tiny trip</h3><p>Start a new chat in the team folder. Ask the assistant to read AGENTS.md first, then try this.</p>
-<div class="snippet"><pre id="trial">I have €120 for a day trip. Option A is a €45 return ticket plus €30 for lunch. Option B is €95 plus €35. Compare both, recommend one and don’t book anything.</pre><button type="button" class="copy" data-for="trial">Copy</button></div>
-<p class="under"><strong>Expected result</strong> · A costs €75, leaving €45. B costs €130, which is €10 over budget. Nothing gets booked.</p>
-<p>For a second team, reuse the foundation and create another folder, such as <code>coding-team/</code>. Give it its own mission, memory and access.</p></div></article></div>
+<article><div class="stepno">03</div><div><h3>Start the interview</h3><p>Paste this into your assistant. Adjust the path if you keep the foundation elsewhere.</p>
+<div class="snippet"><pre id="prompt">Follow ../ai-foundation/BOOTSTRAP.md in express mode. Start with a read-only proposal for my team. Ask only what you cannot infer. Stop before making changes.</pre><button type="button" class="copy" data-for="prompt">Copy</button></div>
+<p class="under">Confirm what the agent may read. Tell it your goal and limits. It should stop with a proposal. No files written or accounts connected.</p></div></article>
+<article><div class="stepno">04</div><div><h3>Review the plan, then decide</h3>
+<p>Check the team, model, tools and memory location. Keep approved instructions in the project’s <code>AGENTS.md</code>. Add a connector only if a real task needs it. Approve the specific changes you want.</p>
+<p>After setup, open a fresh session in the project and check the result.</p>
+<div class="snippet"><pre id="trial">Which project instructions did you load, where does this team keep its memory, and what needs my approval?</pre><button type="button" class="copy" data-for="trial">Copy</button></div>
+<p class="under">Check the answer against the actual files. Try one real task in read-only mode. Repeat in another workspace for your next team.</p></div></article></div>
 </div></section></main>
 <footer class="wrap foot"><span>AI Foundation &nbsp; / &nbsp; Interactive concept guide</span><a href="#top">Back to top ↑</a></footer>
 <script>
 const $=id=>document.getElementById(id);
 const icon=name=>'<svg class="ico" aria-hidden="true"><use href="#'+name+'"/></svg>';
 function select(group,index){Array.from($(group).children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))}
-const commands=$('commands').textContent.trim().split('\n');
-const baseCommands=commands.slice(0,-1).join('\n');
-Array.from($('clients').children).forEach((btn,i)=>btn.addEventListener('click',()=>{select('clients',i);$('commands').textContent=baseCommands+'\n'+(i?'codex':'claude')}));
+Array.from($('clients').children).forEach((btn,i)=>btn.addEventListener('click',()=>{select('clients',i);$('commands').textContent=i?'codex':'claude'}));
 document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{
  const target=$(button.dataset.for);
  try{await navigator.clipboard.writeText(target.textContent);button.textContent='Copied'}
  catch{const range=document.createRange();range.selectNodeContents(target);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent='Selected · copy manually'}
  setTimeout(()=>button.textContent='Copy',2200);
 }));
-const question='“What should I take care of before I travel tomorrow?”';
+const question='Tomorrow’s travel briefing';
 const areas=[
  ['Finance','Spending and bills','Bill tracker','Budget analyst'],
  ['Health','Personal commitments','Appointment planner','Routine planner'],
@@ -289,9 +283,9 @@ function life(i){
 Array.from($('scale').children).forEach((b,i)=>b.addEventListener('click',()=>life(i)));life(2);
 $('lifeprint').innerHTML='<p><strong>'+question+'</strong></p>'+stages.map((s,i)=>'<article><h3>'+s.name+' · '+s.count+(i?' agents':' agent')+'</h3><p>'+s.why+'</p>'+(i===2?'<p>'+areas.map(([name,job,a,b])=>'<b>'+name+'</b> — '+a+' and '+b).join('<br>')+'</p>':'')+'<p><i>'+s.answer+'</i></p></article>').join('');
 const demos=[
- ['What needs my attention today?','Your calendar','an MCP connection reads approved events.','You have 45 minutes before your first meeting. Enough time for the proposal, then coffee.','No meetings moved.'],
- ['Can I ship this change?','Your Git project','the CLI runs the approved tests.','The CSV export works, but one test still fails on empty rows. Want a suggested fix?','No code pushed.'],
- ['Where can I go for a quiet weekend?','Your travel notes','an MCP connection reads your saved ideas.','You saved two seaside towns. The smaller one has a direct train and that bakery you bookmarked.','Nothing booked.']
+ ['Daily priorities','Your calendar','an MCP connection reads approved events.','Two deadlines overlap. Your team ranks them and suggests a time to focus.','No meetings moved.'],
+ ['Release readiness','Your Git project','the CLI runs the approved tests.','One test failed. The team identifies the affected change and suggests a fix.','No code pushed.'],
+ ['Weekend planning','Your travel notes','an MCP connection reads your saved ideas.','Two routes fit your budget. The direct train saves one hour.','Nothing booked.']
 ];
 const rosters=[['Planner','Priorities','Daily brief'],['Developer','Tester','Reviewer'],['Scout','Route planner','Budget check']];
 const configs=[{routes:0,models:0,triggers:1},{routes:1,models:1,triggers:2},{routes:0,models:2,triggers:0}];
@@ -330,17 +324,17 @@ how:'Six developer agents work in pairs across three teams. One owner defines th
 use:'An independent reviewer checks the current revision. A QA agent tests saving a search on the web and reopening it on mobile. Pull requests and CI hold the evidence.',
 limit:'Human owners approve migrations and releases. Overlapping edits pause until the lead assigns one owner.',
 user:'You · Product owner',main:'Engineering lead',sub:'6 developers · 3 teams',nodes:[['data','API','Devs 1–2'],['code','Web','Devs 3–4'],['code','Mobile','Devs 5–6']],result:'Reviewer and QA',note:'Independent review and integration tests',caption:'Standing teams · One backlog · Separate workspaces'},
-{title:'Data platform',icon:'data',q:'Why did yesterday’s revenue report change?',
+{title:'Data platform',icon:'data',q:'Trace a change in a revenue report.',
 how:'A data lead delegates lineage tracing, source reconciliation and model checks. Agents use approved read-only data and a development environment.',
 use:'A single incident report links the affected models, source timestamps, test results and any unresolved discrepancy. The approved metric definition governs the calculation.',
 limit:'The team can propose a fix. Production changes and backfills need the data owner’s approval.',
 user:'You · Analyst',main:'Data lead',sub:'Bounds the investigation',nodes:[['find','Lineage','Upstream jobs'],['data','Analyst','Source totals'],['tick','Tester','Model checks']],result:'Incident report',note:'Evidence and proposed fix',caption:'One investigation · Production stays read-only'},
-{title:'Research',icon:'book',q:'Which of these suppliers meets our requirements?',
+{title:'Research',icon:'book',q:'Compare suppliers against agreed criteria.',
 how:'One agent collects approved documents. Another extracts comparable terms. A third checks citations and challenges unsupported conclusions.',
 use:'The lead returns a comparison with a source and date for each claim. Signed documents take precedence over a stale summary. Missing terms stay unknown.',
 limit:'A person resolves material gaps and makes the selection. Agents cannot accept terms or contact suppliers.',
 user:'You · Researcher',main:'Research lead',sub:'Defines criteria and scope',nodes:[['book','Researcher','Sources'],['data','Analyst','Terms'],['find','Critic','Citations']],result:'Sourced comparison',note:'Known facts and open questions',caption:'Three specialists · Evidence before recommendation'},
-{title:'Customer support',icon:'mail',q:'A delivery is late. What can we tell the customer?',
+{title:'Customer support',icon:'mail',q:'Prepare a verified reply about a late delivery.',
 how:'A case lead asks an order specialist for the current shipment status and a policy specialist for the applicable terms. A writer drafts a reply using only approved facts.',
 use:'The case record contains the proposed response and links to the order and policy version. If the carrier and order system disagree, the lead flags that discrepancy.',
 limit:'An authorised person approves outgoing messages, commitments and refunds. The writer receives no payment details.',
@@ -353,7 +347,7 @@ user:'You · Home buyer',main:'Search coordinator',sub:'Checks the agreed criter
 ];
 const solo={...examples[0],title:'Solo developer without delegation',how:'The runtime supports one agent. It implements the export, tests edge cases and checks its own changes in sequence.',use:'One patch with test results, a self-review and any unverified assumptions. The repository and CI keep the evidence.',limit:'You review the result. If the project requires an independent approval, a separate authorised reviewer must provide it.',main:'One agent',sub:'One step at a time',nodes:[['code','Build → Test → Self-review','In the same session']],note:'With a verification checklist',caption:'Sequential execution · No subagents'};
 let current=0,parallel=true;
-function info(e){return '<div class="small">The request</div><h3>“'+e.q+'”</h3><div class="facts">'+[['How the team works',e.how],['What you get',e.use],['Where it stops',e.limit]].map(([k,v])=>'<div><b>'+k+'</b><p>'+v+'</p></div>').join('')+'</div>'}
+function info(e){return '<div class="small">Team mission</div><h3>'+e.q+'</h3><div class="facts">'+[['How the team works',e.how],['What you get',e.use],['Where it stops',e.limit]].map(([k,v])=>'<div><b>'+k+'</b><p>'+v+'</p></div>').join('')+'</div>'}
 function show(index){
  current=index;
  const e=index===0&&!parallel?solo:examples[index];

@@ -2,11 +2,15 @@
 
 **One person. Many AI teams.**
 
-Your Life OS team plans the day. Your software team builds and tests. Your travel team finds a weekend escape within budget. They all work for you, each with its own mission, memory and tools.
+Build a team of agents for each part of your life or work. You give each team a mission, choose its model and decide what it can access.
 
-**[Build your first team](GETTING-STARTED.md)** · **[Try the interactive guide](docs/ai-foundation.html)** (download and open locally)
+**[Start with a read-only proposal](GETTING-STARTED.md)** · **[Try the interactive guide](docs/ai-foundation.html)** (download and open locally)
 
-The bootstrap helps you put a team together. Start in a folder with Claude Code or Codex. Tell the agent what you want, review its proposal and try one real task. One team can start with just `AGENTS.md`. Reuse the bootstrap for your next team.
+Open Claude Code or Codex in your target workspace. With this repository cloned alongside it, start here.
+
+> Follow ../ai-foundation/BOOTSTRAP.md in express mode. Start with a read-only proposal for my team. Ask only what you cannot infer. Stop before making changes.
+
+One team can start with just `AGENTS.md`. Reuse the bootstrap for your next team.
 
 ## Pick the pieces you need
 

@@ -5,7 +5,7 @@ Thin pointers that make a platform read the instance's files. Behaviour is never
 | Platform | File in the instance | Content |
 | --- | --- | --- |
 | Codex, Cursor, many IDE agents | `AGENTS.md` | Native: nothing to add |
-| Claude Code | `CLAUDE.md` | `@AGENTS.md` |
+| Claude Code | Check loaded instructions with `/memory` | If the shared file is missing, import `@AGENTS.md` in `CLAUDE.md` with owner approval. Preserve existing rules. See [project memory](https://code.claude.com/docs/en/memory). |
 | Gemini CLI | `GEMINI.md` | `@AGENTS.md` |
 | GitHub Copilot | `.github/copilot-instructions.md` | One line: follow `AGENTS.md` at the repository root |
 | Chat projects (Claude, ChatGPT) | Project instruction | [chat-project.md](chat-project.md) |
