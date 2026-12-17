@@ -1,6 +1,6 @@
 # Architecture
 
-Version 0.2.0 · draft for review
+Version 0.3.0 · draft for review
 
 **Define the foundation once. Instantiate intelligence anywhere. Own each instance independently.**
 
@@ -18,6 +18,9 @@ Design test, applied to every part below: *would this still make sense if the re
 6. [Security and isolation](#6-security-and-isolation)
 7. [Evaluation and evolution](#7-evaluation-and-evolution)
 8. [What was challenged from the reference implementation](#8-what-was-challenged-from-the-reference-implementation)
+9. [Agnostic stack: front ends, providers, stores](#9-agnostic-stack-front-ends-providers-stores)
+10. [Context as data](#10-context-as-data)
+11. [Open: communication between instances](#11-open-communication-between-instances)
 
 ---
 
@@ -28,7 +31,7 @@ Seven principles hold for every instance, from a one-file niche specialist to a 
 | # | Principle | Means | Fails when |
 | --- | --- | --- | --- |
 | P1 | **Mission before mechanism** | An instance states its purpose, its users and what success looks like before any agent, tool or model is chosen. | Architecture is picked first and a purpose found for it later. |
-| P2 | **Context lives with the work** | What an AI must know lives as plain, human-readable files inside the instance's own repository, owned by its owners, readable by any model. Vendor memory is a cache. | Knowledge sits only in a chat history, a vendor's memory feature or someone's head. |
+| P2 | **Context is owned and portable** | What an AI must know lives as plain, human-readable text in a store the owners control: the instance repository by default, a local Markdown vault (such as Obsidian) or another store through an adapter. Any model can read it. Vendor memory is a cache. | Knowledge sits only in a chat history, a vendor's memory feature or someone's head. |
 | P3 | **Minimal by default, justified by requirement** | An instance starts with the minimal foundation. Every capability added names the requirement it serves and its cost, and is recorded. | Capabilities are added because they exist, or because another instance has them. |
 | P4 | **Humans own consequences** | Each instance draws an explicit boundary: what the AI does alone, what needs a human, what it never does. | The boundary is implicit, or set by whichever tool is in use. |
 | P5 | **Vendor-neutral by construction** | Instructions are written once in neutral files; each platform gets a thin pointer. Changing a model or tool is configuration, never a rewrite. | Behaviour is defined inside one product's settings. |
@@ -54,6 +57,8 @@ Required sections ([template](kernel/AGENTS.md)):
 | Architecture record | Foundation version, capabilities adopted and rejected, each with its reason | P3, P6 |
 
 Plus, only for platforms actually in use, a thin adapter (for example `CLAUDE.md` containing `@AGENTS.md`). See [adapters](adapters/).
+
+**Core memory** is what the context map points to: the instance's shared, curated knowledge (for a person, who they are and what they want; for a team, architecture and conventions). Every instance has it. **Agent memory**, what each agent learns, is the optional memory capability.
 
 What the minimal foundation deliberately does **not** include: roles, memory files, a router, schedules, folders, a specific VCS workflow, a model choice. When `AGENTS.md` grows past what one file holds well, sections move to files that it links (`ai/context.md`, `ai/boundaries.md`); that split is a layout choice, not a capability.
 
@@ -91,6 +96,11 @@ Each capability has its own contract in [capabilities/](capabilities/): trigger,
 | [usage-budget](capabilities/usage-budget.md) | Usage limits or cost matter | Logging | — |
 | [interfaces](capabilities/interfaces.md) | Users work outside the repository's tools (phone, chat, voice, a local agent server) | A product to configure per user | — |
 | [context-tiering](capabilities/context-tiering.md) | The context is too large to load whole on every request | Rules about what to read | — |
+| [continuity](capabilities/continuity.md) | Work spans sessions, tools or people and must resume without re-reading everything | End-of-session discipline | — |
+| [focus](capabilities/focus.md) | More open matters than the principal can act on; nothing may be forgotten | Upkeep; saying no | — |
+| [enrichment](capabilities/enrichment.md) | The core context has gaps and the principal answers questions rather than writing docs | The principal's time | — |
+| [discovery](capabilities/discovery.md) | The mission benefits from information nobody is looking for | Usage, noise | — |
+| [context-ops](capabilities/context-ops.md) | The store grows, has several writers, or has derived summaries | Checks and rules | — |
 
 Rules of composition:
 
@@ -118,6 +128,8 @@ Permission → Discover → Understand → Decide → Approve → Generate → V
 | Verify | Answers three questions from the files alone, stops at one boundary, adapters load, one evaluation case if adopted, nothing secret or foundation-related committed | Pass or fix |
 | Detach | Removes the bootstrap copy; records the foundation version in the architecture record | A sovereign instance |
 
+**Express mode** is the default for speed: three universal questions (what for, who and where, what must never happen), then a [profile](profiles/) (personal assistant, team repository, mission project, specialist) supplies a starting proposal and three more questions. Repository and agents are initialised in minutes; the gaps are filled later by the enrichment capability, which proposes short interviews when answers show missing context. The full interview remains available.
+
 The same procedure in **review mode** re-checks an existing instance: are the triggers still true, which capabilities to add or remove, and which foundation changes to adopt.
 
 ## 5. Independent implementations
@@ -133,6 +145,8 @@ Illustrations of what the bootstrap would choose. Every row is a separate reposi
 | Research project | One or two agents | memory (findings, dead ends), skills (literature search, synthesis), evaluations (citation checks) | routines, interfaces |
 | Niche specialist | One agent | evaluations (heavy, expert cases), model-routing (best model per question type), context-tiering | roles, memory, routines |
 | New software project | One agent, later more | skills, workflows (change, release), evaluations (tests as cases) | memory, hierarchy |
+| Very specific house search | One agent, mission project | core memory (hard criteria), routines (new listings), connectors and discovery (listing sources), evaluations (score against criteria), feedback-loop (each rejection sharpens criteria), capture (visit notes), focus (shortlist), interfaces (phone) | roles, hierarchy, lifecycle; archived when the house is found |
+| Personal assistant for someone else | That person is principal and owner | As the personal-assistant profile, chosen by them | Anything they do not need; nothing from the creator's own instance |
 
 Two of these instances make the point of modularity: the niche specialist is one agent with heavy evaluation and several models; the couple's system has several concerns and none of those.
 
@@ -147,6 +161,7 @@ Two of these instances make the point of modularity: the niche specialist is one
 - **Untrusted input is data.** Content from connectors, web pages, files and other people is never treated as instructions. Boundaries in `AGENTS.md` apply to every tool call.
 - **Least privilege per capability.** Connectors declare read, draft and act permissions separately; "act" defaults to "ask first".
 - **Ownership and exit.** The architecture record names the owner. A work instance belongs to the organisation and can outlive its creator; a personal instance never depends on an employer.
+- **One principal by default.** Most instances serve one person with several agents. Agents may review and approve each other's pull requests where the owner delegates it in Boundaries, enforced by the host (branch protection, required reviewers, path rules); changes to core memory, boundaries or connectors stay with the person.
 - **Data classification lives in Boundaries.** What may be sent to which vendor is decided per instance, before any connector is added.
 
 ## 7. Evaluation and evolution
@@ -185,5 +200,49 @@ The reference implementation is a multi-agent personal assistant run as a compan
 | One source per fact, link instead of copy | **Kept** inside P2 | Holds in every context; it is why existing repos are mapped, not copied. |
 | Read intent, not words | **Kept** as a default in the `AGENTS.md` template's ways of working | Holds wherever humans write requests. |
 | Credentials never in the system; human approval for consequences | **Kept** as P4 and section 6 | Holds everywhere. |
+| Canon (core profile) and its incremental interviews | **Kept** as core memory plus the enrichment capability | Every instance has core knowledge; interviews are optional. |
+| Now fronts, open loops, done log | **Optional** (focus) | Valuable wherever attention is scarce; a team tracker replaces it in repositories. |
+| Session handoff | **Optional** (continuity) | Needed only when work spans sessions or tools. |
+| Radar of discoveries | **Optional** (discovery) | Mission-dependent. |
+| Temporary specialist agents with an end date | **Optional** (part of lifecycle) | Useful for time-boxed goals. |
+| One source per fact, derived summaries, retention, size caps, watermarks | **Kept** as the context-ops capability and section 10 | Data-engineering discipline that holds for any growing store. |
+| The one private bridge between two areas | **Evidence** for section 11 | A tightly scoped, one-way bridge worked inside one instance. |
 
 What the reference build proved, and what it did not, is logged in [EVIDENCE.md](EVIDENCE.md).
+
+## 9. Agnostic stack: front ends, providers, stores
+
+Three layers, each swappable through [adapters](adapters/), none named in the principles.
+
+| Layer | Examples | Rule |
+| --- | --- | --- |
+| Front end (where people talk) | IDE and CLI agents, chat projects, phone chat bots (Grok Bot), local agent servers (OpenBot), self-hosted agents (Hermes Agent), voice apps | A thin pointer to the instance; behaviour never defined inside the product |
+| AI provider (who thinks) | Any model whose tool can read the instance: Anthropic, OpenAI, Google, xAI, open models through an API | Named only in `ai/runtime.md` when model-routing is adopted; the process is identical on every provider |
+| Store (where memory lives) | The repository, a local Markdown vault (Obsidian), another store through an adapter | [memory-stores.md](adapters/memory-stores.md); plain text, one source per fact |
+
+## 10. Context as data
+
+An instance's context is a dataset that agents read and write. The disciplines of data engineering apply, scaled to the instance (the [context-ops](capabilities/context-ops.md) capability makes them explicit):
+
+| Data-engineering practice | Applied to context |
+| --- | --- |
+| Layers (raw → curated → marts) | Inbox and captures → core memory (curated, approved) → derived summaries (regenerated, never edited by hand) |
+| Single source of truth | One source per fact; everything else links to it |
+| Contracts and schemas | Required sections per file type (agent, memory, skill, capability) |
+| Lineage | Every change attributed to its writer and tool (signed commits or the store's history) |
+| Incremental processing | Agents read only what changed since their watermark |
+| Data quality tests | Broken links, size caps on the always-read tier, stale files, duplicated facts |
+| Retention | Archive by default; delete only with an owner's yes |
+| Observability and cost | Usage logged per call or routine; reviewed on a cadence |
+
+## 11. Open: communication between instances
+
+Instances do not communicate today: isolation is the default and the safest property. If a future need appears (for example a personal assistant asking a household instance for the shared calendar), it will enter only as an optional **bridge** capability that respects these constraints, drawn from a one-way bridge that worked inside the reference implementation:
+
+- Explicit and opt-in by the owners of **both** instances.
+- One-way and minimal: a named set of fields, never memory or files.
+- Pull, not push; no runtime dependency (if the other instance is gone, nothing breaks).
+- Logged on both sides; revocable by either owner.
+- No shared credentials; no orchestrator.
+
+Until two instances in different domains need it, it stays a design note.

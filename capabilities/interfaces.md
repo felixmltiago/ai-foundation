@@ -4,7 +4,7 @@
 | --- | --- |
 | **Trigger** | Users work outside the repository's tools: phone, chat apps, voice, or a local agent server. |
 | **Not needed when** | Users work in the IDE or a chat project connected to the repository. |
-| **Adds** | `ai/interfaces.md` and the adapter for each product. |
+| **Adds** | `ai/interfaces.md` and the adapter for each product (see [adapters](../adapters/): chat bots such as Grok Bot, local agent servers such as OpenBot or Hermes Agent, chat projects, IDE and CLI agents). |
 | **Cost** | A product per user to configure and pay for; drift between product settings and files. |
 | **Composes with** | Often with routines, capture, model-routing. |
 | **Remove** | Delete the product's configuration, then the entry. |

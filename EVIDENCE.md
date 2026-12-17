@@ -6,7 +6,7 @@ What instances taught. One row per instantiation, no data, no names: context typ
 
 | Date | Context type | Mode | Capabilities adopted | Rejected | Time to first useful answer | Files generated | Leakage into foundation | Outcome |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12 | Personal assistant, one owner, many life areas (reference implementation, built before the foundation) | Greenfield | roles, hierarchy, memory, skills, routines, connectors, capture, coordination, privacy-zones, lifecycle, feedback-loop, usage-budget, interfaces, context-tiering, model-routing | evaluations | Days (hand-built) | Many | Source of the first draft; challenged in ARCHITECTURE.md section 8 | Live |
+| 2026-12 | Personal assistant, one owner, many life areas (reference implementation, built before the foundation) | Greenfield | roles, hierarchy, memory (core + agent), skills, routines, connectors, capture, coordination, privacy-zones, lifecycle, feedback-loop, usage-budget, interfaces, context-tiering, model-routing, continuity, focus, enrichment, discovery, context-ops | evaluations | Days (hand-built) | Many | Source of the first draft; challenged in ARCHITECTURE.md section 8 | Live |
 
 ## Reference implementation: what it proved and what it did not
 
@@ -33,3 +33,5 @@ Not proved, or overhead:
 | Existing documentation repository of a data team | Existing | First real test of the bootstrap on someone else's repository, with an organisation's tools |
 | Corporate data engineering team | Existing or greenfield | Multi-writer, policy-constrained |
 | Shared system for two people | Greenfield | Two principals, privacy zones |
+| Very specific search for a home | Greenfield, mission project | Routines, scoring against criteria, archived at the end |
+| Personal assistant for another person | Greenfield, personal assistant | The bootstrap used by someone who did not build the foundation |

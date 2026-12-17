@@ -2,6 +2,16 @@
 
 Semantic versions. Instances adopt changes only through the bootstrap's review mode.
 
+## 0.3.0 · 2026-12-17
+
+- Express bootstrap (three questions plus a profile) as the default; full interview on request; memory-store question.
+- Profiles: personal-assistant, team-repository, mission-project, specialist.
+- Five capabilities from the reference implementation, made generic: continuity, focus, enrichment, discovery, context-ops.
+- Memory in two scopes (core, agent) and any store: repository, local Markdown vault such as Obsidian, or an adapter.
+- Coordination: agents may approve pull requests where the owner delegates it, enforced by the host.
+- Adapters: chat bot products (Grok Bot), self-hosted agents (Hermes Agent), memory stores.
+- Architecture: agnostic stack (section 9), context as data (section 10), open design for communication between instances (section 11).
+
 ## 0.2.0 · 2026-12-17
 
 Bootstrap revised after review:

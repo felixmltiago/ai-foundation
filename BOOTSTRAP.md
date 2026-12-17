@@ -4,7 +4,7 @@ Instructions for an AI agent. It creates an AI-native instance in a repository, 
 
 **How a person starts it.** Keep the foundation **outside** the target repository (a sibling folder, or paste this file into the conversation), open the AI agent in the target repository, and say: **"Run the bootstrap in `<path to foundation>/BOOTSTRAP.md` on this repository."** If the foundation must sit inside the repository, put it in `.bootstrap/` and add `.bootstrap/` to `.git/info/exclude` first, so it can never be committed.
 
-Modes: **create** (default) or **review** (see the end). Read [ARCHITECTURE.md](ARCHITECTURE.md) once; open a capability file only when you consider that capability. Interview in the user's language; write files in the repository's language.
+Modes: **express create** (default), **full create**, or **review** (see the end). Read [ARCHITECTURE.md](ARCHITECTURE.md) once; open a capability file only when you consider that capability. Interview in the user's language; write files in the repository's language.
 
 ## Phase 0 · Permission
 
@@ -26,6 +26,19 @@ Show a summary of at most eight lines. Every interview question it answers is sk
 
 ## Phase 2 · Understand
 
+### Express (default)
+
+Three universal questions, one at a time, then a profile:
+
+1. **What for?** What should be true in three months that is not true now?
+2. **Who and where?** Who uses it, who owns it, and where will they talk to it (IDE, chat project, phone bot, local agent server)?
+3. **What must never happen** without a yes, and which data must never leave?
+
+Pick the closest [profile](profiles/) (or none), ask its three express questions, and go to Phase 3 with the profile's defaults as the starting proposal. Total: about five minutes. Missing context is not chased now: the enrichment capability proposes short interviews later, when answers show the gap.
+
+### Full
+
+
 **One question at a time, at most fifteen minutes.** Skip what discovery answered (state what you found; ask only to confirm). Read intent, not literal words. A question the user cannot answer yet becomes a **watch** item, not a guess.
 
 | # | Question | Decides |
@@ -43,12 +56,13 @@ Show a summary of at most eight lines. Every interview question it answers is sk
 | 11 | How much material must it draw on, and how fast does it change? | context-tiering; memory |
 | 12 | What may it cost per month, in money and in your time? | usage-budget; fewer capabilities |
 | 13 | Is there a known quality gap between models for these tasks? | model-routing, only with evaluations |
+| 14 | Where should memory live: this repository, a local vault such as Obsidian, or elsewhere? | Memory store |
 
 Then list the requirements in one line each and ask the user to confirm or correct them.
 
 ## Phase 3 · Decide
 
-Start from the **minimal instance: `AGENTS.md` and nothing else.** For each capability in the [catalogue](capabilities/README.md), test its trigger against the evidence from Phases 1 and 2:
+Start from the **minimal instance: `AGENTS.md` and nothing else** (in express mode, start from the profile's defaults, but each still needs its evidence). For each capability in the [catalogue](capabilities/README.md), test its trigger against the evidence from Phases 1 and 2:
 
 - **Adopt** only with evidence today, and name that evidence.
 - **Watch** when the trigger may become true, and name the observable that would flip it (for example memory: "the same correction is given three times"). memory and feedback-loop usually start here, because recurrence shows only after use.
@@ -82,7 +96,7 @@ Show the proposal. Wait for explicit approval by an owner (in an organisation's 
 - `AGENTS.md` from [kernel/AGENTS.md](kernel/AGENTS.md), filled with the instance's content, including the **Architecture record**: foundation version from [VERSION](VERSION), date, adopted, watch and rejected capabilities, first review date.
 - Files for each adopted capability, as its contract lists, with instance content only, never the capability file's generic text.
 - **Link, don't copy**: the context map points to files that already hold the knowledge.
-- Adapters for the tools in use only.
+- Adapters for the tools in use only. With roles, initialise each agent: its role file, an empty agent memory if memory is adopted, and its adapter (bot instruction, OpenBot or Hermes agent file, subagent file).
 - **Existing repository: deliver as a branch and a pull request** following the repository's contribution rules, so the owners review it like any other change. Greenfield: one commit.
 - Never write credentials, tokens or personal data into any file.
 

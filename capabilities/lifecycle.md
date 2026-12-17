@@ -4,7 +4,7 @@
 | --- | --- |
 | **Trigger** | Roles are added, merged and retired often enough to need a process. |
 | **Not needed when** | A stable set of roles. |
-| **Adds** | A lifecycle section in AGENTS.md or `ai/lifecycle.md`. |
+| **Adds** | A lifecycle section in AGENTS.md or `ai/lifecycle.md`; temporary agents with an end date for a single, time-boxed goal. |
 | **Cost** | Process overhead. |
 | **Composes with** | Requires roles; evaluations can gate adoption. |
 | **Remove** | Delete the section; changes to roles become ordinary edits. |
